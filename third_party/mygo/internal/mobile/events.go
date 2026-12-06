@@ -6,6 +6,7 @@ import (
 	"io"
 	"runtime"
 	"runtime/debug"
+	"sync/atomic"
 
 	"github.com/egoist/mygo/internal/mobile/wire"
 	"github.com/egoist/mygo/internal/platform"
@@ -46,6 +47,12 @@ func (b *Backend) handle(msg []byte) []byte {
 					w.s.foreground()
 				}
 			}
+			// Light or dark may have changed with no window to hear it: in
+			// a process Android started without one, the app's choice sets
+			// its night mode, which only an Activity is told of.
+			if b.readTheme() {
+				b.themeChanged()
+			}
 			// Started out of sight, as for a background task or by how iOS
 			// says it launches, it's no coming back.
 			if b.startedHidden {
@@ -58,15 +65,8 @@ func (b *Backend) handle(msg []byte) []byte {
 			}
 		}
 	case wire.EventThemeChanged:
-		var t wire.ThemeReply
-		b.call(&wire.Theme{}, &t)
-		b.dark = t.Dark
-		b.h.ThemeChanged()
-		for _, w := range b.windows {
-			if w.s != nil {
-				w.s.themeChanged()
-			}
-		}
+		b.readTheme()
+		b.themeChanged()
 	case wire.EventLocaleChanged:
 		b.forgetInfo()
 		b.h.LocaleChanged()
@@ -222,7 +222,15 @@ func (b *Backend) handle(msg []byte) []byte {
 		e.Decode(&r)
 		reply := wire.PermissionRequestedReply{}
 		if w := win(e.ID); w != nil {
-			reply.Allow = w.h.PermissionRequested(e.Kinds, w.appURL(e.Origin))
+			var answered, allow atomic.Bool
+			w.h.PermissionRequested(e.Kinds, w.appURL(e.Origin), func(ok bool) {
+				if answered.CompareAndSwap(false, true) {
+					allow.Store(ok)
+				}
+			})
+			if !answered.CompareAndSwap(false, true) {
+				reply.Allow = allow.Load()
+			}
 		}
 		reply.Encode(&w)
 	case wire.EventSchemeRequest:
@@ -307,7 +315,7 @@ func (b *Backend) schemeRequest(e *wire.SchemeRequestEvent) {
 	}
 	var body io.ReadCloser
 	if e.HasBody {
-		body = io.NopCloser(bytes.NewReader(e.Body))
+		body = platform.BytesBody(e.Body)
 	}
 	w.h.SchemeRequest(&platform.SchemeRequest{Context: ctx, Method: e.Method, URL: w.appURL(e.URL), Header: header, Body: body, Responder: s})
 }
@@ -348,4 +356,24 @@ func (s *schemeRequest) end() bool {
 	delete(s.b.schemes, s.req)
 	s.cancel()
 	return true
+}
+
+// readTheme asks the host whether the system is dark and reports whether
+// that changed.
+func (b *Backend) readTheme() bool {
+	var t wire.ThemeReply
+	b.call(&wire.Theme{}, &t)
+	changed := t.Dark != b.dark
+	b.dark = t.Dark
+	return changed
+}
+
+// themeChanged tells the app and its windows that the theme changed.
+func (b *Backend) themeChanged() {
+	b.h.ThemeChanged()
+	for _, w := range b.windows {
+		if w.s != nil {
+			w.s.themeChanged()
+		}
+	}
 }
