@@ -1,13 +1,13 @@
-{
+﻿{
   "name": "TrekkerCamp",
   "slug": "trekker-camp",
   "identifier": "cafe.stellasora.camp",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "icon": "assets/app-icon-512-v1.png",
   "out": "build",
   "buildCommand": "node scripts/prepare-release.mjs",
   "license": "Apache-2.0",
-  "publisher": "星塔咖啡厅 · StellaSora Café",
+  "publisher": "鏄熷鍜栧暋鍘?路 StellaSora Caf茅",
   "i18n": {
     "dir": "locales",
     "source": "zh-Hans"
@@ -21,7 +21,7 @@
     "deltas": 0
   },
   "windows": {
-    "displayName": "旅人营地",
+    "displayName": "鏃呬汉钀ュ湴",
     "installDirName": "TrekkerCamp",
     "installerInclude": "installer/webview2.nsh"
   }
