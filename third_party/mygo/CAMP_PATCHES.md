@@ -1,7 +1,7 @@
 # MyGo used by the desktop client
 
-This standalone module is based on `github.com/egoist/mygo` **v0.10.0**, upstream
-commit `ebde9399baf2734b3361856a53f4036859973d1d`. Its original **MIT** license is
+This standalone module is based on `github.com/egoist/mygo` **v0.11.1**, upstream
+commit `a6b1443931c10e6308c5fec726ec9544ee54bba5`. Its original **MIT** license is
 preserved in `LICENSE`. Imports retain their upstream module path.
 
 The tree includes the runtime, UI, CLI, platform code, plugins, generators,
