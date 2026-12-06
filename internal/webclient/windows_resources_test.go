@@ -86,6 +86,7 @@ func TestLocalResourceFrontendPreservesOriginOffline(t *testing.T) {
 	for _, raw := range []string{
 		"https://another.invalid/settings", "https://offline.invalid:444/settings",
 		"http://offline.invalid/settings", c.origin + "/api/client/i", c.origin + "/client-streaming",
+		c.origin + "/heartlink-vault/v1/nodes/vps/hello", c.origin + "/heartlink-vault/v1/nodes/cf/status",
 		c.origin + "/files/photo.png", c.origin + "/client-assets/camp/unknown.png", c.origin + "/vite/missing.js",
 	} {
 		if c.localResource(raw) {
