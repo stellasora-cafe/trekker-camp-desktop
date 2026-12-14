@@ -86,6 +86,28 @@ func TestOfflineDocumentAndAssets(t *testing.T) {
 	}
 }
 
+func TestJapaneseFrontendUpdate(t *testing.T) {
+	files := map[string]string{
+		"bundle.json": `{"version":"0.2.0","entry":"scripts/app.js","langs":["zh-CN","zh-TW","ja-JP"]}`,
+	}
+	if _, err := FromArchive(fixture(t, files), "https://offline.invalid"); err == nil || !strings.Contains(err.Error(), "missing required asset vite/ja-JP/app.js") {
+		t.Fatalf("missing Japanese entry: %v", err)
+	}
+	files["vite/ja-JP/app.js"] = "console.log('日本語');"
+	b, err := FromArchive(fixture(t, files), "https://offline.invalid")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(b.HTML(), `const LANGS=["zh-CN","zh-TW","ja-JP"]`) {
+		t.Fatal("Japanese unavailable to the bootloader")
+	}
+	w := httptest.NewRecorder()
+	b.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/vite/ja-JP/app.js", nil))
+	if w.Code != http.StatusOK || w.Body.String() != files["vite/ja-JP/app.js"] || !strings.Contains(w.Header().Get("Cache-Control"), "immutable") {
+		t.Fatalf("Japanese entry: %d %s", w.Code, w.Header())
+	}
+}
+
 func TestNoAPIMediaOrPrivateFallback(t *testing.T) {
 	b, err := FromArchive(fixture(t, nil), "https://offline.invalid")
 	if err != nil {
@@ -110,6 +132,7 @@ func TestRejectIncompleteOrPrivateArchive(t *testing.T) {
 		{"client-assets/camp/secret.png": "private"},
 		{"../escape.js": "bad"},
 		{"bundle.json": `{"version":"1","entry":"scripts/missing.js","langs":["zh-CN"]}`},
+		{"bundle.json": `{"version":"1","entry":"scripts/app.js","langs":["en-US"]}`, "vite/en-US/app.js": "unexpected"},
 	} {
 		if _, err := FromArchive(fixture(t, files), "https://offline.invalid"); err == nil {
 			t.Fatal("accepted invalid archive")

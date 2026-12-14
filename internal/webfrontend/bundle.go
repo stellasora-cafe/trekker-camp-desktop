@@ -80,7 +80,7 @@ func FromArchive(data []byte, origin string) (*Bundle, error) {
 	}
 	required := []string{"vite/loader/boot.js", "vite/loader/style.css", "vite/" + b.manifest.Entry}
 	for _, lang := range b.manifest.Langs {
-		if lang != "zh-CN" && lang != "zh-TW" {
+		if lang != "zh-CN" && lang != "zh-TW" && lang != "ja-JP" {
 			return nil, errors.New("webfrontend: unsupported language")
 		}
 		required = append(required, "vite/"+strings.Replace(b.manifest.Entry, "scripts/", lang+"/", 1))
@@ -170,7 +170,7 @@ func (b *Bundle) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Content-Type", contentType)
 		}
 		w.Header().Set("Cache-Control", "no-cache")
-		if strings.HasPrefix(name, "vite/scripts/") || strings.HasPrefix(name, "vite/assets/") || strings.HasPrefix(name, "vite/zh-") {
+		if strings.HasPrefix(name, "vite/scripts/") || strings.HasPrefix(name, "vite/assets/") || strings.HasPrefix(name, "vite/zh-") || strings.HasPrefix(name, "vite/ja-JP/") {
 			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 		}
 		http.ServeContent(w, r, name, time.Time{}, bytes.NewReader(data))
