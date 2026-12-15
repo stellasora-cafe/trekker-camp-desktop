@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="2.035">
+  <testsuite name="src\features\Share.test.ts" tests="1" failures="0" errors="0" skipped="0" time="0.767">
+    <testcase classname="src\features\Share.test.ts" name="share reply uses MFM mentions without copying the author, current user or literal code" time="0.767"/>
+  </testsuite>
+</testsuites>

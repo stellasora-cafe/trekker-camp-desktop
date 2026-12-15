@@ -1,0 +1,10 @@
+{
+  "authorization": true,
+  "vote": true,
+  "reaction": true,
+  "undo": true,
+  "reply": true,
+  "upload": true,
+  "drive": true,
+  "notification": true
+}

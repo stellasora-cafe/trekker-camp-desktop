@@ -1,0 +1,98 @@
+{
+  "event": "finished",
+  "phase": "long-run",
+  "elapsedMs": 28800594,
+  "stamp": 1797292885898,
+  "page": "timeline",
+  "auth": "signedIn",
+  "connection": "online",
+  "error": false,
+  "font": "MiSans",
+  "size": 200,
+  "high": 200,
+  "visible": [
+    "p9940",
+    "p9941",
+    "p9942"
+  ],
+  "highestId": 10000,
+  "unique": 10000,
+  "exposures": 10000,
+  "pages": 814,
+  "offset": 35783.0546875,
+  "viewUpdates": 21128,
+  "discontinuities": 0,
+  "maxSkip": 0,
+  "lastView": "3/p9940/timeline/inactive",
+  "measured": {
+    "bounds": {
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "height": 848.6666870117188,
+        "width": 840
+      }
+    },
+    "pagePosition": {
+      "x": 250,
+      "y": 51.33333206176758
+    }
+  },
+  "list": true,
+  "replies": 0,
+  "notifications": 120,
+  "unread": 435,
+  "pending": 80,
+  "lifecycle": "inactive",
+  "media": {
+    "decodedBytes": 24855312,
+    "decodedLimit": 25165824,
+    "encodedLimit": 4194304,
+    "decoderThreads": 4,
+    "mounted": 64,
+    "active": 64,
+    "loads": 46188,
+    "errors": 0,
+    "hidden": false,
+    "prefetchQueued": 0,
+    "prefetchRunning": 0
+  },
+  "mfm": {
+    "parses": 15716,
+    "bytes": 2950116,
+    "nodes": 139143,
+    "fallbacks": 0,
+    "parseUs": 97897.4999999998,
+    "transferUs": 144961.99999999988,
+    "liveTrees": 32,
+    "hits": 9645,
+    "callUs": 302126.0000579059,
+    "activeAnimations": 4
+  },
+  "frames": {
+    "ticks": 417308,
+    "p50": 6.2,
+    "p95": 7.2,
+    "p99": 8.3,
+    "late": 3,
+    "maxGap": 20.912900000810623
+  },
+  "perf": {
+    "fps": 159.59356689453125,
+    "refreshRate": 159.99232482910156,
+    "dropped": 0,
+    "memory": 134955008
+  },
+  "counts": {
+    "previews": 81,
+    "pages": 505,
+    "detail": 102,
+    "ws": 2,
+    "files": 3391,
+    "unknown": 0,
+    "polls": 87,
+    "live": 435
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "/_desktop/frontend/manifest.json": 1,
+  "/api/client/meta": 1,
+  "/api/client/client-resources": 2,
+  "/api/client/stats": 1,
+  "/client-assets/camp/fonts/misans-v1/MiSans-Regular.woff2": 1,
+  "/api/client/notes/featured": 1,
+  "/client-streaming": 1,
+  "/api/client/notes/local-timeline": 2,
+  "/client-assets/camp/fonts/misans-v1/MiSans-Medium.woff2": 1,
+  "/client-assets/camp/fonts/misans-v1/MiSans-Semibold.woff2": 1,
+  "/api/client/charts/active-users": 1,
+  "/url": 1,
+  "/twemoji/1f319.svg": 1,
+  "/client-assets/trekker-camp/branding/wordmark-light-v1.png": 1,
+  "/avatar/@traveller@localhost:3000": 1,
+  "/client-assets/trekker-camp/branding/app-icon-192-v1.png": 1,
+  "/client-assets/camp/fonts/misans-v1/MiSans-Bold.woff2": 1
+}

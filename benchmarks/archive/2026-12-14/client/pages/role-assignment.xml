@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="4.468">
+  <testsuite name="src\features\Discovery.test.ts" tests="1" failures="0" errors="0" skipped="0" time="3.286">
+    <testcase classname="src\features\Discovery.test.ts" name="profile moderation only assigns manual roles after the expiration dialog is accepted" time="3.286"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,258 @@
+# SPDX-License-Identifier: Apache-2.0
+# Phoenix Windows-specific changes to longbridge/nsh 0.9.0.
+--- nsh-platform-windows-0.9.0/Cargo.toml
++++ nsh-platform-windows-0.9.0/Cargo.toml
+@@ -163,1 +163,9 @@
++[target."cfg(windows)".dependencies.unicode-properties]
++version = "0.1.5"
++default-features = false
++features = ["emoji"]
++
++[target."cfg(windows)".dependencies.unicode-segmentation]
++version = "1.13"
++
+ [target."cfg(windows)".dependencies.url]
+@@ -223,2 +231,3 @@
+     "Win32_UI_Shell_Common",
++    "Win32_UI_TextServices",
+     "Win32_UI_WindowsAndMessaging",
+--- nsh-platform-windows-0.9.0/src/surface.rs
++++ nsh-platform-windows-0.9.0/src/surface.rs
+@@ -188,2 +188,4 @@
+     pub(crate) input: crate::input::Input,
++    /// Modified by Phoenix. Activate TSF only when a field is first mounted.
++    pub(crate) text_services: RefCell<Option<crate::text_input::TextServices>>,
+     /// Keyboard focus of custom views, and their raw key events
+@@ -361,2 +363,3 @@
+             input: Default::default(),
++            text_services: RefCell::default(),
+             keyboard: Default::default(),
+--- nsh-platform-windows-0.9.0/src/text_input.rs
++++ nsh-platform-windows-0.9.0/src/text_input.rs
+@@ -362,7 +362,8 @@
+         );
+-        e.send(
+-            EM_SETTYPOGRAPHYOPTIONS,
+-            TO_ADVANCEDTYPOGRAPHY as usize,
+-            TO_ADVANCEDTYPOGRAPHY as isize,
+-        );
++        // Modified by Phoenix. Request emoji advances in RichEdit and
++        // native color glyphs whenever its DWrite path is active.
++        const TO_DEFAULTCOLOREMOJI: u32 = 0x1000;
++        const TO_DISPLAYFONTCOLOR: u32 = 0x2000;
++        let options = TO_ADVANCEDTYPOGRAPHY | TO_DEFAULTCOLOREMOJI | TO_DISPLAYFONTCOLOR;
++        e.send(EM_SETTYPOGRAPHYOPTIONS, options as usize, options as isize);
+         e.take_notes();
+@@ -1252,1 +1253,149 @@
++    // RichEdit uses GDI to resolve private fonts. Retain all editing, line
++    // breaking, shaping positions, caret and selection in RichEdit. Only
++    // fully visible emoji cells are drawn by the color-capable D2D pass.
++    fn color_emoji(
++        &self,
++        e: &Editor,
++        bounds: RECT,
++        bgra: &mut [u8],
++        scale: f32,
++    ) -> Vec<(Vector2, IDWriteTextLayout)> {
++        use unicode_properties::{EmojiStatus::*, UnicodeEmoji};
++        use unicode_segmentation::UnicodeSegmentation;
++
++        let mut glyphs = Vec::new();
++        if e.is_empty() || (e.is_composing() && self.composing.get().is_none()) {
++            return glyphs;
++        }
++        let units = e.text_units();
++        if !char::decode_utf16(units.iter().copied())
++            .flatten()
++            .any(|c| c == '\u{fe0f}' || (!c.is_ascii() && c.is_emoji_char()))
++        {
++            return glyphs;
++        }
++        let Some((start, end)) = e.try_selection(units.len()) else {
++            return glyphs;
++        };
++        let Ok(text) = String::from_utf16(&units) else {
++            return glyphs;
++        };
++        let (size, pitch) = {
++            let config = self.config.borrow();
++            (config.style.font_size.0.max(1.0), line_pitch(&config.style))
++        };
++        let (ox, oy) = self.origin.get();
++        let stride = (bounds.right - bounds.left) as usize * 4;
++        let mut at = 0;
++        let mut cache = FxHashMap::default();
++        let factory = crate::gfx::dwrite();
++        // SAFETY: the shared DWrite factory is live and strings are static.
++        let Ok(format) = (unsafe {
++            factory.CreateTextFormat(
++                windows::core::w!("Segoe UI Emoji"),
++                None,
++                DWRITE_FONT_WEIGHT(400),
++                DWRITE_FONT_STYLE_NORMAL,
++                DWRITE_FONT_STRETCH_NORMAL,
++                size,
++                windows::core::w!(""),
++            )
++        }) else {
++            return glyphs;
++        };
++        for cluster in text.graphemes(true) {
++            let first = cluster.chars().next().unwrap();
++            let from = at;
++            at += cluster.encode_utf16().count() as u32;
++            if cluster.contains('\u{fe0e}')
++                || !(matches!(
++                    first.emoji_status(),
++                    EmojiPresentation
++                        | EmojiPresentationAndModifierBase
++                        | EmojiPresentationAndEmojiComponent
++                        | EmojiPresentationAndModifierAndEmojiComponent
++                ) || (first.is_emoji_char() && cluster.contains('\u{fe0f}')))
++            {
++                continue;
++            }
++            // Preserve RichEdit's selection highlight and IME clauses.
++            if (self.focused.get() && start < end && start < at && end > from)
++                || self.composing.get().is_some_and(|(before, after)| {
++                    before < at && (units.len() as u32).saturating_sub(after) > from
++                })
++            {
++                continue;
++            }
++            let a = e.position(from);
++            if a.y >= bounds.bottom {
++                break;
++            }
++            if a.y < bounds.top || a.x < bounds.left || a.x >= bounds.right {
++                continue;
++            }
++            let b = e.position(at);
++            let wrapped = b.y > a.y && b.x == bounds.left;
++            let available = if wrapped { bounds.right } else { b.x };
++            let width = (available - a.x) as f32 / scale;
++            if (!wrapped && b.y != a.y)
++                || available > bounds.right
++                || width < size * 0.6
++                || (!wrapped && width > size * 1.8)
++            {
++                continue;
++            }
++            let Some((layout, metrics)) = cache.entry(cluster).or_insert_with(|| {
++                // SAFETY: the UTF-16 range covers one whole grapheme and is
++                // live until DirectWrite has copied it.
++                let layout = unsafe {
++                    factory
++                        .CreateTextLayout(&units[from as usize..at as usize], &format, 1.0e6, 1.0e6)
++                        .ok()?
++                };
++                // Some BMP glyphs have a smaller advance in RichEdit.
++                if width < size {
++                    use windows::Win32::Graphics::DirectWrite::DWRITE_TEXT_RANGE;
++                    let range = DWRITE_TEXT_RANGE {
++                        startPosition: 0,
++                        length: at - from,
++                    };
++                    // SAFETY: this range is the freshly created run.
++                    unsafe { layout.SetFontSize(width, range) }.ok()?;
++                }
++                let m = metrics(&layout);
++                (m.width > 0.0 && m.height > 0.0).then_some((layout, m))
++            }) else {
++                continue;
++            };
++            // At a soft wrap EM_POSFROMCHAR reports the next line's
++            // origin. The glyph retains its own advance on this line.
++            let width = if wrapped {
++                width.min(metrics.width)
++            } else {
++                width
++            };
++            if width < metrics.width * 0.7 {
++                continue;
++            }
++            let x = (a.x - bounds.left) as usize * 4;
++            let right = ((a.x + (width * scale).round() as i32).min(available)
++                - bounds.left) as usize * 4;
++            let bottom = (a.y + (pitch * scale).round() as i32).min(bounds.bottom);
++            for y in a.y..bottom {
++                let line = (y - bounds.top) as usize * stride;
++                bgra[line + x..line + right].fill(0);
++            }
++            glyphs.push((
++                Vector2 {
++                    X: (a.x - ox) as f32 / scale + (width - metrics.width) / 2.0,
++                    // Align the ink of Segoe UI Emoji with GDI's ideographs,
++                    // compensating for the color font's extra leading.
++                    Y: (a.y - oy) as f32 / scale + (pitch - metrics.height) / 2.0 - size * 0.18,
++                },
++                layout.clone(),
++            ));
++        }
++        glyphs
++    }
++
+     /// Records what RichEdit draws, in the content box's points, as
+@@ -1262,5 +1411,10 @@
+             let bh = (bounds.bottom - bounds.top).max(0) as u32;
+-            let Some(bgra) = e.draw_gdi_bgra(bounds) else {
++            let Some(mut bgra) = e.draw_gdi_bgra(bounds) else {
+                 return;
+             };
++            let emoji = if key.secure {
++                Vec::new()
++            } else {
++                self.color_emoji(e, bounds, &mut bgra, s)
++            };
+             let list = crate::decor::layer::with_context(cx.gfx, |dc| {
+@@ -1309,2 +1463,12 @@
+                     );
++                    if !emoji.is_empty() {
++                        let color = self.anim_color.get()
++                            .unwrap_or(self.config.borrow().style.color);
++                        let brush = cx.solid(color.with_alpha(1.0));
++                        for (point, layout) in &emoji {
++                            dc.DrawTextLayout(
++                                *point, layout, brush, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT,
++                            );
++                        }
++                    }
+                     let ended = dc.EndDraw(None, None);
+@@ -1940,2 +2104,4 @@
+     drop(view);
++    // Do not hold a RefCell borrow across a COM callback.
++    drop(surface.text_services.take());
+     blink::update();
+@@ -2373,3 +2539,32 @@
++// Modified by Phoenix. Keep one activation while the surface uses RichEdit.
++// Releasing the last TSF client after every field leaks event handles on
++// Windows 11. The guard contains no document, text or composition state.
++pub(crate) struct TextServices(windows::Win32::UI::TextServices::ITfThreadMgr);
++
++impl TextServices {
++    fn activate() -> Option<Self> {
++        use windows::Win32::{
++            System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance},
++            UI::TextServices::{CLSID_TF_ThreadMgr, ITfThreadMgr},
++        };
++        // SAFETY: NSH initialized OLE on this UI thread.
++        let manager: ITfThreadMgr =
++            unsafe { CoCreateInstance(&CLSID_TF_ThreadMgr, None, CLSCTX_INPROC_SERVER) }.ok()?;
++        unsafe { manager.Activate() }.ok()?;
++        Some(Self(manager))
++    }
++}
++
++impl Drop for TextServices {
++    fn drop(&mut self) {
++        // SAFETY: the Rc surface pairs our successful activation on this thread.
++        let _ = unsafe { self.0.Deactivate() };
++    }
++}
++
+ /// Sets up an input view.
+ pub(crate) fn create(surface: &Rc<Surface>, view: &NshView) {
++    if surface.text_services.borrow().is_none() {
++        surface.text_services.replace(TextServices::activate());
++    }
+     let input = InputState::new(surface, view);

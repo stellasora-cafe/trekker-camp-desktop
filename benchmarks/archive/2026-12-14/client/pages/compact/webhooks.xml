@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="6" failures="0" errors="0" skipped="0" time="2.142">
+  <testsuite name="src\features\AdministrationWebhook.test.ts" tests="6" failures="0" errors="0" skipped="0" time="1.044">
+    <testcase classname="src\features\AdministrationWebhook.test.ts" name="moderator routes, webhook defaults, and secret-free list models" time="0.000"/>
+    <testcase classname="src\features\AdministrationWebhook.test.ts" name="recipient filters match method or a case-sensitive keyword and delivery fields stay exclusive" time="0.000"/>
+    <testcase classname="src\features\AdministrationWebhook.test.ts" name="system webhook creation uses enabled events and deletion waits for confirmation" time="0.646"/>
+    <testcase classname="src\features\AdministrationWebhook.test.ts" name="editor sends a synthetic test only on click, with the current draft override" time="0.131"/>
+    <testcase classname="src\features\AdministrationWebhook.test.ts" name="report notification email chooses the first local moderator and paginates until empty" time="0.136"/>
+    <testcase classname="src\features\AdministrationWebhook.test.ts" name="recipient editing can cancel the nested webhook editor without losing the parent draft" time="0.131"/>
+  </testsuite>
+</testsuites>

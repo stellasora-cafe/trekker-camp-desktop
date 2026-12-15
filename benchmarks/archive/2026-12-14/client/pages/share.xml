@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="6" failures="0" errors="0" skipped="0" time="3.554">
+  <testsuite name="src\features\Share.test.ts" tests="6" failures="0" errors="0" skipped="0" time="2.333">
+    <testcase classname="src\features\Share.test.ts" name="share follows the Web title and URL rules without applying remote account lookups" time="0.001"/>
+    <testcase classname="src\features\Share.test.ts" name="share prepares a scoped reply with inherited recipients, CW, local attachments and a quote" time="0.000"/>
+    <testcase classname="src\features\Share.test.ts" name="share sends only after pressing the fixed form and preserves an existing account draft" time="0.705"/>
+    <testcase classname="src\features\Share.test.ts" name="share reply uses MFM mentions without copying the author, current user or literal code" time="0.289"/>
+    <testcase classname="src\features\Share.test.ts" name="lookup replaces the route with the matching local profile and back returns to the timeline" time="1.172"/>
+    <testcase classname="src\features\Share.test.ts" name="lookup without a uri offers the original exit actions and sends no request" time="0.166"/>
+  </testsuite>
+</testsuites>

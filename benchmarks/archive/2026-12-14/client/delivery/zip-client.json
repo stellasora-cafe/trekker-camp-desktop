@@ -1,0 +1,62 @@
+{
+  "prepare": {
+    "devices": 0
+  },
+  "voted": {
+    "devices": 1,
+    "vault": 1,
+    "plaintext": false
+  },
+  "heart": {
+    "devices": 1,
+    "vault": 1,
+    "plaintext": false
+  },
+  "undo": {
+    "devices": 1,
+    "vault": 1,
+    "plaintext": false
+  },
+  "reply": {
+    "devices": 1,
+    "vault": 1,
+    "plaintext": false
+  },
+  "image": {
+    "devices": 1,
+    "vault": 1,
+    "plaintext": false
+  },
+  "notify": {
+    "devices": 1,
+    "received": true,
+    "vault": 1,
+    "plaintext": false
+  },
+  "read": {
+    "devices": 1,
+    "vault": 1,
+    "plaintext": false
+  },
+  "restored": {
+    "devices": 1,
+    "vault": 2,
+    "plaintext": false
+  },
+  "updated": {
+    "devices": 1,
+    "vault": 2,
+    "plaintext": false,
+    "signedBytes": 2126802
+  },
+  "revoke": {
+    "devices": 1,
+    "vault": 2,
+    "plaintext": false
+  },
+  "revoked": {
+    "devices": 0,
+    "vault": 1,
+    "plaintext": false
+  }
+}

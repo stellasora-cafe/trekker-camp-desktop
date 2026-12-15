@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="8.542">
+  <testsuite name="App.test.tsx" tests="1" failures="0" errors="0" skipped="0" time="2.126">
+    <testcase classname="App.test.tsx" name="headless IME preedit keeps the draft intact, return inserts a line and Ctrl+Enter sends once" time="2.126"/>
+  </testsuite>
+</testsuites>

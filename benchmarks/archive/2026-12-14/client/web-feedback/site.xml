@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="96.990">
+  <testsuite name="verify\site.test.ts" tests="1" failures="0" errors="0" skipped="0" time="45.887">
+    <testcase classname="verify\site.test.ts" name="Windows live Phoenix local authorization, reply, image and logout" time="45.887"/>
+  </testsuite>
+</testsuites>

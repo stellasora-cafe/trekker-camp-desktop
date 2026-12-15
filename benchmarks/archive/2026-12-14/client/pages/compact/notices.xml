@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="2" failures="0" errors="0" skipped="0" time="2.769">
+  <testsuite name="src\features\Notifications.test.ts" tests="2" failures="0" errors="0" skipped="0" time="1.286">
+    <testcase classname="src\features\Notifications.test.ts" name="local follow requests use two inline actions and the same decision in the widget" time="0.870"/>
+    <testcase classname="src\features\Notifications.test.ts" name="grouped reactions count distinct people, keep each reaction and open the note body" time="0.416"/>
+  </testsuite>
+</testsuites>

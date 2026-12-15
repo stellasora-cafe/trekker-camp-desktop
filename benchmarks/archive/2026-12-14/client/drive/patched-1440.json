@@ -1,0 +1,123 @@
+{
+  "size": "1440x900",
+  "content": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 1.5,
+  "gets": 307,
+  "unique": 307,
+  "coverage": [
+    307,
+    307
+  ],
+  "entries": 547,
+  "pendingOnEntry": 0,
+  "peak": 25135108,
+  "waitingSteps": 0,
+  "unboundSteps": 0,
+  "overBudget": 0,
+  "count": 134,
+  "stages": [
+    {
+      "event": "empty",
+      "ms": 0,
+      "visible": 0,
+      "active": 0,
+      "mounted": 0,
+      "loads": 0,
+      "waiting": 0,
+      "decodedBytes": 0
+    },
+    {
+      "event": "first",
+      "ms": 1130,
+      "visible": 35,
+      "active": 40,
+      "mounted": 50,
+      "loads": 40,
+      "waiting": 0,
+      "decodedBytes": 19196136
+    },
+    {
+      "event": "middle",
+      "ms": 5834,
+      "visible": 35,
+      "active": 45,
+      "mounted": 100,
+      "loads": 175,
+      "waiting": 0,
+      "decodedBytes": 24873020
+    },
+    {
+      "event": "middle-idle",
+      "ms": 8849,
+      "visible": 35,
+      "active": 45,
+      "mounted": 100,
+      "loads": 175,
+      "waiting": 0,
+      "decodedBytes": 24873020
+    },
+    {
+      "event": "middle-leased",
+      "ms": 9462,
+      "visible": 35,
+      "active": 45,
+      "mounted": 100,
+      "loads": 175,
+      "waiting": 0,
+      "decodedBytes": 21657012
+    },
+    {
+      "event": "bottom",
+      "ms": 14236,
+      "visible": 32,
+      "active": 37,
+      "mounted": 100,
+      "loads": 307,
+      "waiting": 0,
+      "decodedBytes": 25004064
+    },
+    {
+      "event": "top",
+      "ms": 22798,
+      "visible": 35,
+      "active": 40,
+      "mounted": 100,
+      "loads": 580,
+      "waiting": 0,
+      "decodedBytes": 25004064
+    },
+    {
+      "event": "closed",
+      "ms": 23162,
+      "visible": 0,
+      "active": 0,
+      "mounted": 0,
+      "loads": 580,
+      "waiting": 0,
+      "decodedBytes": 25004064
+    },
+    {
+      "event": "closed-idle",
+      "ms": 25174,
+      "visible": 0,
+      "active": 0,
+      "mounted": 0,
+      "loads": 580,
+      "waiting": 0,
+      "decodedBytes": 25004064
+    },
+    {
+      "event": "closed-cleared",
+      "ms": 25783,
+      "visible": 0,
+      "active": 0,
+      "mounted": 0,
+      "loads": 580,
+      "waiting": 0,
+      "decodedBytes": 0
+    }
+  ]
+}

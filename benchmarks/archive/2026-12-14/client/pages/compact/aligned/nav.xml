@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="4.261">
+  <testsuite name="src\features\Navigation.test.ts" tests="1" failures="0" errors="0" skipped="0" time="2.586">
+    <testcase classname="src\features\Navigation.test.ts" name="notification filter, mentions and specified notes keep separate rows and leave the widget intact" time="2.586"/>
+  </testsuite>
+</testsuites>

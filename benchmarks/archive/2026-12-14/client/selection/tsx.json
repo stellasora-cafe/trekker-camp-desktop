@@ -1,0 +1,55 @@
+{
+  "size": "1440x900",
+  "nodes": 149,
+  "copies": [
+    {
+      "name": "ruby",
+      "before": "",
+      "text": "春游 星塔 旅人归来",
+      "highlightPixels": 2244
+    },
+    {
+      "name": "table",
+      "before": "春游 星塔 旅人归来",
+      "text": "日期\t地点\n今天\t東京",
+      "highlightPixels": 1707
+    },
+    {
+      "name": "time",
+      "before": "日期\t地点\n今天\t東京",
+      "text": "集合 2023/11/15 06:13:20 (3年前)",
+      "highlightPixels": 2483
+    }
+  ],
+  "roles": {
+    "ruby": "星塔（ほし）",
+    "time": "2023/11/15 06:13:20 (3年前)",
+    "table": "table",
+    "rows": [
+      "row",
+      "row"
+    ],
+    "headers": [
+      [
+        "column header",
+        "日期"
+      ],
+      [
+        "column header",
+        "地点"
+      ]
+    ],
+    "cells": [
+      [
+        "cell",
+        "今天"
+      ],
+      [
+        "cell",
+        "東京（とうきょう）"
+      ]
+    ],
+    "annotationRow": "今天 東京（とうきょう）",
+    "annotationChildren": []
+  }
+}

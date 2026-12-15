@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="6" failures="0" errors="0" skipped="0" time="4.624">
+  <testsuite name="src\features\AdministrationRole.test.ts" tests="6" failures="0" errors="0" skipped="0" time="2.819">
+    <testcase classname="src\features\AdministrationRole.test.ts" name="role defaults, nested condition moves and the camp&apos;s selectable conditions" time="0.003"/>
+    <testcase classname="src\features\AdministrationRole.test.ts" name="policy fields, search, inherited defaults and unknown overrides" time="0.001"/>
+    <testcase classname="src\features\AdministrationRole.test.ts" name="only manual roles are offered for roleAssignedTo and mismatched role reads are rejected" time="0.001"/>
+    <testcase classname="src\features\AdministrationRole.test.ts" name="native role creation sends the edited role once and opens the created details" time="1.447"/>
+    <testcase classname="src\features\AdministrationRole.test.ts" name="editing conditional roles preserves unexposed values and recursively updates the formula" time="0.673"/>
+    <testcase classname="src\features\AdministrationRole.test.ts" name="base role search and save use raw policy values, preserving unlisted keys" time="0.695"/>
+  </testsuite>
+</testsuites>

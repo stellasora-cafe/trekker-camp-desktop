@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="5" failures="0" errors="0" skipped="0" time="3.302">
+  <testsuite name="src\features\ComposerQuote.test.ts" tests="5" failures="0" errors="0" skipped="0" time="1.819">
+    <testcase classname="src\features\ComposerQuote.test.ts" name="cancel pastes at the saved selection without a lookup, and missing targets retain the original URL" time="0.903"/>
+    <testcase classname="src\features\ComposerQuote.test.ts" name="a pasted quote keeps the selection, attachments and ordinary draft, then submits only its target id" time="0.352"/>
+    <testcase classname="src\features\ComposerQuote.test.ts" name="a quote can be detached or submitted on its own" time="0.346"/>
+    <testcase classname="src\features\ComposerQuote.test.ts" name="the instant share composer keeps its link separate from the account draft" time="0.218"/>
+    <testcase classname="src\features\ComposerQuote.test.ts" name="the temporary author reads a pasted target, and a cancelled response cannot change another draft" time="0.000"/>
+  </testsuite>
+</testsuites>

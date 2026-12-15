@@ -1,5 +1,9 @@
 # 旅人营地桌面客户端
 
+> **旅人营地 Phoenix 实验分支** · [实施计划](docs/phoenix/PLAN.md) · [长程任务启动与 Agent 分工](docs/phoenix/WORKFLOW.md) · [当前进度](docs/phoenix/STATUS.md)
+>
+> Phoenix 采用 [NSH](https://nsh.dev/) 0.9.0 TSX 和 Rust 原生模块。[构建并运行 Phoenix](phoenix/BUILD.md) · [架构决策与实测依据](docs/phoenix/ADR-0001.md) · [独立客户端验收](docs/phoenix/agents/acceptance.md)。下方下载、构建和升级说明适用于正式版。
+
 [下载桌面客户端](https://github.com/stellasora-cafe/trekker-camp-desktop/releases) · [0.1.2 及更早版本](https://github.com/stellasora-cafe/trekker-camp/releases)
 
 正式客户端使用 Go 1.27.3 和 [MyGo v0.11.1](https://github.com/egoist/mygo/releases/tag/v0.11.1) 托管完整前端，Windows 使用系统 WebView2。页面、控件、MFM、动画和路由直接复用本站前端；登录或注册时从服务器按需加载页面，完整前端包在页面显示后后台下载到安装目录，后续使用缓存并检查更新。安装器和 EXE 不携带前端 ZIP。Go 外壳负责窗口、桌面设备协议、持久会话和资源缓存。发布版默认连接 `https://camp.stellasora.cafe`；开发版与 `go run .` 默认连接 `http://localhost:3000`。

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="19" failures="0" errors="0" skipped="0" time="26.270">
+  <testsuite name="src\features\Widgets.test.ts" tests="19" failures="0" errors="0" skipped="0" time="24.402">
+    <testcase classname="src\features\Widgets.test.ts" name="widget order keeps the default trio and sanitizes saved options without reviving a removed widget" time="0.000"/>
+    <testcase classname="src\features\Widgets.test.ts" name="widget job queue reads only the newest public sample and exposes the Web opt-in sound control" time="0.985"/>
+    <testcase classname="src\features\Widgets.test.ts" name="widget clicker shares a session, initializes a missing save, and serializes late increments" time="0.000"/>
+    <testcase classname="src\features\Widgets.test.ts" name="widget clicker counts native presses, claims once and writes only changed Web save data" time="0.113"/>
+    <testcase classname="src\features\Widgets.test.ts" name="widget server metrics reverse the last 50 samples, use active RAM, and scale each network direction separately" time="0.001"/>
+    <testcase classname="src\features\Widgets.test.ts" name="widget server-info accepts disabled statistics and rejects malformed capacity data" time="0.000"/>
+    <testcase classname="src\features\Widgets.test.ts" name="widget server metrics cycle five Web views, restore settings and reuse the machine description" time="0.458"/>
+    <testcase classname="src\features\Widgets.test.ts" name="analog and digital clocks share offset calculations and activity days use local dates and all note categories" time="0.000"/>
+    <testcase classname="src\features\Widgets.test.ts" name="RSS removes non-web links, coalesces matching in-flight requests and keeps at most nine photos" time="0.000"/>
+    <testcase classname="src\features\Widgets.test.ts" name="the widget editor adds a clock, persists its display size and lays out all three clocks" time="17.210"/>
+    <testcase classname="src\features\Widgets.test.ts" name="memo edits debounce into the Web account registry and the explicit save cancels its timer" time="0.167"/>
+    <testcase classname="src\features\Widgets.test.ts" name="activity switches views without another chart fetch and sensitive photos use the NoteCard media control" time="1.356"/>
+    <testcase classname="src\features\Widgets.test.ts" name="a timeline widget switches between the main list and a scoped live feed" time="2.103"/>
+    <testcase classname="src\features\Widgets.test.ts" name="RSS and online counts stop polling in the background and resume in the foreground" time="0.111"/>
+    <testcase classname="src\features\Widgets.test.ts" name="widget birthdays carry the local date across New Year and restore only supported periods" time="0.000"/>
+    <testcase classname="src\features\Widgets.test.ts" name="widget slideshow waits for folder confirmation before requesting drive images" time="0.467"/>
+    <testcase classname="src\features\Widgets.test.ts" name="widget user list resolves its members and birthday congratulations keep the existing post" time="0.532"/>
+    <testcase classname="src\features\Widgets.test.ts" name="widget chat switches to private requests without exposing encrypted payloads" time="0.446"/>
+    <testcase classname="src\features\Widgets.test.ts" name="widget fixed post form sends through the existing composer" time="0.451"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,255 @@
+{
+  "windows": [
+    {
+      "kind": "ERROR",
+      "id": "notice-error",
+      "width": 1440,
+      "box": {
+        "x": 510,
+        "y": 66,
+        "width": 420,
+        "height": 52,
+        "hidden": false,
+        "clipped": false
+      },
+      "offsetX": 0
+    },
+    {
+      "kind": "NEW-NOTES",
+      "width": 1440,
+      "count": 36,
+      "feed": {
+        "x": 250,
+        "y": 51.33333206176758,
+        "width": 840,
+        "height": 848.6666870117188,
+        "hidden": false,
+        "clipped": false
+      },
+      "button": {
+        "x": 629.3333740234375,
+        "y": 61.33333206176758,
+        "width": 82,
+        "height": 28.66666603088379,
+        "hidden": false,
+        "clipped": true
+      },
+      "offsetX": 0.3333740234375,
+      "gap": 10
+    },
+    {
+      "kind": "TOAST",
+      "id": "notice-message",
+      "width": 1440,
+      "box": {
+        "x": 570,
+        "y": 66,
+        "width": 300,
+        "height": 53.33333206176758,
+        "hidden": false,
+        "clipped": true
+      },
+      "offsetX": 0
+    },
+    {
+      "kind": "ERROR",
+      "id": "notice-error",
+      "width": 900,
+      "box": {
+        "x": 240,
+        "y": 66,
+        "width": 420,
+        "height": 52,
+        "hidden": false,
+        "clipped": false
+      },
+      "offsetX": 0
+    },
+    {
+      "kind": "NEW-NOTES",
+      "width": 900,
+      "count": 36,
+      "feed": {
+        "x": 80,
+        "y": 51.33333206176758,
+        "width": 820,
+        "height": 588.6666870117188,
+        "hidden": false,
+        "clipped": false
+      },
+      "button": {
+        "x": 449.3333435058594,
+        "y": 61.33333206176758,
+        "width": 82,
+        "height": 28.66666603088379,
+        "hidden": false,
+        "clipped": true
+      },
+      "offsetX": 0.333343505859375,
+      "gap": 10
+    },
+    {
+      "kind": "TOAST",
+      "id": "notice-message",
+      "width": 900,
+      "box": {
+        "x": 300,
+        "y": 66,
+        "width": 300,
+        "height": 53.33333206176758,
+        "hidden": false,
+        "clipped": true
+      },
+      "offsetX": 0
+    }
+  ],
+  "linux": [
+    {
+      "kind": "ERROR",
+      "id": "notice-error",
+      "width": 1440,
+      "box": {
+        "x": 510,
+        "y": 66,
+        "width": 420,
+        "height": 52,
+        "hidden": false,
+        "clipped": false
+      },
+      "offsetX": 0
+    },
+    {
+      "kind": "NEW-NOTES",
+      "width": 1440,
+      "count": 36,
+      "feed": {
+        "x": 250,
+        "y": 51,
+        "width": 840,
+        "height": 849,
+        "hidden": false,
+        "clipped": false
+      },
+      "button": {
+        "x": 629,
+        "y": 61,
+        "width": 82,
+        "height": 29,
+        "hidden": false,
+        "clipped": false
+      },
+      "offsetX": 0,
+      "gap": 10
+    },
+    {
+      "kind": "TOAST",
+      "id": "notice-message",
+      "width": 1440,
+      "box": {
+        "x": 570,
+        "y": 66,
+        "width": 300,
+        "height": 53,
+        "hidden": false,
+        "clipped": false
+      },
+      "offsetX": 0
+    },
+    {
+      "kind": "ERROR",
+      "id": "notice-error",
+      "width": 900,
+      "box": {
+        "x": 240,
+        "y": 66,
+        "width": 420,
+        "height": 52,
+        "hidden": false,
+        "clipped": false
+      },
+      "offsetX": 0
+    },
+    {
+      "kind": "NEW-NOTES",
+      "width": 900,
+      "count": 36,
+      "feed": {
+        "x": 80,
+        "y": 51,
+        "width": 820,
+        "height": 589,
+        "hidden": false,
+        "clipped": false
+      },
+      "button": {
+        "x": 449,
+        "y": 61,
+        "width": 82,
+        "height": 29,
+        "hidden": false,
+        "clipped": false
+      },
+      "offsetX": 0,
+      "gap": 10
+    },
+    {
+      "kind": "TOAST",
+      "id": "notice-message",
+      "width": 900,
+      "box": {
+        "x": 300,
+        "y": 66,
+        "width": 300,
+        "height": 53,
+        "hidden": false,
+        "clipped": false
+      },
+      "offsetX": 0
+    }
+  ],
+  "site": [
+    {
+      "kind": "NEW-NOTES",
+      "width": 1440,
+      "feed": {
+        "x": 250,
+        "y": 51.33333206176758,
+        "width": 840,
+        "height": 848.6666870117188,
+        "hidden": false,
+        "clipped": false
+      },
+      "button": {
+        "x": 629.3333740234375,
+        "y": 61.33333206176758,
+        "width": 82,
+        "height": 28.66666603088379,
+        "hidden": false,
+        "clipped": true
+      },
+      "offsetX": 0.3333740234375,
+      "gap": 10
+    },
+    {
+      "kind": "CHANNEL",
+      "feed": {
+        "x": 250,
+        "y": 133.3333282470703,
+        "width": 840,
+        "height": 766.6666870117188,
+        "hidden": false,
+        "clipped": false
+      },
+      "button": {
+        "x": 629.3333740234375,
+        "y": 143.3333282470703,
+        "width": 82,
+        "height": 28.66666603088379,
+        "hidden": false,
+        "clipped": true
+      },
+      "offsetX": 0.3333740234375,
+      "gap": 10
+    }
+  ]
+}

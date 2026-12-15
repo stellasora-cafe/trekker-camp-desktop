@@ -1,0 +1,660 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "notes": [
+      {
+        "id": 80,
+        "web": [
+          274,
+          75,
+          792,
+          155.59
+        ],
+        "native": [
+          274,
+          75,
+          792,
+          154
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          -1.59
+        ]
+      },
+      {
+        "id": 79,
+        "web": [
+          274,
+          230.59,
+          792,
+          292.23
+        ],
+        "native": [
+          274,
+          230,
+          792,
+          292
+        ],
+        "delta": [
+          0,
+          -0.59,
+          0,
+          -0.23
+        ]
+      },
+      {
+        "id": 78,
+        "web": [
+          274,
+          522.83,
+          792,
+          156.41
+        ],
+        "native": [
+          274,
+          523,
+          792,
+          156
+        ],
+        "delta": [
+          0,
+          0.17,
+          0,
+          -0.41
+        ]
+      }
+    ],
+    "chartDelta": [
+      1,
+      1
+    ],
+    "widgetDelta": [
+      0,
+      1.41,
+      0,
+      1.11
+    ],
+    "badgeDelta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "previewDelta": [
+      0,
+      0.02,
+      0,
+      0
+    ],
+    "composeButtonY": 0,
+    "dialog": [
+      460,
+      32,
+      520,
+      269
+    ],
+    "input": [
+      480,
+      139,
+      480,
+      106
+    ],
+    "dialogDelta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "background": [
+      "ffffff",
+      "1f2336"
+    ],
+    "motion": {
+      "rect": [
+        444,
+        115,
+        160,
+        34
+      ],
+      "pixels": 5440,
+      "meanMaxRGB": 27.71,
+      "over16Percent": 20.46,
+      "over64Percent": 16.23,
+      "changed": 1113
+    },
+    "reading": {
+      "rect": [
+        274,
+        75,
+        792,
+        604
+      ],
+      "pixels": 478368,
+      "meanMaxRGB": 2.66,
+      "over16Percent": 3.73,
+      "over64Percent": 1.58,
+      "changed": 17846
+    },
+    "composing": {
+      "rect": [
+        460,
+        32,
+        520,
+        269
+      ],
+      "pixels": 139880,
+      "meanMaxRGB": 3.76,
+      "over16Percent": 3.81,
+      "over64Percent": 2.46,
+      "changed": 5335
+    },
+    "media": {
+      "cards": [
+        {
+          "note": "demo770",
+          "shell": [
+            0,
+            0,
+            -0.55
+          ],
+          "tiles": [
+            {
+              "file": "demo770",
+              "delta": [
+                0,
+                0.29,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "note": "demo760",
+          "shell": [
+            0,
+            0,
+            -0.55
+          ],
+          "tiles": [
+            {
+              "file": "demo760",
+              "delta": [
+                0,
+                0.3,
+                0,
+                0
+              ]
+            },
+            {
+              "file": "demo761",
+              "delta": [
+                0,
+                0.3,
+                0.41,
+                0
+              ]
+            },
+            {
+              "file": "demo762",
+              "delta": [
+                0.41,
+                0.3,
+                0,
+                0
+              ]
+            },
+            {
+              "file": "demo763",
+              "delta": [
+                0.41,
+                0.3,
+                -0.59,
+                0
+              ]
+            },
+            {
+              "file": "demo764",
+              "delta": [
+                -0.19,
+                0.3,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "note": "demo750",
+          "shell": [
+            0,
+            0,
+            -0.92
+          ],
+          "tiles": [
+            {
+              "file": "demo750",
+              "delta": [
+                0,
+                0.3,
+                0,
+                -0.38
+              ]
+            }
+          ]
+        }
+      ],
+      "edges": [
+        305,
+        40,
+        830,
+        830
+      ],
+      "referenceEdges": [
+        305,
+        40,
+        830,
+        830
+      ],
+      "edgeDelta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offset": 94,
+      "carousel": {
+        "rect": [
+          378,
+          216,
+          656,
+          280
+        ],
+        "pixels": 183680,
+        "meanMaxRGB": 3.24,
+        "over16Percent": 2.64,
+        "over64Percent": 0.91,
+        "changed": 4855
+      },
+      "image": {
+        "rect": [
+          305,
+          40,
+          830,
+          830
+        ],
+        "pixels": 688900,
+        "meanMaxRGB": 0.15,
+        "over16Percent": 0,
+        "over64Percent": 0,
+        "changed": 9
+      },
+      "dialog": {
+        "rect": [
+          0,
+          0,
+          1440,
+          900
+        ],
+        "pixels": 1296000,
+        "meanMaxRGB": 1.22,
+        "over16Percent": 1.56,
+        "over64Percent": 0.02,
+        "changed": 20224
+      },
+      "zoom": {
+        "rect": [
+          305,
+          40,
+          830,
+          830
+        ],
+        "pixels": 688900,
+        "meanMaxRGB": 75.95,
+        "over16Percent": 37.68,
+        "over64Percent": 34.64,
+        "changed": 259560
+      },
+      "masked": {
+        "rect": [
+          305,
+          40,
+          830,
+          830
+        ],
+        "pixels": 688900,
+        "meanMaxRGB": 133.74,
+        "over16Percent": 99.91,
+        "over64Percent": 86.71,
+        "changed": 688255
+      }
+    }
+  },
+  {
+    "width": 900,
+    "height": 640,
+    "notes": [
+      {
+        "id": 80,
+        "web": [
+          104,
+          75,
+          772,
+          155.59
+        ],
+        "native": [
+          104,
+          75,
+          772,
+          154
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          -1.59
+        ]
+      },
+      {
+        "id": 79,
+        "web": [
+          104,
+          230.59,
+          772,
+          292.23
+        ],
+        "native": [
+          104,
+          230,
+          772,
+          292
+        ],
+        "delta": [
+          0,
+          -0.59,
+          0,
+          -0.23
+        ]
+      },
+      {
+        "id": 78,
+        "web": [
+          104,
+          522.83,
+          772,
+          156.41
+        ],
+        "native": [
+          104,
+          523,
+          772,
+          156
+        ],
+        "delta": [
+          0,
+          0.17,
+          0,
+          -0.41
+        ]
+      }
+    ],
+    "badgeDelta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "previewDelta": [
+      0,
+      0.02,
+      0,
+      0
+    ],
+    "composeButtonY": 0,
+    "dialog": [
+      190,
+      32,
+      520,
+      269
+    ],
+    "input": [
+      210,
+      139,
+      480,
+      106
+    ],
+    "dialogDelta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "background": [
+      "ffffff",
+      "1f2336"
+    ],
+    "motion": {
+      "rect": [
+        274,
+        115,
+        160,
+        34
+      ],
+      "pixels": 5440,
+      "meanMaxRGB": 20.9,
+      "over16Percent": 15.81,
+      "over64Percent": 11.93,
+      "changed": 860
+    },
+    "reading": {
+      "rect": [
+        104,
+        75,
+        772,
+        565
+      ],
+      "pixels": 436180,
+      "meanMaxRGB": 2.83,
+      "over16Percent": 3.82,
+      "over64Percent": 1.7,
+      "changed": 16665
+    },
+    "composing": {
+      "rect": [
+        190,
+        32,
+        520,
+        269
+      ],
+      "pixels": 139880,
+      "meanMaxRGB": 3.76,
+      "over16Percent": 3.82,
+      "over64Percent": 2.46,
+      "changed": 5343
+    },
+    "media": {
+      "cards": [
+        {
+          "note": "demo770",
+          "shell": [
+            0,
+            0,
+            -0.55
+          ],
+          "tiles": [
+            {
+              "file": "demo770",
+              "delta": [
+                0,
+                0.29,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "note": "demo760",
+          "shell": [
+            0,
+            0,
+            -0.55
+          ],
+          "tiles": [
+            {
+              "file": "demo760",
+              "delta": [
+                0,
+                0.3,
+                0,
+                0
+              ]
+            },
+            {
+              "file": "demo761",
+              "delta": [
+                0,
+                0.3,
+                0.41,
+                0
+              ]
+            },
+            {
+              "file": "demo762",
+              "delta": [
+                0.41,
+                0.3,
+                0,
+                0
+              ]
+            },
+            {
+              "file": "demo763",
+              "delta": [
+                0.41,
+                0.3,
+                -0.59,
+                0
+              ]
+            },
+            {
+              "file": "demo764",
+              "delta": [
+                -0.19,
+                0.3,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "note": "demo750",
+          "shell": [
+            0,
+            0,
+            -0.2
+          ],
+          "tiles": [
+            {
+              "file": "demo750",
+              "delta": [
+                0,
+                0.3,
+                0,
+                0.34
+              ]
+            }
+          ]
+        }
+      ],
+      "edges": [
+        165,
+        40,
+        570,
+        570
+      ],
+      "referenceEdges": [
+        165,
+        40,
+        570,
+        570
+      ],
+      "edgeDelta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offset": 4,
+      "carousel": {
+        "rect": [
+          208,
+          176,
+          636,
+          280
+        ],
+        "pixels": 178080,
+        "meanMaxRGB": 3.37,
+        "over16Percent": 2.84,
+        "over64Percent": 0.99,
+        "changed": 5057
+      },
+      "image": {
+        "rect": [
+          165,
+          40,
+          570,
+          570
+        ],
+        "pixels": 324900,
+        "meanMaxRGB": 0.15,
+        "over16Percent": 0,
+        "over64Percent": 0,
+        "changed": 11
+      },
+      "dialog": {
+        "rect": [
+          0,
+          0,
+          900,
+          640
+        ],
+        "pixels": 576000,
+        "meanMaxRGB": 1.74,
+        "over16Percent": 3.14,
+        "over64Percent": 0.15,
+        "changed": 18080
+      },
+      "zoom": {
+        "rect": [
+          165,
+          40,
+          570,
+          570
+        ],
+        "pixels": 324900,
+        "meanMaxRGB": 75.49,
+        "over16Percent": 37.49,
+        "over64Percent": 34.46,
+        "changed": 121797
+      },
+      "masked": {
+        "rect": [
+          165,
+          40,
+          570,
+          570
+        ],
+        "pixels": 324900,
+        "meanMaxRGB": 134.64,
+        "over16Percent": 99.66,
+        "over64Percent": 83.1,
+        "changed": 323784
+      }
+    }
+  }
+]

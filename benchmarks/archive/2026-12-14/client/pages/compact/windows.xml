@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="13.759">
+  <testsuite name="verify\inbox-roles.test.ts" tests="1" failures="0" errors="0" skipped="0" time="12.580">
+    <testcase classname="verify\inbox-roles.test.ts" name="Windows inline replies, notification actions, grouped rows, role palette and composer link" time="12.580"/>
+  </testsuite>
+</testsuites>

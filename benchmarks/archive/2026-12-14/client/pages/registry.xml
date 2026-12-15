@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="4" failures="0" errors="0" skipped="0" time="5.134">
+  <testsuite name="src\features\Registry.test.ts" tests="4" failures="0" errors="0" skipped="0" time="3.806">
+    <testcase classname="src\features\Registry.test.ts" name="registry routes preserve root and escaped keys while JSON5 reads only data" time="0.001"/>
+    <testcase classname="src\features\Registry.test.ts" name="settings opens registry groups, creates a root key, lists sorted keys and returns" time="1.869"/>
+    <testcase classname="src\features\Registry.test.ts" name="registry create uses current application domain, prefilled scope and entered JSON5" time="0.403"/>
+    <testcase classname="src\features\Registry.test.ts" name="registry detail confirms each save and removal, preserves application scope and returns after delete" time="1.533"/>
+  </testsuite>
+</testsuites>

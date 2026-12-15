@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="58.612">
+  <testsuite name="verify\pages.test.ts" tests="1" failures="0" errors="0" skipped="0" time="10.426">
+    <testcase classname="verify\pages.test.ts" name="profile embed preview and registry editor in a native window" time="10.426"/>
+  </testsuite>
+</testsuites>

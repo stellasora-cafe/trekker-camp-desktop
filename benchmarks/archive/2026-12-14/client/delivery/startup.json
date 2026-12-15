@@ -1,0 +1,62 @@
+[
+  {
+    "round": 1,
+    "windowMs": 363.3767,
+    "loginMs": 427.1544,
+    "siteStatsMs": 432.5318,
+    "pixelsDpi": [
+      2160,
+      1350,
+      144
+    ],
+    "idleMs": 60931.174100000004,
+    "samples": 60,
+    "private_mb": 150.184,
+    "private_working_mb": 69.323,
+    "working_mb": 153.754,
+    "cpu_core_pct": 0.128,
+    "gpu_pct": 0.0,
+    "gpu_dedicated_mb": 71.168,
+    "gpu_shared_mb": 2.832
+  },
+  {
+    "round": 2,
+    "windowMs": 339.0712,
+    "loginMs": 361.7723,
+    "siteStatsMs": 363.2845,
+    "pixelsDpi": [
+      2160,
+      1350,
+      144
+    ],
+    "idleMs": 60862.532699999996,
+    "samples": 60,
+    "private_mb": 152.481,
+    "private_working_mb": 69.927,
+    "working_mb": 153.793,
+    "cpu_core_pct": 0.051,
+    "gpu_pct": 0.001,
+    "gpu_dedicated_mb": 71.168,
+    "gpu_shared_mb": 2.898
+  },
+  {
+    "round": 3,
+    "windowMs": 308.7962,
+    "loginMs": 332.5273,
+    "siteStatsMs": 333.7062,
+    "pixelsDpi": [
+      2160,
+      1350,
+      144
+    ],
+    "idleMs": 60947.608799999995,
+    "samples": 60,
+    "private_mb": 144.811,
+    "private_working_mb": 64.463,
+    "working_mb": 142.62,
+    "cpu_core_pct": 0.0,
+    "gpu_pct": 0.0,
+    "gpu_dedicated_mb": 70.547,
+    "gpu_shared_mb": 2.838
+  }
+]

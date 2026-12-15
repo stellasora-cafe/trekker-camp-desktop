@@ -1,0 +1,57 @@
+{
+  "parent": true,
+  "vote": 1,
+  "voted": {
+    "devices": 1,
+    "vault": 1,
+    "hasSensitive": false
+  },
+  "reacted": true,
+  "heart": {
+    "devices": 1,
+    "vault": 1,
+    "hasSensitive": false
+  },
+  "undone": true,
+  "undo": {
+    "devices": 1,
+    "vault": 1,
+    "hasSensitive": false
+  },
+  "reply": true,
+  "image": true,
+  "live": true,
+  "notification": true,
+  "notify": {
+    "devices": 1,
+    "vault": 1,
+    "hasSensitive": false
+  },
+  "readAll": true,
+  "read": {
+    "devices": 1,
+    "vault": 1,
+    "hasSensitive": false
+  },
+  "restored": {
+    "devices": 1,
+    "vault": 2,
+    "hasSensitive": false
+  },
+  "hasSignedUpdate": true,
+  "updated": {
+    "devices": 1,
+    "vault": 2,
+    "hasSensitive": false
+  },
+  "revoked": {
+    "devices": 0,
+    "vault": 1,
+    "hasSensitive": false
+  },
+  "revoke": {
+    "devices": 1,
+    "vault": 2,
+    "hasSensitive": false
+  }
+}

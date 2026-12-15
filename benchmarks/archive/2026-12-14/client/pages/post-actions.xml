@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="6" failures="0" errors="0" skipped="0" time="7.712">
+  <testsuite name="src\features\PostActions.test.ts" tests="6" failures="0" errors="0" skipped="0" time="6.554">
+    <testcase classname="src\features\PostActions.test.ts" name="author cancels deletion, then deletes and edits the same note without reposting" time="0.973"/>
+    <testcase classname="src\features\PostActions.test.ts" name="author pinning refreshes the account so the next click unpins" time="1.557"/>
+    <testcase classname="src\features\PostActions.test.ts" name="soft word filtering hides the body until requested and other authors have no delete or pin" time="0.177"/>
+    <testcase classname="src\features\PostActions.test.ts" name="restoring a server draft keeps its reaction restriction, hashtags and visibility until successful send" time="0.518"/>
+    <testcase classname="src\features\PostActions.test.ts" name="a saved post schedules one update and can be unscheduled without publishing" time="2.586"/>
+    <testcase classname="src\features\PostActions.test.ts" name="a specified post adds a recipient through the picker and sends only that recipient" time="0.743"/>
+  </testsuite>
+</testsuites>

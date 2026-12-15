@@ -1,0 +1,32 @@
+{
+  "version": "0.1.0",
+  "binary": 49204736,
+  "archive": 34586568,
+  "files": 929,
+  "bytes": 81543983,
+  "code": 322,
+  "compiled": 191,
+  "licenses": 606,
+  "crates": 323,
+  "features": [
+    "editor",
+    "highlight",
+    "js",
+    "math",
+    "media",
+    "net",
+    "shader",
+    "sound",
+    "svg",
+    "updater",
+    "webp",
+    "websocket",
+    "webview"
+  ],
+  "spdx": {
+    "Apache-2.0": 161,
+    "AGPL-3.0-only": 127,
+    "MIT AND Unicode-3.0": 1,
+    "MIT": 1
+  }
+}

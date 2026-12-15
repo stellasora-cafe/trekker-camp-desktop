@@ -1,0 +1,24 @@
+[
+  {
+    "round": 1,
+    "windowMs": 274.8616,
+    "loginMs": 2105.2439,
+    "siteStatsMs": null,
+    "pixelsDpi": [
+      2160,
+      1350,
+      144
+    ],
+    "retryMs": 2106.4016,
+    "disconnected": true,
+    "idleMs": 60964.8225,
+    "samples": 60,
+    "private_mb": 80.104,
+    "private_working_mb": 21.861,
+    "working_mb": 93.115,
+    "cpu_core_pct": 0.051,
+    "gpu_pct": 0.0,
+    "gpu_dedicated_mb": 49.07,
+    "gpu_shared_mb": 1.994
+  }
+]

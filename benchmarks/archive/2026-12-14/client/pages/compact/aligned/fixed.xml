@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="2.268">
+  <testsuite name="src\features\TimelineFilter.test.ts" tests="1" failures="0" errors="0" skipped="0" time="1.022">
+    <testcase classname="src\features\TimelineFilter.test.ts" name="fixed post form preserves a separate reply draft and sends ordinary notes without leaving the timeline" time="1.022"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="75.600">
+  <testsuite name="verify\ime.test.ts" tests="1" failures="0" errors="0" skipped="0" time="22.350">
+    <testcase classname="verify\ime.test.ts" name="Windows IME composition in the Phoenix App.tsx composer" time="22.350"/>
+  </testsuite>
+</testsuites>

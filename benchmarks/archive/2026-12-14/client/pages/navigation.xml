@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="3" failures="0" errors="0" skipped="0" time="4.971">
+  <testsuite name="src\features\Navigation.test.ts" tests="3" failures="0" errors="0" skipped="0" time="3.936">
+    <testcase classname="src\features\Navigation.test.ts" name="games keep the native index and run the selected page inside the desktop client" time="2.046"/>
+    <testcase classname="src\features\Navigation.test.ts" name="notification filter, mentions and specified notes keep separate rows and leave the widget intact" time="1.890"/>
+    <testcase classname="src\features\Navigation.test.ts" name="word mute matches CW and body together, restarts global regexes and ignores the author&apos;s posts" time="0.000"/>
+  </testsuite>
+</testsuites>

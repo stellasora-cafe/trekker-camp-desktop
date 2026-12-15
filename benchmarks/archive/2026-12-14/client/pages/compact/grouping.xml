@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="1.523">
+  <testsuite name="src\camp\client.test.ts" tests="1" failures="0" errors="0" skipped="0" time="0.002">
+    <testcase classname="src\camp\client.test.ts" name="分组补取按聚合前的 100 条计页，连续满页后从最新页继续取前一页" time="0.002"/>
+  </testsuite>
+</testsuites>

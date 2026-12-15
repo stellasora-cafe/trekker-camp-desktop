@@ -1,0 +1,55 @@
+ info js IME-STATE {"step":"ready","value":"A","disabled":false,"requests":0,"newRequests":0}
+ info js IME-WINDOW open private=1 background=1 language=0804 open=1 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW first tip=86598fb9 matchingDocuments=2 focused=1 ownDocument=1 handled=-2 tsfCandidates=0 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW n tip=86598fb9 matchingDocuments=0 focused=-1 ownDocument=1 handled=0 tsfCandidates=0 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW i tip=86598fb9 matchingDocuments=0 focused=-1 ownDocument=1 handled=0 tsfCandidates=0 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW status tip=86598fb9 matchingDocuments=0 focused=-1 ownDocument=1 handled=-2 tsfCandidates=0 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-STATE {"step":"tsf-preedit","value":"A","disabled":false,"requests":0,"newRequests":0}
+ info js IME-WINDOW space tip=86598fb9 matchingDocuments=0 focused=-1 ownDocument=1 handled=0 tsfCandidates=0 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-STATE {"step":"tsf-space","value":"A","disabled":false,"requests":0,"newRequests":0}
+ info js IME-WINDOW restore restored=1 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW second tip=86598fb9 matchingDocuments=2 focused=1 ownDocument=1 handled=-2 tsfCandidates=0 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW n tip=86598fb9 matchingDocuments=0 focused=-1 ownDocument=1 handled=0 tsfCandidates=0 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW i tip=86598fb9 matchingDocuments=0 focused=-1 ownDocument=1 handled=0 tsfCandidates=0 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW status tip=86598fb9 matchingDocuments=0 focused=-1 ownDocument=1 handled=-2 tsfCandidates=0 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-STATE {"step":"tsf-preedit","value":"A","disabled":false,"requests":0,"newRequests":0}
+ info js IME-WINDOW space tip=86598fb9 matchingDocuments=0 focused=-1 ownDocument=1 handled=0 tsfCandidates=0 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-STATE {"step":"tsf-space","value":"A","disabled":false,"requests":0,"newRequests":0}
+ info js IME-WINDOW restore restored=1 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-STATE {"step":"ready","value":"A","disabled":false,"requests":0,"newRequests":0}
+ info js IME-WINDOW pinyin set=1 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW observe  preeditBytes=4 starts=1 updates=2 results=0 ends=0 lists=0
+ info js IME-STATE {"step":"pinyin","value":"Ani","disabled":true,"requests":0,"newRequests":0}
+ info js IME-WINDOW convert convert=1 conversionBytes=0 preeditBytes=0 starts=1 updates=2 results=1 ends=1 lists=0
+ info js IME-WINDOW select candidates=0 selected=0 preeditBytes=0 starts=1 updates=2 results=1 ends=1 lists=0
+ info js IME-STATE {"step":"pinyin-conversion","value":"Ani","disabled":false,"requests":0,"newRequests":0}
+ info js IME-STATE {"step":"ready","value":"A","disabled":false,"requests":0,"newRequests":0}
+ info js IME-WINDOW cjk set=1 preeditBytes=0 starts=1 updates=2 results=1 ends=1 lists=0
+ info js IME-WINDOW observe  preeditBytes=6 starts=2 updates=4 results=1 ends=1 lists=0
+ info js IME-STATE {"step":"cjk","value":"A你あ별","disabled":true,"requests":0,"newRequests":0}
+ info js IME-STATE {"step":"ctrl-during-composition","value":"A你あ별","disabled":true,"requests":0,"newRequests":0}
+ info js IME-STATE {"step":"enter-during-composition","value":"A你あ별","disabled":true,"requests":0,"newRequests":0}
+ info js IME-WINDOW commit complete=1 preeditBytes=0 starts=2 updates=4 results=2 ends=2 lists=0
+ info js IME-WINDOW observe  preeditBytes=0 starts=2 updates=4 results=2 ends=2 lists=0
+ info js IME-STATE {"step":"committed","value":"A你あ별","disabled":false,"requests":0,"newRequests":0}
+ info js IME-WINDOW release contextRestored=1
+ info js IME-STATE {"step":"newline","value":"A你あ별\n","disabled":false,"requests":0,"newRequests":0}
+ info js IME-STATE {"step":"before-send","value":"A你あ별\n完","disabled":false,"requests":0,"newRequests":0}
+ info js IME-SENT one exact request
+ info js IME-STATE {"step":"ready","value":"A","disabled":false,"requests":1,"newRequests":0}
+ info js IME-WINDOW open private=1 background=1 language=0804 open=1 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW first tip=86598fb9 matchingDocuments=2 focused=1 ownDocument=1 handled=-2 tsfCandidates=0 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW restore restored=1 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW pinyin set=1 preeditBytes=0 starts=0 updates=0 results=0 ends=0 lists=0
+ info js IME-WINDOW generate winrtCount=8 position=2 status=00000000 preeditBytes=4 starts=1 updates=2 results=0 ends=0 lists=0
+ info js IME-STATE {"step":"windows-pinyin","value":"Ani","disabled":true,"requests":1,"newRequests":0}
+ info js IME-STATE {"step":"windows-candidates-guarded","value":"Ani","disabled":true,"requests":1,"newRequests":0}
+ info js IME-WINDOW choose winrtApplied=1 scalar=5c3c preeditBytes=4 starts=1 updates=2 results=0 ends=0 lists=0
+ info js IME-WINDOW observe  preeditBytes=2 starts=1 updates=4 results=0 ends=0 lists=0
+ info js IME-STATE {"step":"windows-choice","value":"A尼","disabled":true,"requests":1,"newRequests":0}
+ info js IME-STATE {"step":"windows-choice-guarded","value":"A尼","disabled":true,"requests":1,"newRequests":0}
+ info js IME-WINDOW commit complete=1 preeditBytes=0 starts=1 updates=4 results=1 ends=1 lists=0
+ info js IME-WINDOW observe  preeditBytes=0 starts=1 updates=4 results=1 ends=1 lists=0
+ info js IME-STATE {"step":"windows-confirmed","value":"A尼","disabled":false,"requests":1,"newRequests":0}
+ info js IME-WINDOW release contextRestored=1
+ info js IME-SENT Windows candidate one exact request

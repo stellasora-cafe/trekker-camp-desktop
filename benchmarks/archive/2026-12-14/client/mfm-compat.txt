@@ -1,0 +1,10 @@
+running 5 tests
+matched 9028 ASTs and serializations against mfm-js 0.28.0
+test live_differential ... ok
+test live_token_boundaries ... ok
+matched 1779057 ASTs and serializations against mfm-js 0.28.0
+test official_public_api ... ok
+test repeated_quotes_share_failed_parses_by_logical_text ... ok
+test text_scans_stop_at_a_known_failed_label_boundary ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.87s

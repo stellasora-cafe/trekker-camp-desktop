@@ -1,0 +1,178 @@
+{
+  "scenario": "mozc",
+  "mode": "async",
+  "timeline": "animated",
+  "passed": true,
+  "checkpoints": [
+    {
+      "step": "guest",
+      "at": 1797275580466,
+      "waitMs": 588,
+      "cpuTicks": 399,
+      "engine": "xkb:us::eng",
+      "button": "srgb(238,242,248)",
+      "events": [
+        {
+          "HidePreeditText": true
+        }
+      ],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "login",
+      "at": 1797275583116,
+      "waitMs": 557,
+      "cpuTicks": 466,
+      "engine": "xkb:us::eng",
+      "button": "srgb(218,223,234)",
+      "events": [],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "composer",
+      "at": 1797275584804,
+      "waitMs": 557,
+      "cpuTicks": 522,
+      "engine": "xkb:us::eng",
+      "button": "srgb(95,199,203)",
+      "events": [
+        {
+          "HidePreeditText": true
+        }
+      ],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "seed",
+      "at": 1797275585812,
+      "waitMs": 589,
+      "cpuTicks": 557,
+      "engine": "xkb:us::eng",
+      "button": "srgb(10,169,176)",
+      "events": [
+        {
+          "HidePreeditText": true
+        }
+      ],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "kana",
+      "at": 1797275588735,
+      "waitMs": 558,
+      "cpuTicks": 559,
+      "engine": "mozc-jp",
+      "button": "srgb(95,199,203)",
+      "events": [
+        {
+          "HidePreeditText": true
+        },
+        {
+          "HidePreeditText": true
+        },
+        {
+          "HidePreeditText": true
+        },
+        {
+          "UpdatePreeditText": "ｋ"
+        },
+        {
+          "UpdatePreeditText": "か"
+        },
+        {
+          "UpdatePreeditText": "かｎ"
+        },
+        {
+          "UpdatePreeditText": "かんｊ"
+        },
+        {
+          "UpdatePreeditText": "かんじ"
+        }
+      ],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "candidates",
+      "at": 1797275590051,
+      "waitMs": 631,
+      "cpuTicks": 560,
+      "engine": "mozc-jp",
+      "button": "srgb(95,199,203)",
+      "events": [
+        {
+          "UpdatePreeditText": "感じ"
+        },
+        {
+          "UpdatePreeditText": "漢字"
+        }
+      ],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "guarded",
+      "at": 1797275591318,
+      "waitMs": 597,
+      "cpuTicks": 612,
+      "engine": "mozc-jp",
+      "button": "srgb(95,199,203)",
+      "events": [
+        {
+          "UpdatePreeditText": "漢字"
+        }
+      ],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "selected",
+      "at": 1797275592324,
+      "waitMs": 589,
+      "cpuTicks": 614,
+      "engine": "mozc-jp",
+      "button": "srgb(10,169,176)",
+      "events": [
+        {
+          "CommitText": "漢字"
+        },
+        {
+          "HidePreeditText": true
+        }
+      ],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "sent",
+      "at": 1797275594385,
+      "waitMs": 558,
+      "cpuTicks": 675,
+      "engine": "mozc-jp",
+      "button": "srgb(218,223,234)",
+      "events": [
+        {
+          "HidePreeditText": true
+        },
+        {
+          "HidePreeditText": true
+        }
+      ],
+      "requests": 1,
+      "posts": [
+        "a漢字"
+      ]
+    }
+  ],
+  "errors": [],
+  "ibusVersion": "IBus 1.5.29-rc2",
+  "clientSyncMode": "false",
+  "autoFocus": true,
+  "focusWaitMs": 48,
+  "visibleWindows": 1,
+  "ibusWarnings": []
+}

@@ -1,0 +1,106 @@
+{
+  "event": "finished",
+  "phase": "long-run",
+  "pictures": {
+    "entries": 140,
+    "missing": 7,
+    "late": 0,
+    "fading": 0,
+    "ready": 133,
+    "minReady": 192
+  },
+  "elapsedMs": 84213,
+  "stamp": 1797281637831,
+  "page": "timeline",
+  "auth": "signedIn",
+  "connection": "online",
+  "error": false,
+  "font": "MiSans",
+  "size": 200,
+  "high": 200,
+  "visible": [
+    "p418",
+    "p419",
+    "p420"
+  ],
+  "highestId": 420,
+  "unique": 420,
+  "exposures": 420,
+  "pages": 32,
+  "offset": 58436.26953125,
+  "viewUpdates": 761,
+  "discontinuities": 0,
+  "maxSkip": 0,
+  "lastView": "3/p418/timeline/inactive",
+  "measured": {
+    "bounds": {
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "height": 848.6666870117188,
+        "width": 840
+      }
+    },
+    "pagePosition": {
+      "x": 250,
+      "y": 51.33333206176758
+    }
+  },
+  "list": true,
+  "replies": 0,
+  "notifications": 0,
+  "unread": 0,
+  "pending": 0,
+  "lifecycle": "inactive",
+  "media": {
+    "decodedBytes": 3756420,
+    "decodedLimit": 25165824,
+    "encodedLimit": 4194304,
+    "decoderThreads": 4,
+    "mounted": 49,
+    "active": 24,
+    "loads": 1318,
+    "errors": 0,
+    "hidden": false,
+    "prefetchQueued": 0,
+    "prefetchRunning": 0
+  },
+  "mfm": {
+    "parses": 495,
+    "bytes": 91326,
+    "nodes": 4372,
+    "fallbacks": 0,
+    "parseUs": 3482.9000000000024,
+    "transferUs": 4818.599999999996,
+    "liveTrees": 21,
+    "hits": 387,
+    "callUs": 10272.699989378452,
+    "activeAnimations": 2
+  },
+  "frames": {
+    "ticks": 9551,
+    "p50": 6.2,
+    "p95": 7.8,
+    "p99": 8.5,
+    "late": 0,
+    "maxGap": 13.164499998092651
+  },
+  "perf": {
+    "fps": 159.00595092773438,
+    "refreshRate": 159.99232482910156,
+    "dropped": 0,
+    "memory": 66637824
+  },
+  "counts": {
+    "previews": 1,
+    "pages": 24,
+    "detail": 4,
+    "ws": 2,
+    "files": 164,
+    "unknown": 0,
+    "polls": 3,
+    "live": 0
+  }
+}

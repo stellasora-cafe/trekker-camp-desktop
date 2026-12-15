@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="132.944">
+  <testsuite name="verify/prefs.test.ts" tests="1" failures="0" errors="0" skipped="0" time="13.322">
+    <testcase classname="verify/prefs.test.ts" name="settings layout and keyboard search" time="13.322"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="3.376">
+  <testsuite name="src\features\Discovery.test.ts" tests="1" failures="0" errors="0" skipped="0" time="2.050">
+    <testcase classname="src\features\Discovery.test.ts" name="self profile uses pinned and regular posts without exposing follow; attachment filter requests the proper mode" time="2.050"/>
+  </testsuite>
+</testsuites>

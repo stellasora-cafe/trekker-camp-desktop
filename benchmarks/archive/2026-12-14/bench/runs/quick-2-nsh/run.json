@@ -1,0 +1,24 @@
+{
+  "name": "quick-2-nsh",
+  "engine": "nsh",
+  "fixture": "input",
+  "width": 1440,
+  "height": 900,
+  "pid": 40376,
+  "start_ms": 1797251704519,
+  "idle_ms": 4500,
+  "scroll_ms": 12500,
+  "settle_ms": 3500,
+  "speed": 1200,
+  "span": 60000,
+  "sample_ms": 500,
+  "clear": false,
+  "rich": false,
+  "exe_bytes": 21298688,
+  "processors": 16,
+  "geometry": [
+    2160,
+    1350,
+    144
+  ]
+}

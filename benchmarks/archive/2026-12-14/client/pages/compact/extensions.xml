@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="4" failures="0" errors="0" skipped="0" time="2.414">
+  <testsuite name="src\features\ExtensionInstaller.test.ts" tests="4" failures="0" errors="0" skipped="0" time="0.756">
+    <testcase classname="src\features\ExtensionInstaller.test.ts" name="extension installer keeps both spellings, hashes LF without changing source and rejects corrupt bytes" time="0.000"/>
+    <testcase classname="src\features\ExtensionInstaller.test.ts" name="extension installer checks the endpoint, waits for consent, saves once and returns after three seconds" time="0.571"/>
+    <testcase classname="src\features\ExtensionInstaller.test.ts" name="extension installer blocks incomplete URLs locally and reports a server hash mismatch" time="0.111"/>
+    <testcase classname="src\features\ExtensionInstaller.test.ts" name="extension installer sends a plugin to the canonical site in the browser without installing code" time="0.074"/>
+  </testsuite>
+</testsuites>

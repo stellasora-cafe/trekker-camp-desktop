@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="2" failures="0" errors="0" skipped="0" time="104.085">
+  <testsuite name="verify\native.test.ts" tests="2" failures="0" errors="0" skipped="0" time="102.916">
+    <testcase classname="verify\native.test.ts" name="desktop client reading, nested MFM, CJK preview and navigation 1440" time="67.877"/>
+    <testcase classname="verify\native.test.ts" name="desktop client reading, nested MFM, CJK preview and navigation 900" time="35.039"/>
+  </testsuite>
+</testsuites>

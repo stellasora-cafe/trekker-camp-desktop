@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="4" failures="0" errors="0" skipped="0" time="4.049">
+  <testsuite name="src\features\ThemeEditor.test.ts" tests="4" failures="0" errors="0" skipped="0" time="2.980">
+    <testcase classname="src\features\ThemeEditor.test.ts" name="theme editor reproduces the Web palette, preserves constants and validates JSON5 before preview" time="0.006"/>
+    <testcase classname="src\features\ThemeEditor.test.ts" name="live theme preview restores without persisting, then save as installs and selects a fresh named copy" time="1.341"/>
+    <testcase classname="src\features\ThemeEditor.test.ts" name="code application, native editor undo and parse errors leave installed themes untouched" time="0.876"/>
+    <testcase classname="src\features\ThemeEditor.test.ts" name="preview window exercises the native sample controls at a narrow width" time="0.757"/>
+  </testsuite>
+</testsuites>

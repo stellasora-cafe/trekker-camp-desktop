@@ -1,0 +1,62 @@
+[
+  {
+    "name": "bad-manifest",
+    "build": 5,
+    "received": [
+      "/latest.json",
+      "/latest.json.sig"
+    ],
+    "responsive": true,
+    "exit": "closed"
+  },
+  {
+    "name": "bad-package",
+    "build": 5,
+    "received": [
+      "/latest.json",
+      "/latest.json.sig",
+      "/phoenix-5.nshpkg"
+    ],
+    "responsive": true,
+    "exit": "closed"
+  },
+  {
+    "name": "stage",
+    "build": 5,
+    "received": [
+      "/latest.json",
+      "/latest.json.sig",
+      "/phoenix-5.nshpkg"
+    ],
+    "responsive": true,
+    "exit": "closed"
+  },
+  {
+    "name": "activate",
+    "build": 6,
+    "received": [
+      "/latest.json",
+      "/latest.json.sig",
+      "/phoenix-6.nshpkg"
+    ],
+    "responsive": true,
+    "exit": "closed"
+  },
+  {
+    "name": "interrupt",
+    "build": 6,
+    "received": [],
+    "responsive": true,
+    "exit": "interrupted during trial"
+  },
+  {
+    "name": "rollback",
+    "build": 5,
+    "received": [
+      "/latest.json",
+      "/latest.json.sig"
+    ],
+    "responsive": true,
+    "exit": "closed"
+  }
+]

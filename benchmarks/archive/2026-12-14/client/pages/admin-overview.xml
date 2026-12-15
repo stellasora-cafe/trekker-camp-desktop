@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="2" failures="0" errors="0" skipped="0" time="3.145">
+  <testsuite name="src\features\Administration.test.ts" tests="2" failures="0" errors="0" skipped="0" time="0.965">
+    <testcase classname="src\features\Administration.test.ts" name="overview maps local Sundays, cohort dates and zero users to the Web chart labels and colors" time="0.005"/>
+    <testcase classname="src\features\Administration.test.ts" name="overview displays live local series, switches heat sources, folds and opens a moderator account" time="0.960"/>
+  </testsuite>
+</testsuites>

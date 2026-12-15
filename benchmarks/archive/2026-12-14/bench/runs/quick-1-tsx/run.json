@@ -1,0 +1,24 @@
+{
+  "name": "quick-1-tsx",
+  "engine": "tsx",
+  "fixture": "input",
+  "width": 1440,
+  "height": 900,
+  "pid": 35240,
+  "start_ms": 1797251641804,
+  "idle_ms": 4500,
+  "scroll_ms": 12500,
+  "settle_ms": 3500,
+  "speed": 1200,
+  "span": 60000,
+  "sample_ms": 500,
+  "clear": false,
+  "rich": false,
+  "exe_bytes": 31149056,
+  "processors": 16,
+  "geometry": [
+    2160,
+    1350,
+    144
+  ]
+}

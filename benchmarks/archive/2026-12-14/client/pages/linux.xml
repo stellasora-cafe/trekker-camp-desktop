@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="142.085">
+  <testsuite name="verify/pages.test.ts" tests="1" failures="0" errors="0" skipped="0" time="24.976">
+    <testcase classname="verify/pages.test.ts" name="settings, games, QR, Deck and text input through the native window" time="24.976"/>
+  </testsuite>
+</testsuites>

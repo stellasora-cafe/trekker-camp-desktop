@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="14" failures="0" errors="0" skipped="0" time="9.973">
+  <testsuite name="src\app\composer.ui.test.ts" tests="14" failures="0" errors="0" skipped="0" time="8.208">
+    <testcase classname="src\app\composer.ui.test.ts" name="composer UI inserts a table, expands spreadsheet cells and supports a raw paste" time="1.097"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer UI picks drive images, inserts inline images and renumbers after removal" time="0.510"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer uploads a pasted local image and keeps its finished attachment on reopen" time="0.425"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer UI submits a poll, tags and a local mention with a single shortcut" time="0.735"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer UI searches custom emoji aliases lazily and preserves the reaction fallback" time="1.135"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer searches and browses Unicode emoji offline without fetching account data" time="0.561"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer preserves hidden warnings and tags without submitting disabled fields" time="0.457"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer UI wraps the selected text in MFM and leaves plain text editable after cancelling a panel" time="0.461"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer UI keeps the draft during offline editing and IME composition then sends once" time="0.381"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer toolbar exposes nine labelled actions in visual and keyboard order" time="0.511"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer wraps Tab and Shift+Tab between its header and last tool" time="0.408"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer table keeps focus inside the dialog and protects IME composition" time="0.415"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer menus dismiss before the editor and an offline reaction retains the quick heart" time="0.430"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer drag resizes the editor and pressing the grip returns to its content height" time="0.680"/>
+  </testsuite>
+</testsuites>

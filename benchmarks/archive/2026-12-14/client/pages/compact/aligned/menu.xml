@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="2.190">
+  <testsuite name="src\features\Notifications.test.ts" tests="1" failures="0" errors="0" skipped="0" time="0.913">
+    <testcase classname="src\features\Notifications.test.ts" name="notification menu wraps arrow focus and reselecting the current type only closes it" time="0.913"/>
+  </testsuite>
+</testsuites>

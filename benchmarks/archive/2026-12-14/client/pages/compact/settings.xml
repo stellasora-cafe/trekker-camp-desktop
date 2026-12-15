@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="5" failures="0" errors="0" skipped="0" time="4.946">
+  <testsuite name="src\features\AdministrationSettings.test.ts" tests="5" failures="0" errors="0" skipped="0" time="3.074">
+    <testcase classname="src\features\AdministrationSettings.test.ts" name="server forms only request the current administrator&apos;s section and keep unrelated secrets out" time="0.001"/>
+    <testcase classname="src\features\AdministrationSettings.test.ts" name="server settings open info by default, discard edits and save only that group" time="1.171"/>
+    <testcase classname="src\features\AdministrationSettings.test.ts" name="only opening registration asks a question and posts the inverted field" time="0.612"/>
+    <testcase classname="src\features\AdministrationSettings.test.ts" name="email test uses the Web destination dialog and ignores a canceled action" time="0.649"/>
+    <testcase classname="src\features\AdministrationSettings.test.ts" name="SMS test saves first and keeps the configured secret when its input stays empty" time="0.642"/>
+  </testsuite>
+</testsuites>

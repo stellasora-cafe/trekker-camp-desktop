@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="5.975">
+  <testsuite name="App.test.tsx" tests="1" failures="0" errors="0" skipped="0" time="4.707">
+    <testcase classname="App.test.tsx" name="headless reads a detail, changes feeds and explicitly marks notifications read" time="4.707"/>
+  </testsuite>
+</testsuites>

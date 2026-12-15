@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="5" failures="0" errors="0" skipped="0" time="5.926">
+  <testsuite name="src\ui\media.test.tsx" tests="5" failures="0" errors="0" skipped="0" time="0.512">
+    <testcase classname="src\ui\media.test.tsx" name="media releases hidden sources and guards sensitive previews" time="0.472"/>
+    <testcase classname="src\ui\media.test.tsx" name="carousel uses the Web proportions and zoom maintains a bounded focus point" time="0.000"/>
+    <testcase classname="src\ui\media.test.tsx" name="multi-image navigation, hidden neighbors, keyboard and release after dismissal" time="0.017"/>
+    <testcase classname="src\ui\media.test.tsx" name="a single picture keeps the available width when the window limits its height" time="0.007"/>
+    <testcase classname="src\ui\media.test.tsx" name="gallery actions stay in the dialog and a swipe never exposes a hidden neighbor" time="0.016"/>
+  </testsuite>
+</testsuites>

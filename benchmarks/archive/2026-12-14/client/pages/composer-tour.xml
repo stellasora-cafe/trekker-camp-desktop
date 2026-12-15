@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="2" failures="0" errors="0" skipped="0" time="3.539">
+  <testsuite name="src\features\ComposerTour.test.ts" tests="2" failures="0" errors="0" skipped="0" time="2.292">
+    <testcase classname="src\features\ComposerTour.test.ts" name="composer tour follows six measured controls, goes back and remembers completion" time="1.800"/>
+    <testcase classname="src\features\ComposerTour.test.ts" name="closing the tip persists, current account selection and preview share the posting author" time="0.492"/>
+  </testsuite>
+</testsuites>

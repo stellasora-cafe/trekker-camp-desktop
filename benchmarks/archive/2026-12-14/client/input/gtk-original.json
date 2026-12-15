@@ -1,0 +1,216 @@
+{
+  "scenario": "pinyin",
+  "mode": "default",
+  "timeline": "animated",
+  "passed": true,
+  "checkpoints": [
+    {
+      "step": "guest",
+      "at": 1797266166883,
+      "waitMs": 565,
+      "cpuTicks": 183,
+      "engine": "xkb:us::eng",
+      "button": "srgb(238,242,248)",
+      "events": [
+        {
+          "HidePreeditText": true
+        }
+      ],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "login",
+      "at": 1797266169524,
+      "waitMs": 559,
+      "cpuTicks": 243,
+      "engine": "xkb:us::eng",
+      "button": "srgb(218,223,234)",
+      "events": [],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "composer",
+      "at": 1797266171446,
+      "waitMs": 557,
+      "cpuTicks": 407,
+      "engine": "xkb:us::eng",
+      "button": "srgb(95,199,203)",
+      "events": [
+        {
+          "HidePreeditText": true
+        }
+      ],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "seed",
+      "at": 1797266172920,
+      "waitMs": 844,
+      "cpuTicks": 518,
+      "engine": "xkb:us::eng",
+      "button": "srgb(10,169,176)",
+      "events": [
+        {
+          "HidePreeditText": true
+        }
+      ],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "candidates",
+      "at": 1797266175827,
+      "waitMs": 612,
+      "cpuTicks": 759,
+      "engine": "libpinyin",
+      "button": "srgb(95,199,203)",
+      "events": [
+        {
+          "HidePreeditText": true
+        },
+        {
+          "UpdateLookupTable": [
+            "年",
+            "你",
+            "内容",
+            "💠",
+            "内"
+          ]
+        },
+        {
+          "UpdatePreeditText": "年"
+        },
+        {
+          "UpdateLookupTable": [
+            "你",
+            "尼",
+            "你们",
+            "呢",
+            "泥"
+          ]
+        },
+        {
+          "UpdatePreeditText": "你"
+        },
+        {
+          "UpdateLookupTable": [
+            "你和",
+            "你会",
+            "霓虹灯",
+            "你好",
+            "霓虹"
+          ]
+        },
+        {
+          "UpdatePreeditText": "你和"
+        },
+        {
+          "UpdateLookupTable": [
+            "你哈",
+            "尼哈",
+            "你虾",
+            "你",
+            "尼"
+          ]
+        },
+        {
+          "UpdatePreeditText": "你哈"
+        },
+        {
+          "UpdateLookupTable": [
+            "你好",
+            "你好吗",
+            "你",
+            "尼",
+            "呢"
+          ]
+        },
+        {
+          "UpdatePreeditText": "你好"
+        }
+      ],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "guarded",
+      "at": 1797266177217,
+      "waitMs": 638,
+      "cpuTicks": 870,
+      "engine": "libpinyin",
+      "button": "srgb(95,199,203)",
+      "events": [],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "selected",
+      "at": 1797266178654,
+      "waitMs": 805,
+      "cpuTicks": 982,
+      "engine": "libpinyin",
+      "button": "srgb(10,169,176)",
+      "events": [
+        {
+          "CommitText": "你好吗"
+        },
+        {
+          "HidePreeditText": true
+        },
+        {
+          "HidePreeditText": true
+        }
+      ],
+      "requests": 0,
+      "posts": []
+    },
+    {
+      "step": "sent",
+      "at": 1797266180757,
+      "waitMs": 556,
+      "cpuTicks": 1093,
+      "engine": "libpinyin",
+      "button": "srgb(218,223,234)",
+      "events": [
+        {
+          "HidePreeditText": true
+        },
+        {
+          "HidePreeditText": true
+        },
+        {
+          "HidePreeditText": true
+        },
+        {
+          "HidePreeditText": true
+        },
+        {
+          "HidePreeditText": true
+        },
+        {
+          "HidePreeditText": true
+        },
+        {
+          "HidePreeditText": true
+        },
+        {
+          "HidePreeditText": true
+        }
+      ],
+      "requests": 1,
+      "posts": [
+        "a你好吗"
+      ]
+    }
+  ],
+  "errors": [],
+  "ibusVersion": "IBus 1.5.29-rc2",
+  "clientSyncMode": "0",
+  "autoFocus": true,
+  "focusWaitMs": 4,
+  "visibleWindows": 1,
+  "ibusWarnings": []
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="2.702">
+  <testsuite name="src\features\Widgets.test.ts" tests="1" failures="0" errors="0" skipped="0" time="1.105">
+    <testcase classname="src\features\Widgets.test.ts" name="widget fixed post form sends through the existing composer" time="1.105"/>
+  </testsuite>
+</testsuites>

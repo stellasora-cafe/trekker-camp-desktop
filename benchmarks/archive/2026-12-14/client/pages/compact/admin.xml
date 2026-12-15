@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="5" failures="0" errors="0" skipped="0" time="3.504">
+  <testsuite name="src\features\Administration.test.ts" tests="5" failures="0" errors="0" skipped="0" time="1.651">
+    <testcase classname="src\features\Administration.test.ts" name="admin routes separate staff, admin and role policy permissions" time="0.000"/>
+    <testcase classname="src\features\Administration.test.ts" name="local emoji updates preserve the current role restriction and existing image" time="0.899"/>
+    <testcase classname="src\features\Administration.test.ts" name="avatar decoration editor preserves role ids and changes only its own record" time="0.385"/>
+    <testcase classname="src\features\Administration.test.ts" name="protected manual role members are visible but immutable to moderators" time="0.367"/>
+    <testcase classname="src\features\Administration.test.ts" name="admin-only logs omit raw payloads, database sorts by size and v2 emoji keeps role ids" time="0.000"/>
+  </testsuite>
+</testsuites>

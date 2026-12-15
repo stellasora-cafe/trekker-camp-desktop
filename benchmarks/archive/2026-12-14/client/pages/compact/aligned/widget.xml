@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="2.696">
+  <testsuite name="src\features\Widgets.test.ts" tests="1" failures="0" errors="0" skipped="0" time="1.206">
+    <testcase classname="src\features\Widgets.test.ts" name="widget notifications confirm local exclusions, leave the inbox intact and preserve the filter during resize" time="1.206"/>
+  </testsuite>
+</testsuites>

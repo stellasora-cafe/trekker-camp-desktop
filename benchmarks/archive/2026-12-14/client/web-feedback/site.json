@@ -1,0 +1,17 @@
+{
+  "mark": "Phoenix 1797300142427",
+  "authorization": true,
+  "vote": true,
+  "reaction": true,
+  "undo": true,
+  "reply": true,
+  "upload": true,
+  "drive": true,
+  "notification": true,
+  "search": true,
+  "profile": true,
+  "drive-selection": true,
+  "new-notes": true,
+  "channel-burst": true,
+  "channel-read": true
+}

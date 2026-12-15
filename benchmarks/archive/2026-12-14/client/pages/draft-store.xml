@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="10" failures="0" errors="0" skipped="0" time="1.979">
+  <testsuite name="src\app\composer.persistence.test.ts" tests="10" failures="0" errors="0" skipped="0" time="1.014">
+    <testcase classname="src\app\composer.persistence.test.ts" name="a revoked failed save cannot let an update discard A while signed in as B" time="0.001"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="failed clear never revives a discarded draft through an update" time="0.000"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="revocation during the accepted post animation never restores the sent draft" time="0.000"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="late A reads or writes do not replace B and a generation change cancels the pending restart" time="0.000"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="update waits for a newer edit and retries a failed write before restarting" time="0.000"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="same account can reopen while a write is pending and only the newest edit survives" time="0.000"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="a failed draft stays scoped by both site and id and can be explicitly discarded" time="0.000"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="offline draft survives revocation, a different login and logout in windows" time="0.607"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="offline draft survives revocation, a different login and logout in linux" time="0.200"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="offline draft survives revocation, a different login and logout in macos" time="0.206"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="4" failures="0" errors="0" skipped="0" time="2.846">
+  <testsuite name="src\app\inbox.test.ts" tests="4" failures="0" errors="0" skipped="0" time="1.304">
+    <testcase classname="src\app\inbox.test.ts" name="a full grouped page offers older notifications using the last group id" time="0.001"/>
+    <testcase classname="src\app\inbox.test.ts" name="regroup cancels the old window and catch-up cursor without clearing unread or the active filter" time="0.000"/>
+    <testcase classname="src\app\inbox.test.ts" name="regroup preserves an explicit read acknowledgment while new live notifications still win" time="0.000"/>
+    <testcase classname="src\app\inbox.test.ts" name="the account preference switches the shared inbox between grouped and plain without marking read" time="1.303"/>
+  </testsuite>
+</testsuites>

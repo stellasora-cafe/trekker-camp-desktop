@@ -1,0 +1,85 @@
+{
+  "size": "1440x900",
+  "nodes": 190,
+  "copies": [
+    {
+      "name": "ruby",
+      "before": "",
+      "text": "春游 星塔 旅人归来",
+      "highlightPixels": 2351
+    },
+    {
+      "name": "table",
+      "before": "春游 星塔 旅人归来",
+      "text": "日期\t地点\n今天\t東京",
+      "highlightPixels": 1707
+    },
+    {
+      "name": "time",
+      "before": "日期\t地点\n今天\t東京",
+      "text": "集合 2023/11/15 06:13:20 (3年前)",
+      "highlightPixels": 2471
+    },
+    {
+      "name": "mixed",
+      "before": "集合 2023/11/15 06:13:20 (3年前)",
+      "text": "夜 旅 🌙 :camp: @… 地图 终",
+      "highlightPixels": 3884
+    }
+  ],
+  "paragraphs": {
+    "size": "1440x1200",
+    "matchedCards": 4,
+    "placeholders": 0,
+    "mixed": "夜 旅（たび） 🌙 :camp: @… 地图 终",
+    "readings": [
+      1,
+      1
+    ],
+    "actions": [
+      [
+        "button",
+        "🌙"
+      ],
+      [
+        "button",
+        ":camp:"
+      ],
+      [
+        "link",
+        "@…"
+      ]
+    ]
+  },
+  "roles": {
+    "ruby": "春游 星塔（ほし） 旅人归来",
+    "time": "集合 2023/11/15 06:13:20 (3年前)",
+    "table": "table",
+    "rows": [
+      "row",
+      "row"
+    ],
+    "headers": [
+      [
+        "column header",
+        "日期"
+      ],
+      [
+        "column header",
+        "地点"
+      ]
+    ],
+    "cells": [
+      [
+        "cell",
+        "今天"
+      ],
+      [
+        "cell",
+        "東京（とうきょう）"
+      ]
+    ],
+    "annotationRow": "今天 東京（とうきょう）",
+    "annotationChildren": []
+  }
+}

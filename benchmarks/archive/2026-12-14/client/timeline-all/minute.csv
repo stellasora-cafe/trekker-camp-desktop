@@ -1,0 +1,5 @@
+minute,seconds,observations,phase,visibility,unique,pages,pending,inbox,unread,fullWindows,notes,trees,animations,decoded_mib,private_mb,working_mb,private_working_mb,cpu_core_pct,gpu_pct,gpu_dedicated_mb,gpu_shared_mb,handles,gdi,user
+1,60,16,scroll,visible,160,32,0,0,0,false,180,21,4,20.121,228.355,167.965,94.272,26.561,6.538,117.066,5.397,792.313,33.638,48.609
+2,60,12,scroll,visible,368,32,0,0,0,false,200,21,5,27.607,235.552,178.406,103.935,27.527,6.841,117.205,5.284,793.739,35.009,50.546
+3,60,13,scroll,visible,577,32,0,0,0,false,200,21,5,24.311,238.546,183.623,109.15,30.196,6.938,114.969,5.363,785.324,35.017,50.421
+4,20.317,9,hidden,mixed,620,32,0,0,0,false,200,21,5,1.624,209.756,112.778,69.949,3.314,2.732,76.164,4.216,784.446,35,48.186

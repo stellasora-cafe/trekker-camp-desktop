@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="8" failures="0" errors="0" skipped="0" time="3.952">
+  <testsuite name="src\features\NoteDetail.test.ts" tests="8" failures="0" errors="0" skipped="0" time="2.608">
+    <testcase classname="src\features\NoteDetail.test.ts" name="fixed detail replies stay targeted after posting and keep the footer modal draft separate" time="0.868"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="fixed detail replies follow the displayed note and restore each target independently" time="0.271"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="fixed detail and the post widget do not change one another&apos;s text or reply target" time="0.469"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="a note follows its parent chain and returns from the selected parent with its original tab" time="0.224"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="thread previews three oldest replies, expands in place, skips quote-only children and collapses" time="0.226"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="reaction details use the selected local emoji key, with separate pure reposts and quotations" time="0.342"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="detail loads linked clips and adjacent notes with scoped channel and author cursors" time="0.206"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="thread traversal caps nested replies and stops requesting when the host row is released" time="0.003"/>
+  </testsuite>
+</testsuites>

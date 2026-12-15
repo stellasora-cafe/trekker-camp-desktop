@@ -1,0 +1,24 @@
+{
+  "name": "retain1-idle",
+  "engine": "tsx",
+  "fixture": "input",
+  "width": 1440,
+  "height": 900,
+  "pid": 44820,
+  "start_ms": 1797255379885,
+  "idle_ms": 4500,
+  "scroll_ms": 12500,
+  "settle_ms": 11500,
+  "speed": 0,
+  "span": 15000,
+  "sample_ms": 500,
+  "clear": false,
+  "rich": false,
+  "exe_bytes": 31149056,
+  "processors": 16,
+  "geometry": [
+    2160,
+    1350,
+    144
+  ]
+}

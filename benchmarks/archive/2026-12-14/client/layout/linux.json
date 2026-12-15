@@ -1,0 +1,276 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "notes": [
+      {
+        "id": 80,
+        "web": [
+          274,
+          75,
+          792,
+          155.59
+        ],
+        "native": [
+          274,
+          75,
+          792,
+          154
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          -1.59
+        ]
+      },
+      {
+        "id": 79,
+        "web": [
+          274,
+          230.59,
+          792,
+          292.23
+        ],
+        "native": [
+          274,
+          230,
+          792,
+          292
+        ],
+        "delta": [
+          0,
+          -0.59,
+          0,
+          -0.23
+        ]
+      },
+      {
+        "id": 78,
+        "web": [
+          274,
+          522.83,
+          792,
+          156.41
+        ],
+        "native": [
+          274,
+          523,
+          792,
+          156
+        ],
+        "delta": [
+          0,
+          0.17,
+          0,
+          -0.41
+        ]
+      }
+    ],
+    "previewDelta": [
+      0,
+      0.02,
+      0,
+      0
+    ],
+    "composeButtonY": 0,
+    "dialog": [
+      460,
+      32,
+      520,
+      269
+    ],
+    "input": [
+      480,
+      139,
+      480,
+      106
+    ],
+    "dialogDelta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "background": [
+      "ffffff",
+      "1f2336"
+    ],
+    "motion": {
+      "rect": [
+        444,
+        115,
+        160,
+        34
+      ],
+      "pixels": 5440,
+      "meanMaxRGB": 21.98,
+      "over16Percent": 16.8,
+      "over64Percent": 12.65,
+      "changed": 914
+    },
+    "reading": {
+      "rect": [
+        274,
+        75,
+        792,
+        604
+      ],
+      "pixels": 478368,
+      "meanMaxRGB": 2.71,
+      "over16Percent": 3.73,
+      "over64Percent": 1.58,
+      "changed": 17854
+    },
+    "composing": {
+      "rect": [
+        460,
+        32,
+        520,
+        269
+      ],
+      "pixels": 139880,
+      "meanMaxRGB": 3.76,
+      "over16Percent": 3.81,
+      "over64Percent": 2.46,
+      "changed": 5335
+    }
+  },
+  {
+    "width": 900,
+    "height": 640,
+    "notes": [
+      {
+        "id": 80,
+        "web": [
+          104,
+          75,
+          772,
+          155.59
+        ],
+        "native": [
+          104,
+          75,
+          772,
+          154
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          -1.59
+        ]
+      },
+      {
+        "id": 79,
+        "web": [
+          104,
+          230.59,
+          772,
+          292.23
+        ],
+        "native": [
+          104,
+          230,
+          772,
+          292
+        ],
+        "delta": [
+          0,
+          -0.59,
+          0,
+          -0.23
+        ]
+      },
+      {
+        "id": 78,
+        "web": [
+          104,
+          522.83,
+          772,
+          156.41
+        ],
+        "native": [
+          104,
+          523,
+          772,
+          156
+        ],
+        "delta": [
+          0,
+          0.17,
+          0,
+          -0.41
+        ]
+      }
+    ],
+    "previewDelta": [
+      0,
+      0.02,
+      0,
+      0
+    ],
+    "composeButtonY": 0,
+    "dialog": [
+      190,
+      32,
+      520,
+      269
+    ],
+    "input": [
+      210,
+      139,
+      480,
+      106
+    ],
+    "dialogDelta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "background": [
+      "ffffff",
+      "1f2336"
+    ],
+    "motion": {
+      "rect": [
+        274,
+        115,
+        160,
+        34
+      ],
+      "pixels": 5440,
+      "meanMaxRGB": 20.71,
+      "over16Percent": 15.97,
+      "over64Percent": 12.02,
+      "changed": 869
+    },
+    "reading": {
+      "rect": [
+        104,
+        75,
+        772,
+        565
+      ],
+      "pixels": 436180,
+      "meanMaxRGB": 2.89,
+      "over16Percent": 3.84,
+      "over64Percent": 1.7,
+      "changed": 16744
+    },
+    "composing": {
+      "rect": [
+        190,
+        32,
+        520,
+        269
+      ],
+      "pixels": 139880,
+      "meanMaxRGB": 3.73,
+      "over16Percent": 3.81,
+      "over64Percent": 2.45,
+      "changed": 5331
+    }
+  }
+]

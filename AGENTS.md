@@ -1,5 +1,15 @@
 # 旅人营地桌面客户端 Agent 指南
 
+## 旅人营地Phoenix 实验分支
+
+在 `旅人营地Phoenix` 上执行 Phoenix 任务时，先读[实施计划](docs/phoenix/PLAN.md)、[Agent 工作流](docs/phoenix/WORKFLOW.md)和[进度表](docs/phoenix/STATUS.md)。收到实施任务后，从进度表中第一个依赖就绪的未完成项继续。
+
+[ADR 0001](docs/phoenix/ADR-0001.md) 已确认 NSH 0.9.0 TSX + Rust Native Modules。沿用共享自绘组件、签名应用包更新与独立 mfm-rs。GPUI 和 Pure Rust 对照已归档，后续任务直接推进客户端。每位 Agent 在 `docs/phoenix/agents/` 维护接口、进度、测试及决策，并同步主 Agent。
+
+Phoenix 在 `phoenix/` 从零使用 Native Shell 构建。下文的 Go、MyGo、WebView、旧安装器与更新服务属于正式版，保留原状。Phoenix 的构建和测试以工作流为准，交付时仍遵守本仓库的许可、数据隔离、验证和发布授权要求。
+
+## 正式版
+
 本仓库维护 Windows 桌面宿主、安装器和包体更新服务。日常开发和 PR 以 `master` 为目标，客户端文案以简体中文为源。网页及供桌面端在线加载的 Misskey 前端在 [服务端仓库](https://github.com/stellasora-cafe/trekker-camp) 维护。
 
 ## 开发入口

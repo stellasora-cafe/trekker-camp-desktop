@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="3.050">
+  <testsuite name="src\features\AdministrationSettings.test.ts" tests="1" failures="0" errors="0" skipped="0" time="1.318">
+    <testcase classname="src\features\AdministrationSettings.test.ts" name="branding color picker keeps the hue and hex controls visible and saves the chosen color" time="1.318"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="1.545">
+  <testsuite name="App.test.tsx" tests="1" failures="0" errors="0" skipped="0" time="0.580">
+    <testcase classname="App.test.tsx" name="new notes stay centered on the timeline through resize and a catch-up burst" time="0.580"/>
+  </testsuite>
+</testsuites>

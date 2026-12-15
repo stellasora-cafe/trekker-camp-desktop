@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="1.217">
+  <testsuite name="src\camp\client.test.ts" tests="1" failures="0" errors="0" skipped="0" time="0.001">
+    <testcase classname="src\camp\client.test.ts" name="通知补取不会自动设为已读，用户明确操作才清空未读" time="0.001"/>
+  </testsuite>
+</testsuites>

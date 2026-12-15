@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="4.695">
+  <testsuite name="src\features\Discovery.test.ts" tests="1" failures="0" errors="0" skipped="0" time="3.590">
+    <testcase classname="src\features\Discovery.test.ts" name="discover a topic, open its timeline, insert its hashtag into the draft without posting" time="3.590"/>
+  </testsuite>
+</testsuites>

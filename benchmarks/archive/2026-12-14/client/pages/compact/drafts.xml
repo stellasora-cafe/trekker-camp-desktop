@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="10" failures="0" errors="0" skipped="0" time="1.371">
+  <testsuite name="src\app\composer.test.ts" tests="10" failures="0" errors="0" skipped="0" time="0.003">
+    <testcase classname="src\app\composer.test.ts" name="composer restores polls, pending tags, visibility and remapped image attachments per user" time="0.001"/>
+    <testcase classname="src\app\composer.test.ts" name="drafts are independent for a post, a reply, a quote and each channel" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer validates CW independently, counts final hashtags and admits valid poll-only notes" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="flushing a long note while closing creates one server draft and keeps newer edits in the next update" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer waits for edits made during save, then refuses a restart on write failure" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer retains completed uploads and ignores a cancelled upload&apos;s late completion" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer validates pasted bytes and never uploads a renamed non-image" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer verifies uncertain poll submissions after restart without sending twice" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer never repeats a successful send while its exit animation runs" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer tables preserve rectangular data, sanitize separators and replace only the selected table" time="0.000"/>
+  </testsuite>
+</testsuites>

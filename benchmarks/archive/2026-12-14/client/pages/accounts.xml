@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="4" failures="0" errors="0" skipped="0" time="6.898">
+  <testsuite name="src\features\Accounts.test.ts" tests="4" failures="0" errors="0" skipped="0" time="5.707">
+    <testcase classname="src\features\Accounts.test.ts" name="account menu opens browser authorization and cancellation keeps the current account" time="1.363"/>
+    <testcase classname="src\features\Accounts.test.ts" name="accounts can be found in settings and registration uses the welcome site" time="0.563"/>
+    <testcase classname="src\features\Accounts.test.ts" name="account management adds a second identity, switches in both menus and removes it" time="2.073"/>
+    <testcase classname="src\features\Accounts.test.ts" name="composer sends only with the selected identity while the timeline and next draft stay with the current account" time="1.708"/>
+  </testsuite>
+</testsuites>

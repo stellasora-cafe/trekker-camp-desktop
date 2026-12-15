@@ -1,0 +1,70 @@
+旅人营地 Phoenix
+StellaSora Café (stellasora-cafe) · 2026
+
+本应用为《星塔旅人》非官方社区客户端。品牌、游戏及相关素材的权利归各自权利人。
+
+随包源码
+
+本次构建使用的应用源码、配置、锁文件和构建说明随附于 source/phoenix/。
+从 source/phoenix/BUILD.md 可查阅构建步骤。LICENSES/phoenix.json 按源码文件
+列出许可和资源来源。许可证的英文原文与上游版权声明保留在 LICENSES/。
+项目仓库 https://github.com/stellasora-cafe/trekker-camp-desktop
+
+应用代码
+
+• Phoenix 原创应用逻辑、站点协议、原生模块和工具按各文件中的 Apache-2.0
+  声明提供。Copyright (c) 2026 StellaSora Café (stellasora-cafe) contributors。
+  参见 Apache-2.0.txt。
+
+• Phoenix 于 2026-12-14 将旅人营地 Web 端界面移植为 NSH 原生界面。
+  移植部分包括页面、帖子、交互、主题及 MFM 排版与动画，已改写为 TSX，
+  并加入桌面输入、原生绘制和生命周期管理。相应的组合前端及移植文件按
+  GNU AGPL v3 only 提供，保留原作者署名与其他组件各自适用的许可。
+  Copyright syuilo and misskey-project
+  Copyright trekker-camp contributors
+  参见 AGPL-3.0-only.txt 与 https://github.com/stellasora-cafe/trekker-camp 。
+
+• Tabler Icons 3.35.0 的 outline 路径用于自绘控件。
+  Copyright (c) 2020-2025 Paweł Kuna。参见 Tabler-MIT.txt。
+  https://github.com/tabler/tabler-icons
+
+• Native Shell 0.9.0，Copyright 2026 Longbridge。参见 NSH-Apache-2.0.txt。
+  Windows 版由 Phoenix 修改输入法服务的生命周期，补丁位于
+  source/phoenix/ext/nsh-windows-0.9.0.patch。
+  https://github.com/longbridge/nsh/tree/v0.9.0
+
+• @misskey-dev/emoji-data 17.0.3（Unicode 表情字符与名称）。参见 emoji-misskey.txt、
+  LICENSE-CLDR.txt 和 LICENSE-EMOJILIB.txt。
+
+• mfm-rs 0.1.0，Copyright (c) 2026 HePudding。参见 mfm-rs-MIT.txt，
+  以及随库提供的 mfm-js-MIT.txt、emoji-misskey.txt、emoji-twemoji-parser.txt。
+  https://github.com/HePudding/mfm-rs/tree/607cbe5084f607e73510e41dfc7fd2d605214c71
+
+• 本次 Windows 构建所用 Rust 库、QuickJS、LLRT 及其余运行时依赖的版本、
+  来源和许可路径见 LICENSES/rust-dependencies.json。Rust 标准库的完整声明见
+  LICENSES/rust-std/COPYRIGHT-library.html。mac 0.1.1 的作者为 Jonathan Reem，
+  本包采用其 Apache-2.0 许可。wuff 的 WOFF2 相关文件另保留原作者声明。
+  Copyright 2014 Google Inc. All Rights Reserved.
+  Copyright 2015 Google Inc. All Rights Reserved.
+
+• 数学排版使用 RaTeX 和 KaTeX。参见 RaTeX-MIT.txt 和 KaTeX-MIT.txt。
+  代码高亮使用 Syntect、Oniguruma，原文及作者声明在 rust/ 对应组件目录中。
+  gpu-descriptor、gpu-descriptor-types 和 profiling 采用 Apache-2.0 许可选项。
+  hexf-parse 使用 CC0-1.0。与 dxcompiler.dll 同目录的 dxcompiler.LICENSE-LLVM.txt、
+  dxcompiler.LICENSE-MIT.txt、dxcompiler.LICENSE-MS.txt 保留了原有许可。
+
+• 个人二维码由 Project Nayuki 的 qrcodegen 1.8.0 生成，许可见 qrcodegen-MIT.txt。
+  Windows 嵌入页通过 webview2-rs 调用系统 WebView2，许可见 webview2-rs-MIT.txt。
+  游戏、脚本与动态页面由所连接的站点提供。
+
+图像与字体
+
+• 营地帐篷双星图标、应用图标及浅色横版字标取自营地公开品牌资源。用途与来源
+  见 Branding.md。代码许可不扩展至品牌、字体及独立美术授权。
+• 本应用使用 MiSans 字体，© 小米科技有限责任公司。字体由营地站点按需提供，
+  本包不分发 MiSans 字体文件。系统字体用于回退。官方页面 https://hyperos.mi.com/font/zh/
+• 数学公式使用原生宿主内置的 KaTeX 字体，采用 SIL Open Font License 1.1。
+  版权与完整许可见 LICENSES/rust/nsh-base-0.9.0/fonts/katex.LICENSE.txt。
+• 帖子附件、头像、自定义表情及远程站点图片由站点提供，按各自权利与许可使用。
+
+各组成部分的担保与责任范围以相应许可证为准。

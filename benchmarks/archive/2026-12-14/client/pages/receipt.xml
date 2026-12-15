@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="1" failures="0" errors="0" skipped="0" time="2.302">
+  <testsuite name="App.test.tsx" tests="1" failures="0" errors="0" skipped="0" time="0.984">
+    <testcase classname="App.test.tsx" name="a lost receipt resolves in place with one create, no extra controls or success overlay" time="0.984"/>
+  </testsuite>
+</testsuites>

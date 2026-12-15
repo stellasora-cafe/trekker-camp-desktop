@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="4" failures="0" errors="0" skipped="0" time="2.685">
+  <testsuite name="src\features\NoteDetail.test.ts" tests="4" failures="0" errors="0" skipped="0" time="1.602">
+    <testcase classname="src\features\NoteDetail.test.ts" name="fixed detail waits for a delayed receipt across release and reopen without replaying a draft" time="0.001"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="fixed detail replies stay targeted after posting and keep the footer modal draft separate" time="0.882"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="fixed detail replies follow the displayed note and restore each target independently" time="0.262"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="fixed detail and the post widget do not change one another&apos;s text or reply target" time="0.457"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: Apache-2.0
+# Phoenix Linux-specific changes to longbridge/nsh 0.9.0.
+--- nsh-platform-linux-0.9.0/src/app.rs
++++ nsh-platform-linux-0.9.0/src/app.rs
+@@ -518,3 +518,28 @@
+-fn initial_environment() -> Environment {
++// Modified by Phoenix. In a restricted container WebKitGTK can abort
++// the entire process while starting its D-Bus proxy. Preserve the browser
++// fallback when the container forbids the namespace used by Bubblewrap.
++fn web_views_available() -> bool {
++    if !cfg!(feature = "webview") {
++        return false;
++    }
++    if !std::path::Path::new("/.dockerenv").exists()
++        && !std::path::Path::new("/run/.containerenv").exists()
++    {
++        return true;
++    }
++    static READY: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *READY.get_or_init(|| {
++        std::process::Command::new("/usr/bin/bwrap")
++            .args(["--ro-bind", "/", "/", "--", "/bin/true"])
++            .stdin(std::process::Stdio::null())
++            .stdout(std::process::Stdio::null())
++            .stderr(std::process::Stdio::null())
++            .status()
++            .is_ok_and(|status| status.success())
++    })
++}
++
++fn initial_environment() -> Environment {
++    let web_views = web_views_available();
+     Environment {
+         window: nsh_core::Size::new(nsh_core::geometry::px(0.0), nsh_core::geometry::px(0.0)),
+@@ -528,5 +553,5 @@
+         // WebKitGTK, in builds with it.
+-        web_views: cfg!(feature = "webview"),
+-        webview_requests: cfg!(feature = "webview"),
+-        web_evaluate: cfg!(feature = "webview"),
++        web_views,
++        webview_requests: web_views,
++        web_evaluate: web_views,
+         // wgpu, in builds with it, until it finds no GPU.
+--- nsh-linux-app-0.9.0/src/lib.rs
++++ nsh-linux-app-0.9.0/src/lib.rs
+@@ -14,2 +14,30 @@
+ pub fn main() -> std::process::ExitCode {
++    // Modified by Phoenix. GTK4 in IBus 1.5.29 drops HidePreeditText ('h')
++    // during synchronous key processing. Preserve any explicit preference.
++    let ibus = std::env::var_os("GTK_IM_MODULE").map_or_else(
++        || std::env::var_os("XMODIFIERS").is_some_and(|value| value == "@im=ibus"),
++        |value| value == "ibus",
++    );
++    if ibus && std::env::var_os("IBUS_ENABLE_SYNC_MODE").is_none() {
++        use std::os::unix::process::CommandExt;
++        use std::process::Command;
++        if Command::new("/usr/bin/ibus")
++            .env("LC_ALL", "C")
++            .arg("version")
++            .output()
++            .is_ok_and(|version| {
++                version.status.success()
++                    && version.stdout.split(|byte| matches!(byte, b'-' | b'\n')).next()
++                        == Some(b"IBus 1.5.29".as_slice())
++            })
++        {
++            // Re-exec before checking for pending app updates. No process-wide
++            // setenv races, and no changes to the user's desktop session.
++            let error = Command::new("/proc/self/exe")
++                .args(std::env::args_os().skip(1))
++                .env("IBUS_ENABLE_SYNC_MODE", "0")
++                .exec();
++            eprintln!("Unable to restart Phoenix for IBus 1.5.29: {error}");
++        }
++    }
+     use nsh_platform_linux::{AppSource, AssetBase, Bundle};
+--- nsh-platform-linux-0.9.0/src/text_input.rs
++++ nsh-platform-linux-0.9.0/src/text_input.rs
+@@ -540,5 +540,7 @@
+         let c = self.clone();
+-        glib::idle_add_local_once(move || {
++        // Modified by Phoenix. Match changed(): complete a committed edit
++        // before continuous GDK redraws can starve a default-priority idle.
++        glib::idle_add_local_full(glib::Priority::HIGH_IDLE, move || {
+             let Some((_, view, input)) = c.get() else {
+-                return;
++                return glib::ControlFlow::Break;
+             };
+@@ -546,3 +548,3 @@
+                 // Another composition started: this one's value waits for it.
+-                return;
++                return glib::ControlFlow::Break;
+             }
+@@ -554,2 +556,3 @@
+             }
++            glib::ControlFlow::Break
+         });

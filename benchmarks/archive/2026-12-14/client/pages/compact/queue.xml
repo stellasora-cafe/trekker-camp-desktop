@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="5" failures="0" errors="0" skipped="0" time="3.544">
+  <testsuite name="src\features\AdministrationQueue.test.ts" tests="5" failures="0" errors="0" skipped="0" time="1.255">
+    <testcase classname="src\features\AdministrationQueue.test.ts" name="queue access filters unsupported names before management and redacts a webhook secret" time="0.001"/>
+    <testcase classname="src\features\AdministrationQueue.test.ts" name="job graph keeps both extrema and timeline marks unknown attempts without inventing times" time="0.000"/>
+    <testcase classname="src\features\AdministrationQueue.test.ts" name="moderator queue refreshes only visible metrics, debounces search and stops on exit" time="0.825"/>
+    <testcase classname="src\features\AdministrationQueue.test.ts" name="pause and state removal require confirmation, resume runs directly and refreshes the queue" time="0.206"/>
+    <testcase classname="src\features\AdministrationQueue.test.ts" name="expanded job refreshes independently, loads logs on demand and confirms removal" time="0.223"/>
+  </testsuite>
+</testsuites>

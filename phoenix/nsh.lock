@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "phoenix-native",
+      "version": "0.1.0",
+      "path": "ext/phoenix-native",
+      "module": "phoenix-native"
+    }
+  ]
+}

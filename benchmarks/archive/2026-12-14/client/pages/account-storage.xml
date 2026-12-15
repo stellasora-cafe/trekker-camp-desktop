@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="2" failures="0" errors="0" skipped="0" time="0.938">
+  <testsuite name="src\app\accounts.test.ts" tests="2" failures="0" errors="0" skipped="0" time="0.001">
+    <testcase classname="src\app\accounts.test.ts" name="account selection survives restarts while credential, avatar query and private fields stay out of the directory" time="0.001"/>
+    <testcase classname="src\app\accounts.test.ts" name="a temporarily locked device keeps additional credentials in memory only" time="0.000"/>
+  </testsuite>
+</testsuites>

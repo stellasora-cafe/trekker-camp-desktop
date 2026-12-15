@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="379" failures="0" errors="0" skipped="0" time="401.338">
+  <testsuite name="ext\phoenix-native\src\lib.rs" tests="5" failures="0" errors="0" skipped="0" time="0.000">
+    <testcase classname="ext\phoenix-native\src\lib.rs" name="mfm::tests::desktop_modes_and_limits" time="0.000"/>
+    <testcase classname="ext\phoenix-native\src\lib.rs" name="dpapi::tests::rejects_corrupt_or_empty_records" time="0.000"/>
+    <testcase classname="ext\phoenix-native\src\lib.rs" name="dpapi::tests::round_trip_and_isolation" time="0.000"/>
+    <testcase classname="ext\phoenix-native\src\lib.rs" name="entry::tests::scopes_cannot_redirect_paths_or_move_data_between_profiles" time="0.000"/>
+    <testcase classname="ext\phoenix-native\src\lib.rs" name="entry::tests::a_failed_replacement_keeps_the_last_saved_draft" time="0.000"/>
+  </testsuite>
+  <testsuite name="App.test.tsx" tests="21" failures="0" errors="0" skipped="0" time="32.498">
+    <testcase classname="App.test.tsx" name="headless supported shell displays a guest feed and cancels browser login" time="2.887"/>
+    <testcase classname="App.test.tsx" name="headless incompatible shell stops before login or subscription" time="0.026"/>
+    <testcase classname="App.test.tsx" name="headless reads a detail, changes feeds and explicitly marks notifications read" time="4.033"/>
+    <testcase classname="App.test.tsx" name="emoji muting is confirmed, restored across restarts and reversible without posting a reaction" time="6.398"/>
+    <testcase classname="App.test.tsx" name="widgets can be reordered by drag or keyboard controls, removed and restored on a narrow window" time="3.539"/>
+    <testcase classname="App.test.tsx" name="trend charts follow the open widget, refresh in place and stop in the background" time="0.085"/>
+    <testcase classname="App.test.tsx" name="settings can add and restore a muted emoji once its original post has left the window" time="3.236"/>
+    <testcase classname="App.test.tsx" name="a reply in the notification widget shares actions with the feed without stealing its controls" time="2.227"/>
+    <testcase classname="App.test.tsx" name="the renote menu sends only the selected action and preserves the original audience on quotes" time="0.213"/>
+    <testcase classname="App.test.tsx" name="renoting without a comment uses the explicit first menu action" time="0.447"/>
+    <testcase classname="App.test.tsx" name="the note menu reads state on demand, retries a failed read and toggles favorites and thread alerts" time="0.460"/>
+    <testcase classname="App.test.tsx" name="inbox cards preserve content warnings and do not expand reaction alerts into posts" time="1.644"/>
+    <testcase classname="App.test.tsx" name="headless IME preedit keeps the draft intact, return inserts a line and Ctrl+Enter sends once" time="2.680"/>
+    <testcase classname="App.test.tsx" name="a freshly posted note reads just now between shared clock ticks" time="0.134"/>
+    <testcase classname="App.test.tsx" name="headless a cancelled picker leaves the post editable" time="1.705"/>
+    <testcase classname="App.test.tsx" name="favorites use the Web icon dialog without any success text" time="0.254"/>
+    <testcase classname="App.test.tsx" name="the desktop connection bar follows the network, not streaming reconnects" time="0.214"/>
+    <testcase classname="App.test.tsx" name="Web renote toast stays centered and does not block the card underneath" time="0.403"/>
+    <testcase classname="App.test.tsx" name="a lost receipt resolves in place with one create, no extra controls or success overlay" time="1.237"/>
+    <testcase classname="App.test.tsx" name="the top of the timeline follows incoming notes without showing a prompt" time="0.365"/>
+    <testcase classname="App.test.tsx" name="new notes stay centered on the timeline through resize and a catch-up burst" time="0.311"/>
+  </testsuite>
+  <testsuite name="src\app\composer.persistence.test.ts" tests="10" failures="0" errors="0" skipped="0" time="1.542">
+    <testcase classname="src\app\composer.persistence.test.ts" name="a revoked failed save cannot let an update discard A while signed in as B" time="0.001"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="failed clear never revives a discarded draft through an update" time="0.003"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="revocation during the accepted post animation never restores the sent draft" time="0.001"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="late A reads or writes do not replace B and a generation change cancels the pending restart" time="0.000"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="update waits for a newer edit and retries a failed write before restarting" time="0.001"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="same account can reopen while a write is pending and only the newest edit survives" time="0.000"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="a failed draft stays scoped by both site and id and can be explicitly discarded" time="0.001"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="offline draft survives revocation, a different login and logout in windows" time="0.911"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="offline draft survives revocation, a different login and logout in linux" time="0.350"/>
+    <testcase classname="src\app\composer.persistence.test.ts" name="offline draft survives revocation, a different login and logout in macos" time="0.274"/>
+  </testsuite>
+  <testsuite name="src\app\composer.test.ts" tests="10" failures="0" errors="0" skipped="0" time="0.004">
+    <testcase classname="src\app\composer.test.ts" name="composer restores polls, pending tags, visibility and remapped image attachments per user" time="0.001"/>
+    <testcase classname="src\app\composer.test.ts" name="drafts are independent for a post, a reply, a quote and each channel" time="0.001"/>
+    <testcase classname="src\app\composer.test.ts" name="composer validates CW independently, counts final hashtags and admits valid poll-only notes" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="flushing a long note while closing creates one server draft and keeps newer edits in the next update" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer waits for edits made during save, then refuses a restart on write failure" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer retains completed uploads and ignores a cancelled upload&apos;s late completion" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer validates pasted bytes and never uploads a renamed non-image" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer verifies uncertain poll submissions after restart without sending twice" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer never repeats a successful send while its exit animation runs" time="0.000"/>
+    <testcase classname="src\app\composer.test.ts" name="composer tables preserve rectangular data, sanitize separators and replace only the selected table" time="0.000"/>
+  </testsuite>
+  <testsuite name="src\app\composer.ui.test.ts" tests="14" failures="0" errors="0" skipped="0" time="12.852">
+    <testcase classname="src\app\composer.ui.test.ts" name="composer UI inserts a table, expands spreadsheet cells and supports a raw paste" time="0.942"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer UI picks drive images, inserts inline images and renumbers after removal" time="0.487"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer uploads a pasted local image and keeps its finished attachment on reopen" time="0.415"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer UI submits a poll, tags and a local mention with a single shortcut" time="1.588"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer UI searches custom emoji aliases lazily and preserves the reaction fallback" time="2.456"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer searches and browses Unicode emoji offline without fetching account data" time="2.097"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer preserves hidden warnings and tags without submitting disabled fields" time="1.070"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer UI wraps the selected text in MFM and leaves plain text editable after cancelling a panel" time="0.545"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer UI keeps the draft during offline editing and IME composition then sends once" time="0.472"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer toolbar exposes nine labelled actions in visual and keyboard order" time="0.561"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer wraps Tab and Shift+Tab between its header and last tool" time="0.467"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer table keeps focus inside the dialog and protects IME composition" time="0.489"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer menus dismiss before the editor and an offline reaction retains the quick heart" time="0.582"/>
+    <testcase classname="src\app\composer.ui.test.ts" name="composer drag resizes the editor and pressing the grip returns to its content height" time="0.681"/>
+  </testsuite>
+  <testsuite name="src\app\desktop-lifecycle.test.ts" tests="7" failures="0" errors="0" skipped="0" time="1.261">
+    <testcase classname="src\app\desktop-lifecycle.test.ts" name="browser approval stays active across close until confirmed or cancelled" time="0.521"/>
+    <testcase classname="src\app\desktop-lifecycle.test.ts" name="browser approval stays active across quit until confirmed or cancelled" time="0.066"/>
+    <testcase classname="src\app\desktop-lifecycle.test.ts" name="browser approval stays active across update until confirmed or cancelled" time="0.067"/>
+    <testcase classname="src\app\desktop-lifecycle.test.ts" name="tray quit during upload and a ready package both protect a newly edited draft" time="0.154"/>
+    <testcase classname="src\app\desktop-lifecycle.test.ts" name="verified updates share the centered desktop status bar and stay available until applied" time="0.099"/>
+    <testcase classname="src\app\desktop-lifecycle.test.ts" name="a background package rejection stays in settings instead of prompting on the timeline" time="0.094"/>
+    <testcase classname="src\app\desktop-lifecycle.test.ts" name="a failed credential deletion blocks automatic login in a fresh application" time="0.259"/>
+  </testsuite>
+  <testsuite name="src\app\resources.test.ts" tests="3" failures="0" errors="0" skipped="0" time="0.064">
+    <testcase classname="src\app\resources.test.ts" name="overlapping static updates keep both paths and retry only failed images" time="0.000"/>
+    <testcase classname="src\app\resources.test.ts" name="login and logout reuse in-flight MiSans weights and retry missing ones" time="0.048"/>
+    <testcase classname="src\app\resources.test.ts" name="a late font or static image cannot leak across sites" time="0.016"/>
+  </testsuite>
+  <testsuite name="src\app\updates.test.ts" tests="2" failures="0" errors="0" skipped="0" time="0.000">
+    <testcase classname="src\app\updates.test.ts" name="revision affects only same-site public resources and keeps URL arguments intact" time="0.000"/>
+    <testcase classname="src\app\updates.test.ts" name="rejected update keeps the current package and cannot restart with an unsaved draft" time="0.000"/>
+  </testsuite>
+  <testsuite name="src\app\window.test.ts" tests="15" failures="0" errors="0" skipped="0" time="0.192">
+    <testcase classname="src\app\window.test.ts" name="two-way pagination never loses the adjacent row when the data window slides" time="0.183"/>
+    <testcase classname="src\app\window.test.ts" name="a boundary duplicate updates its row without displacing an extra page" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="catch-up across a long outage returns the newest bounded interval" time="0.001"/>
+    <testcase classname="src\app\window.test.ts" name="loading newer posts consumes both buffered and just-delivered duplicates" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a late reconnect page cannot evict a live notification from a full window" time="0.001"/>
+    <testcase classname="src\app\window.test.ts" name="an in-flight unread count cannot undo a live read acknowledgment" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a local post does not skip the outage gap or move below older buffered posts" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a failed reaction rolls back only the reaction after a successful poll vote" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a delayed poll refresh keeps reactions acknowledged since the vote" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a reply from the feed updates the parent and a delayed renote preserves its new counters" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a slow detail read keeps a reply and reaction sent while it was loading" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a refresh started before posting keeps the acknowledged post and concurrent reaction" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a delayed response that hides a post replaces stale content and its replies" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="guest policy changes cancel stale pages and keep featured notes separate" time="0.004"/>
+    <testcase classname="src\app\window.test.ts" name="guest reading pages in both directions without retaining the entire public timeline" time="0.001"/>
+  </testsuite>
+  <testsuite name="src\camp\client.test.ts" tests="17" failures="0" errors="0" skipped="0" time="0.010">
+    <testcase classname="src\camp\client.test.ts" name="匿名接口与版本握手隔离设备凭据，独立客户端可在网页归档未发布时工作" time="0.001"/>
+    <testcase classname="src\camp\client.test.ts" name="一次性领取的浏览器授权经过账号核对再持久化，视图中没有私密字段" time="0.000"/>
+    <testcase classname="src\camp\client.test.ts" name="跨站授权、附带密钥的授权地址、拒绝、过期和账号不匹配均不会覆盖凭据" time="0.002"/>
+    <testcase classname="src\camp\client.test.ts" name="已取消的授权即使迟到也不会污染下一次登录" time="0.000"/>
+    <testcase classname="src\camp\client.test.ts" name="浏览器授权写入凭据时取消并清理成功" time="0.000"/>
+    <testcase classname="src\camp\client.test.ts" name="浏览器授权写入凭据时取消并清理受阻" time="0.000"/>
+    <testcase classname="src\camp\client.test.ts" name="浏览器授权写入凭据时取消并立即重新授权" time="0.001"/>
+    <testcase classname="src\camp\client.test.ts" name="系统凭据保存失败时保留内存会话并明确告知" time="0.000"/>
+    <testcase classname="src\camp\client.test.ts" name="会话撤销清理本机身份，普通断网不清理" time="0.000"/>
+    <testcase classname="src\camp\client.test.ts" name="注销只撤销标记为当前的桌面会话，不会注销别的设备" time="0.000"/>
+    <testcase classname="src\camp\client.test.ts" name="维护和外站跳转分开处理，426 暂停业务调用直到新握手" time="0.001"/>
+    <testcase classname="src\camp\client.test.ts" name="按 ID 合并分页、保留当前阅读位置、更新已存在的内容" time="0.001"/>
+    <testcase classname="src\camp\client.test.ts" name="网盘、提及、纯投票及投票提交沿用设备授权" time="0.001"/>
+    <testcase classname="src\camp\client.test.ts" name="发送核对包含本人回复、转帖和频道帖，保留附件、可见范围及时间" time="0.000"/>
+    <testcase classname="src\camp\client.test.ts" name="通知补取不会自动设为已读，用户明确操作才清空未读" time="0.000"/>
+    <testcase classname="src\camp\client.test.ts" name="图片用 multipart 上传，可取消，回复使用上传的 ID，拒绝重复点击" time="0.001"/>
+    <testcase classname="src\camp\client.test.ts" name="发送结果未知和限流均不会自动重放，回应与撤销保留各自协议" time="0.000"/>
+  </testsuite>
+  <testsuite name="src\camp\preview.test.ts" tests="3" failures="0" errors="0" skipped="0" time="0.025">
+    <testcase classname="src\camp\preview.test.ts" name="preview metadata never includes the device session, fragments or third-party image requests" time="0.000"/>
+    <testcase classname="src\camp\preview.test.ts" name="only two previews fetch at a time and leaving a page cancels unobserved work" time="0.022"/>
+    <testcase classname="src\camp\preview.test.ts" name="preview cache evicts older cards, keeps a bounded description and reuses site images" time="0.003"/>
+  </testsuite>
+  <testsuite name="src\camp\stream.test.ts" tests="6" failures="0" errors="0" skipped="0" time="1.021">
+    <testcase classname="src\camp\stream.test.ts" name="实时连接按桌面版本、设备头鉴权，去重通知与帖子并分派热更新" time="0.001"/>
+    <testcase classname="src\camp\stream.test.ts" name="断线恢复后重新订阅本地时间线，触发补漏，遇到 4001 立即停止" time="1.016"/>
+    <testcase classname="src\camp\stream.test.ts" name="匿名实时连接关闭时忽略迟到的握手，既不发送令牌也不发起订阅" time="0.001"/>
+    <testcase classname="src\camp\stream.test.ts" name="关闭访客时间线仍能接收资源热更新，且不加入帖子频道" time="0.000"/>
+    <testcase classname="src\camp\stream.test.ts" name="频道、列表与天线复用已登录的主连接，按视图去重并在最后一个观察者离开时退订" time="0.001"/>
+    <testcase classname="src\camp\stream.test.ts" name="重新登录后不会恢复上个账号的频道，迟到的清理也不影响新账号" time="0.001"/>
+  </testsuite>
+  <testsuite name="src\features\AccountSettings.test.ts" tests="12" failures="0" errors="0" skipped="0" time="6.263">
+    <testcase classname="src\features\AccountSettings.test.ts" name="settings routes and Web word mute syntax retain expressions and grouped words" time="0.000"/>
+    <testcase classname="src\features\AccountSettings.test.ts" name="settings projection rejects stale accounts and excludes secret fields" time="0.000"/>
+    <testcase classname="src\features\AccountSettings.test.ts" name="profile saves only the edited field and refreshes account state" time="0.995"/>
+    <testcase classname="src\features\AccountSettings.test.ts" name="a privacy switch submits instantly without a second confirmation" time="0.413"/>
+    <testcase classname="src\features\AccountSettings.test.ts" name="blocking menu sends the target account id only after choosing unblock" time="0.397"/>
+    <testcase classname="src\features\AccountSettings.test.ts" name="revoking another device requires the Web confirmation and leaves the desktop signed in" time="0.412"/>
+    <testcase classname="src\features\AccountSettings.test.ts" name="account archives map mute and muting and reject Webhook responses from another account" time="0.000"/>
+    <testcase classname="src\features\AccountSettings.test.ts" name="account data only imports permitted categories and sends the selected drive file" time="0.401"/>
+    <testcase classname="src\features\AccountSettings.test.ts" name="account exports submit the Web filters with no import for a moved account" time="0.384"/>
+    <testcase classname="src\features\AccountSettings.test.ts" name="new Webhook starts with Web defaults and no automatic test request" time="0.431"/>
+    <testcase classname="src\features\AccountSettings.test.ts" name="editing a Webhook does not test or delete it until asked" time="2.446"/>
+    <testcase classname="src\features\AccountSettings.test.ts" name="other account settings show role policies and mark all chats read by user action" time="0.384"/>
+  </testsuite>
+  <testsuite name="src\features\Administration.test.ts" tests="16" failures="0" errors="0" skipped="0" time="9.524">
+    <testcase classname="src\features\Administration.test.ts" name="admin routes separate staff, admin and role policy permissions" time="0.000"/>
+    <testcase classname="src\features\Administration.test.ts" name="ordinary accounts make no staff requests and cannot see the control panel" time="0.853"/>
+    <testcase classname="src\features\Administration.test.ts" name="moderation responses omit private account and file transport fields and guard encrypted reports" time="0.000"/>
+    <testcase classname="src\features\Administration.test.ts" name="admin local user list uses offset and confirms suspension before sending" time="0.500"/>
+    <testcase classname="src\features\Administration.test.ts" name="file moderation checks both sources and confirms edits and deletion" time="1.672"/>
+    <testcase classname="src\features\Administration.test.ts" name="Heartlink reports stay in the Web workflow while ordinary reports can be resolved" time="0.552"/>
+    <testcase classname="src\features\Administration.test.ts" name="announcement dates use local time and preserve original seconds on an unchanged edit" time="0.000"/>
+    <testcase classname="src\features\Administration.test.ts" name="reactivating an expired announcement clears only its former archive deadline" time="0.401"/>
+    <testcase classname="src\features\Administration.test.ts" name="local emoji updates preserve the current role restriction and existing image" time="0.436"/>
+    <testcase classname="src\features\Administration.test.ts" name="emoji bulk update carries only selected ids and honors the delete confirmation" time="0.510"/>
+    <testcase classname="src\features\Administration.test.ts" name="avatar decoration editor preserves role ids and changes only its own record" time="0.400"/>
+    <testcase classname="src\features\Administration.test.ts" name="policy-only manager opens tools outside admin and sees only permitted actions" time="0.613"/>
+    <testcase classname="src\features\Administration.test.ts" name="invites submit an explicit count and use the invite/delete endpoint" time="1.976"/>
+    <testcase classname="src\features\Administration.test.ts" name="protected manual role members are visible but immutable to moderators" time="1.063"/>
+    <testcase classname="src\features\Administration.test.ts" name="admin-only logs omit raw payloads, database sorts by size and v2 emoji keeps role ids" time="0.002"/>
+    <testcase classname="src\features\Administration.test.ts" name="advertisement updates preserve dates, priority and the server weekday mask" time="0.546"/>
+  </testsuite>
+  <testsuite name="src\features\Collections.test.ts" tests="21" failures="0" errors="0" skipped="0" time="28.752">
+    <testcase classname="src\features\Collections.test.ts" name="collections recognizes complete native routes, leaving malformed and unrelated paths alone" time="0.001"/>
+    <testcase classname="src\features\Collections.test.ts" name="collection API pages both ways, distinguishes favorite IDs and preserves list order" time="0.001"/>
+    <testcase classname="src\features\Collections.test.ts" name="collection feeds defer bursts without changing visible notes and release late callbacks" time="0.002"/>
+    <testcase classname="src\features\Collections.test.ts" name="real native directory, feed, detail and return via nav-channels" time="2.169"/>
+    <testcase classname="src\features\Collections.test.ts" name="real native directory, feed, detail and return via nav-lists" time="0.512"/>
+    <testcase classname="src\features\Collections.test.ts" name="real native directory, feed, detail and return via nav-antennas" time="0.464"/>
+    <testcase classname="src\features\Collections.test.ts" name="real native directory, feed, detail and return via nav-clips" time="0.469"/>
+    <testcase classname="src\features\Collections.test.ts" name="favorites retries a failed page and removes the note through its own menu in one request" time="2.007"/>
+    <testcase classname="src\features\Collections.test.ts" name="removing a note from its clip is a direct note menu action" time="1.860"/>
+    <testcase classname="src\features\Collections.test.ts" name="announcements separate active, past and explicit read confirmation" time="1.866"/>
+    <testcase classname="src\features\Collections.test.ts" name="incoming requests target the follower, outgoing cancellations target the followee" time="3.093"/>
+    <testcase classname="src\features\Collections.test.ts" name="list creation opens management and correctly updates member reply preferences" time="3.243"/>
+    <testcase classname="src\features\Collections.test.ts" name="channel sections use scoped feeds, and the composer binds to the current channel" time="2.772"/>
+    <testcase classname="src\features\Collections.test.ts" name="archived sensitive channels retain the Web badge and show their overview and pinned notes" time="3.346"/>
+    <testcase classname="src\features\Collections.test.ts" name="note menu opens the clip picker, retries adding to a newly created clip without duplicating it" time="0.522"/>
+    <testcase classname="src\features\Collections.test.ts" name="clips remove an already clipped note only after explicit confirmation" time="0.487"/>
+    <testcase classname="src\features\Collections.test.ts" name="channel settings save one drive banner, color and ordered pins before explicit archive confirmation" time="2.569"/>
+    <testcase classname="src\features\Collections.test.ts" name="a public list opens its members, likes and imports a named copy, keeping the source list untouched" time="1.497"/>
+    <testcase classname="src\features\Collections.test.ts" name="switching antenna uses its own subscription and removes a matching note only after confirmation" time="0.481"/>
+    <testcase classname="src\features\Collections.test.ts" name="list deletion confirms the selected list and returns to the directory" time="0.900"/>
+    <testcase classname="src\features\Collections.test.ts" name="explicit search restrictions block scoped note and member search without blocking the feeds" time="0.490"/>
+  </testsuite>
+  <testsuite name="src\features\DeckSound.test.ts" tests="3" failures="0" errors="0" skipped="0" time="2.442">
+    <testcase classname="src\features\DeckSound.test.ts" name="Deck restores silent defaults and strips URLs from active and inactive profile sounds" time="0.000"/>
+    <testcase classname="src\features\DeckSound.test.ts" name="only tl-column passes its current sound to an accepted live event, never an old or silent item" time="0.000"/>
+    <testcase classname="src\features\DeckSound.test.ts" name="Deck opens the Web sound form for its five sources, previews without saving and keeps HTTP loads quiet" time="2.441"/>
+  </testsuite>
+  <testsuite name="src\features\Discovery.test.ts" tests="24" failures="0" errors="0" skipped="0" time="46.614">
+    <testcase classname="src\features\Discovery.test.ts" name="discovery only claims supported native routes and respects relationship privacy" time="0.000"/>
+    <testcase classname="src\features\Discovery.test.ts" name="cursor pagination uses assignment IDs and offset pagination advances by server rows" time="0.000"/>
+    <testcase classname="src\features\Discovery.test.ts" name="local search submits on Enter, retries a failed query, opens a real NoteCard and detail" time="2.121"/>
+    <testcase classname="src\features\Discovery.test.ts" name="search respects accounts limited to people, without retargeting a direct note query" time="1.374"/>
+    <testcase classname="src\features\Discovery.test.ts" name="Web search uses the submitted handle or tag, with ordinary search on cancel" time="2.438"/>
+    <testcase classname="src\features\Discovery.test.ts" name="search hides user lookup and author picking when only notes are allowed" time="1.489"/>
+    <testcase classname="src\features\Discovery.test.ts" name="search shows both Web permission messages without a submit control when all search is disabled" time="1.343"/>
+    <testcase classname="src\features\Discovery.test.ts" name="search for a camper, follow explicitly, cancel unfollow once and re-read the server relationship" time="2.864"/>
+    <testcase classname="src\features\Discovery.test.ts" name="self profile uses pinned and regular posts without exposing follow; attachment filter requests the proper mode" time="1.593"/>
+    <testcase classname="src\features\Discovery.test.ts" name="discover a topic, open its timeline, insert its hashtag into the draft without posting" time="2.102"/>
+    <testcase classname="src\features\Discovery.test.ts" name="avatar opens a locked camper and only an explicit confirmation cancels a pending request" time="2.003"/>
+    <testcase classname="src\features\Discovery.test.ts" name="pick a local author, reject an inverted time range and submit both filters" time="1.451"/>
+    <testcase classname="src\features\Discovery.test.ts" name="catalog pages use the right account endpoints, like cursors and compact script-free previews" time="0.001"/>
+    <testcase classname="src\features\Discovery.test.ts" name="gallery keeps sensitive previews covered, opens the native viewer, likes and confirms removal" time="4.652"/>
+    <testcase classname="src\features\Discovery.test.ts" name="static page reads nested sections, MFM and a NoteCard using the canonical path" time="1.574"/>
+    <testcase classname="src\features\Discovery.test.ts" name="a script, dynamic block or unsupported media rejects the entire native page before reading embedded notes" time="1.567"/>
+    <testcase classname="src\features\Discovery.test.ts" name="Play search and likes stay native and opening the game requires the explicit WebView action" time="2.585"/>
+    <testcase classname="src\features\Discovery.test.ts" name="user hashtag lookup searches people and profile followers resolve the account behind each relation" time="1.914"/>
+    <testcase classname="src\features\Discovery.test.ts" name="profile achievements use Web order and keep another camper&apos;s criteria and locked cards private" time="1.457"/>
+    <testcase classname="src\features\Discovery.test.ts" name="profile activity shares the daily heatmap query and permits folding each plot" time="2.464"/>
+    <testcase classname="src\features\Discovery.test.ts" name="profile actions require an explicit mute duration, preserve cancellation and target specified posts" time="3.894"/>
+    <testcase classname="src\features\Discovery.test.ts" name="gallery edits use original drive file flags, then update and delete only the author&apos;s post" time="5.945"/>
+    <testcase classname="src\features\Discovery.test.ts" name="profile public collections, activity and grid page sizes follow Web routes and relation IDs" time="0.006"/>
+    <testcase classname="src\features\Discovery.test.ts" name="profile tabs hide private reactions and open a sensitive attachment&apos;s note after explicit reveal" time="1.776"/>
+  </testsuite>
+  <testsuite name="src\features\DrivePicker.test.ts" tests="4" failures="0" errors="0" skipped="0" time="7.225">
+    <testcase classname="src\features\DrivePicker.test.ts" name="drive picker keeps selections and releases old thumbnails at 900" time="4.439"/>
+    <testcase classname="src\features\DrivePicker.test.ts" name="drive picker keeps selections and releases old thumbnails at 1440" time="2.464"/>
+    <testcase classname="src\features\DrivePicker.test.ts" name="drive picker retries offline, masks sensitive images, and keeps the draft on cancellation" time="0.290"/>
+    <testcase classname="src\features\DrivePicker.test.ts" name="drive picker ignores a late response and retries only the failed page" time="0.032"/>
+  </testsuite>
+  <testsuite name="src\features\EmojiPalette.test.ts" tests="7" failures="0" errors="0" skipped="0" time="5.730">
+    <testcase classname="src\features\EmojiPalette.test.ts" name="palette settings reorder and rename items, add a custom emoji, copy and paste, then clear deleted defaults" time="2.104"/>
+    <testcase classname="src\features\EmojiPalette.test.ts" name="saved reaction and main defaults drive one reaction and consecutive insertions at the draft caret" time="1.897"/>
+    <testcase classname="src\features\EmojiPalette.test.ts" name="palette size, rows and bottom drawer apply to the real picker preview" time="0.964"/>
+    <testcase classname="src\features\EmojiPalette.test.ts" name="successive insertions advance the UTF-16 caret by each emoji and preserve the suffix" time="0.000"/>
+    <testcase classname="src\features\EmojiPalette.test.ts" name="palette sync resolves differences only after consent and sends only the selected scope" time="0.765"/>
+    <testcase classname="src\features\EmojiPalette.test.ts" name="registry preserves device records and refuses to overwrite a changed account override" time="0.000"/>
+    <testcase classname="src\features\EmojiPalette.test.ts" name="palette merging, cross-list drag, deleting the final choice and restricted reactions match the Web rules" time="0.000"/>
+  </testsuite>
+  <testsuite name="src\features\Instance.test.ts" tests="9" failures="0" errors="0" skipped="0" time="22.209">
+    <testcase classname="src\features\Instance.test.ts" name="instance claims only supported routes and honors exact emoji aliases, codes and visibility" time="0.000"/>
+    <testcase classname="src\features\Instance.test.ts" name="chart transformations preserve signed deltas, chronological retention and account ad preferences" time="0.000"/>
+    <testcase classname="src\features\Instance.test.ts" name="the one-shot Misskey icon effect uses 32 finite native trajectories with the Web starting band" time="0.024"/>
+    <testcase classname="src\features\Instance.test.ts" name="site overview keeps account-only invitation hidden and emoji lookup opens the detailed native panel" time="2.671"/>
+    <testcase classname="src\features\Instance.test.ts" name="contact discloses device details only when opened, without submitting a report" time="2.894"/>
+    <testcase classname="src\features\Instance.test.ts" name="the camp credits open native Misskey details, claim a treasure only on click and prefill a draft" time="6.223"/>
+    <testcase classname="src\features\Instance.test.ts" name="eligible inviters see quotas and cannot copy expired or delete used codes" time="3.765"/>
+    <testcase classname="src\features\Instance.test.ts" name="instance charts share real API shapes and rebuild on day or hour changes" time="5.082"/>
+    <testcase classname="src\features\Instance.test.ts" name="public role opens the assigned users then loads the role timeline into a NoteCard" time="1.549"/>
+  </testsuite>
+  <testsuite name="src\features\InterfaceSettings.test.ts" tests="8" failures="0" errors="0" skipped="0" time="12.920">
+    <testcase classname="src\features\InterfaceSettings.test.ts" name="Deck adds a live source and a notification column, keeps the choice and restores the ordinary shell" time="3.939"/>
+    <testcase classname="src\features\InterfaceSettings.test.ts" name="moving or popping a stacked column never leaves a stale group after deleting the first member" time="0.000"/>
+    <testcase classname="src\features\InterfaceSettings.test.ts" name="Web navbar saves drag ordering, adds a QR reader and leaves profile display native" time="3.742"/>
+    <testcase classname="src\features\InterfaceSettings.test.ts" name="manual theme change respects the site&apos;s device sync confirmation and switch settings are per account" time="3.952"/>
+    <testcase classname="src\features\InterfaceSettings.test.ts" name="narrow Web settings search moves between results and opens a single pane" time="0.427"/>
+    <testcase classname="src\features\InterfaceSettings.test.ts" name="sensitive media asks before revealing only when enabled through the Web preferences" time="0.223"/>
+    <testcase classname="src\features\InterfaceSettings.test.ts" name="canceling a requested reaction confirmation leaves the post untouched" time="0.637"/>
+    <testcase classname="src\features\InterfaceSettings.test.ts" name="native lookup goes to local profiles and hashtag routes and keeps federation disabled" time="0.000"/>
+  </testsuite>
+  <testsuite name="src\features\MediaPlayer.test.ts" tests="3" failures="0" errors="0" skipped="0" time="2.180">
+    <testcase classname="src\features\MediaPlayer.test.ts" name="headless a mixed gallery only plays the revealed audio and releases it when paging to a video" time="1.278"/>
+    <testcase classname="src\features\MediaPlayer.test.ts" name="headless hiding, ending and backgrounding the audio viewer release the current player" time="0.717"/>
+    <testcase classname="src\features\MediaPlayer.test.ts" name="ordinary attachments use compact download rows, stay out of galleries and retain warnings" time="0.184"/>
+  </testsuite>
+  <testsuite name="src\features\Navigation.test.ts" tests="3" failures="0" errors="0" skipped="0" time="3.743">
+    <testcase classname="src\features\Navigation.test.ts" name="games keep the native index and run the selected page inside the desktop client" time="1.934"/>
+    <testcase classname="src\features\Navigation.test.ts" name="notification filter, mentions and specified notes keep separate rows and leave the widget intact" time="1.808"/>
+    <testcase classname="src\features\Navigation.test.ts" name="word mute matches CW and body together, restarts global regexes and ignores the author&apos;s posts" time="0.000"/>
+  </testsuite>
+  <testsuite name="src\features\NoteCard.test.ts" tests="5" failures="0" errors="0" skipped="0" time="1.372">
+    <testcase classname="src\features\NoteCard.test.ts" name="a quoted note keeps its own disclosure, attachments and poll inside its card" time="0.560"/>
+    <testcase classname="src\features\NoteCard.test.ts" name="my pure repost collapses until expanded and its own menu only removes the repost" time="0.168"/>
+    <testcase classname="src\features\NoteCard.test.ts" name="another user&apos;s repost offers report and channel, opening details preserves the repost id" time="0.178"/>
+    <testcase classname="src\features\NoteCard.test.ts" name="reaction overflow opens the reactions tab without sending a reaction and keeps mine available" time="0.186"/>
+    <testcase classname="src\features\NoteCard.test.ts" name="like-only cards put the count beside the heart, without a duplicate reaction chip" time="0.280"/>
+  </testsuite>
+  <testsuite name="src\features\NoteDetail.test.ts" tests="5" failures="0" errors="0" skipped="0" time="1.159">
+    <testcase classname="src\features\NoteDetail.test.ts" name="a note follows its parent chain and returns from the selected parent with its original tab" time="0.523"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="thread previews three oldest replies, expands in place, skips quote-only children and collapses" time="0.295"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="reaction details use the selected local emoji key, with separate pure reposts and quotations" time="0.167"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="detail loads linked clips and adjacent notes with scoped channel and author cursors" time="0.171"/>
+    <testcase classname="src\features\NoteDetail.test.ts" name="thread traversal caps nested replies and stops requesting when the host row is released" time="0.002"/>
+  </testsuite>
+  <testsuite name="src\features\NotePoll.test.ts" tests="8" failures="0" errors="0" skipped="0" time="15.422">
+    <testcase classname="src\features\NotePoll.test.ts" name="headless NoteCard poll warning, preview, cancel and single vote with server readback" time="4.973"/>
+    <testcase classname="src\features\NotePoll.test.ts" name="headless NoteCard long poll stays out of the tree until both gates are open" time="1.405"/>
+    <testcase classname="src\features\NotePoll.test.ts" name="headless NoteCard multiple choice protects a saved vote and permits the next option" time="2.857"/>
+    <testcase classname="src\features\NotePoll.test.ts" name="headless NoteCard guest poll prompts for login before showing confirmation" time="1.331"/>
+    <testcase classname="src\features\NotePoll.test.ts" name="headless NoteCard expired zero-vote polls show results immediately" time="1.410"/>
+    <testcase classname="src\features\NotePoll.test.ts" name="headless NoteCard read-only polls have no local controls" time="1.325"/>
+    <testcase classname="src\features\NotePoll.test.ts" name="headless NoteCard expiry closes a pending confirmation without submitting" time="0.111"/>
+    <testcase classname="src\features\NotePoll.test.ts" name="headless NoteCard reconciles another device&apos;s vote without a second submission" time="2.011"/>
+  </testsuite>
+  <testsuite name="src\features\PostActions.test.ts" tests="6" failures="0" errors="0" skipped="0" time="8.486">
+    <testcase classname="src\features\PostActions.test.ts" name="author cancels deletion, then deletes and edits the same note without reposting" time="1.000"/>
+    <testcase classname="src\features\PostActions.test.ts" name="author pinning refreshes the account so the next click unpins" time="1.552"/>
+    <testcase classname="src\features\PostActions.test.ts" name="soft word filtering hides the body until requested and other authors have no delete or pin" time="0.161"/>
+    <testcase classname="src\features\PostActions.test.ts" name="restoring a server draft keeps its reaction restriction, hashtags and visibility until successful send" time="0.495"/>
+    <testcase classname="src\features\PostActions.test.ts" name="a saved post schedules one update and can be unscheduled without publishing" time="2.976"/>
+    <testcase classname="src\features\PostActions.test.ts" name="a specified post adds a recipient through the picker and sends only that recipient" time="2.303"/>
+  </testsuite>
+  <testsuite name="src\features\PreferenceProfiles.test.ts" tests="6" failures="0" errors="0" skipped="0" time="5.504">
+    <testcase classname="src\features\PreferenceProfiles.test.ts" name="Web profile menu names the device, creates the first explicitly enabled backup and stops when disabled" time="1.856"/>
+    <testcase classname="src\features\PreferenceProfiles.test.ts" name="Web backup restoration uses the owner override, keeps foreign records and never opts into sync" time="0.745"/>
+    <testcase classname="src\features\PreferenceProfiles.test.ts" name="a picked .misskeypreferences file round trips without cloud writes or replacing other settings on malformed input" time="0.881"/>
+    <testcase classname="src\features\PreferenceProfiles.test.ts" name="the three-minute clock backs up only changed preferences and stops on sign-out" time="0.289"/>
+    <testcase classname="src\features\PreferenceProfiles.test.ts" name="empty backup picker and management folders use the Web registry scope and delete only on command" time="1.734"/>
+    <testcase classname="src\features\PreferenceProfiles.test.ts" name="remote name collisions, concurrent edits, deleted keys and revoked sessions prevent overwriting" time="0.000"/>
+  </testsuite>
+  <testsuite name="src\features\Rooms.test.ts" tests="23" failures="0" errors="0" skipped="0" time="12.497">
+    <testcase classname="src\features\Rooms.test.ts" name="rooms accept only camp paths and strip encrypted or mismatched message content" time="0.000"/>
+    <testcase classname="src\features\Rooms.test.ts" name="a full page of Heartlink controls and tombstones retains the raw cursor without exposing content" time="0.000"/>
+    <testcase classname="src\features\Rooms.test.ts" name="outbound chat checks room ownership, device protocol and page lifetime before dispatch" time="0.000"/>
+    <testcase classname="src\features\Rooms.test.ts" name="drive paging keeps the last visible cursor and multipart uploads target only the chosen folder" time="0.000"/>
+    <testcase classname="src\features\Rooms.test.ts" name="drive retries, enters a folder, previews a sensitive image, uploads and returns to root" time="1.115"/>
+    <testcase classname="src\features\Rooms.test.ts" name="DM requests never expose envelopes, fetch protected files or send plain text" time="0.450"/>
+    <testcase classname="src\features\Rooms.test.ts" name="chat pages older messages, resumes on foreground and sends once only after an explicit press" time="0.721"/>
+    <testcase classname="src\features\Rooms.test.ts" name="a protocol upgrade between reading and pressing send closes the plain input without posting" time="0.470"/>
+    <testcase classname="src\features\Rooms.test.ts" name="only a focused writable room accepts Ctrl+Enter and the UTF-8 limit preserves long drafts" time="0.560"/>
+    <testcase classname="src\features\Rooms.test.ts" name="chat Enter preference keeps IME and modified Enter from sending and shows only other senders" time="0.502"/>
+    <testcase classname="src\features\Rooms.test.ts" name="chat policy keeps a read-only member out of the plain room editor" time="0.438"/>
+    <testcase classname="src\features\Rooms.test.ts" name="a revoked desktop session during room preflight never dispatches text or retains its view" time="0.548"/>
+    <testcase classname="src\features\Rooms.test.ts" name="an uncertain write keeps its text through the composer overlay and never auto-retries" time="0.466"/>
+    <testcase classname="src\features\Rooms.test.ts" name="drive validates names, role upload limits, selection counts and stale destinations before requests" time="0.000"/>
+    <testcase classname="src\features\Rooms.test.ts" name="drive bulk move preserves selection on cancel and waits for a destination confirmation" time="1.550"/>
+    <testcase classname="src\features\Rooms.test.ts" name="drive creates a folder and renames its file and the folder in narrow navigation" time="2.513"/>
+    <testcase classname="src\features\Rooms.test.ts" name="drive skips an oversized selection and uploads the remaining files one by one" time="0.564"/>
+    <testcase classname="src\features\Rooms.test.ts" name="drive deep links reconstruct the directory and reject another owner&apos;s private file" time="0.000"/>
+    <testcase classname="src\features\Rooms.test.ts" name="file information loads attached posts lazily and preserves the Web delete confirmation" time="0.504"/>
+    <testcase classname="src\features\Rooms.test.ts" name="room attachment upload is deferred and refuses a protocol change before or during upload" time="0.000"/>
+    <testcase classname="src\features\Rooms.test.ts" name="a plain chat can send a single drive file without uploading it again" time="0.580"/>
+    <testcase classname="src\features\Rooms.test.ts" name="room owner edits metadata on the native tab while retaining a pending chat draft" time="1.514"/>
+    <testcase classname="src\features\Rooms.test.ts" name="encrypted rooms never expose metadata or invoke plain member operations" time="0.000"/>
+  </testsuite>
+  <testsuite name="src\features\SoundSettings.test.ts" tests="4" failures="0" errors="0" skipped="0" time="3.770">
+    <testcase classname="src\features\SoundSettings.test.ts" name="Web sounds listen respects mute and gains, releases active audio and resets only event choices" time="1.457"/>
+    <testcase classname="src\features\SoundSettings.test.ts" name="drive audio preloads silently, a long file awaits confirmation and remains a draft up to Save" time="0.906"/>
+    <testcase classname="src\features\SoundSettings.test.ts" name="adding a reaction plays the account&apos;s sound once and undo stays quiet" time="1.061"/>
+    <testcase classname="src\features\SoundSettings.test.ts" name="short sounds decode once per asset revision and release every buffer on sign out" time="0.346"/>
+  </testsuite>
+  <testsuite name="src\features\Statusbar.test.ts" tests="5" failures="0" errors="0" skipped="0" time="1.875">
+    <testcase classname="src\features\Statusbar.test.ts" name="statusbar preferences retain Web defaults, generated IDs, sizing and width-based scrolling" time="0.000"/>
+    <testcase classname="src\features\Statusbar.test.ts" name="list summaries include attachments, polls and nested posts with content warnings intact" time="0.000"/>
+    <testcase classname="src\features\Statusbar.test.ts" name="Web statusbar editor adds a list, manually saves labels, restores the row for this account and deletes it" time="1.268"/>
+    <testcase classname="src\features\Statusbar.test.ts" name="RSS source changes on manual save, ticker switches persist and only filtered links open" time="0.460"/>
+    <testcase classname="src\features\Statusbar.test.ts" name="the statusbar uses a five-second floor and pauses background refresh for both RSS and the list" time="0.146"/>
+  </testsuite>
+  <testsuite name="src\features\ThemeSettings.test.ts" tests="4" failures="0" errors="0" skipped="0" time="1.784">
+    <testcase classname="src\features\ThemeSettings.test.ts" name="the 21 Web themes match the reference compiler across 399 native palette entries" time="0.027"/>
+    <testcase classname="src\features\ThemeSettings.test.ts" name="theme imports parse data only and reject invalid references, duplicate IDs and executable expressions" time="0.004"/>
+    <testcase classname="src\features\ThemeSettings.test.ts" name="switching light themes changes the actual compose button and persists alongside a separate dark choice" time="1.271"/>
+    <testcase classname="src\features\ThemeSettings.test.ts" name="theme preview is reversible, the installed theme is selectable and only custom entries can be uninstalled" time="0.482"/>
+  </testsuite>
+  <testsuite name="src\features\TimelineFilter.test.ts" tests="4" failures="0" errors="0" skipped="0" time="1.718">
+    <testcase classname="src\features\TimelineFilter.test.ts" name="timeline media and repost choices reach both feeds, sensitive notes remain individually revealable" time="0.853"/>
+    <testcase classname="src\features\TimelineFilter.test.ts" name="timeline header picks a list directly and opens its native note feed" time="0.390"/>
+    <testcase classname="src\features\TimelineFilter.test.ts" name="fixed post form preserves a separate reply draft and sends ordinary notes without leaving the timeline" time="0.475"/>
+    <testcase classname="src\features\TimelineFilter.test.ts" name="timeline stream parameters omit UI-only options and handle local media after switching back from following" time="0.000"/>
+  </testsuite>
+  <testsuite name="src\features\UrlPreview.test.ts" tests="1" failures="0" errors="0" skipped="0" time="1.679">
+    <testcase classname="src\features\UrlPreview.test.ts" name="a warning hides the entire preview, same-page anchors share one card and silent links stay silent" time="1.679"/>
+  </testsuite>
+  <testsuite name="src\features\VisitorChart.test.ts" tests="7" failures="0" errors="0" skipped="0" time="0.569">
+    <testcase classname="src\features\VisitorChart.test.ts" name="calendar bars are chronological, bounded to 30 local dates and use the web minimum scale" time="0.000"/>
+    <testcase classname="src\features\VisitorChart.test.ts" name="activity chart shows only read counts, supports pointer and keyboard inspection, and reuses data on wake" time="0.394"/>
+    <testcase classname="src\features\VisitorChart.test.ts" name="activity policy prevents loading or exposing a chart" time="0.033"/>
+    <testcase classname="src\features\VisitorChart.test.ts" name="an empty read series stays empty without fabricating zero counts" time="0.024"/>
+    <testcase classname="src\features\VisitorChart.test.ts" name="a chart mounted offscreen waits for the foreground, with a single request in the narrow layout" time="0.024"/>
+    <testcase classname="src\features\VisitorChart.test.ts" name="activity errors stay in the panel until an explicit retry" time="0.023"/>
+    <testcase classname="src\features\VisitorChart.test.ts" name="a late visitor response cannot re-open the chart or replace a newer guest dashboard" time="0.071"/>
+  </testsuite>
+  <testsuite name="src\features\Welcome.test.ts" tests="11" failures="0" errors="0" skipped="0" time="0.638">
+    <testcase classname="src\features\Welcome.test.ts" name="classic intro, repeat and resume keep the same seam and native clock speed" time="0.000"/>
+    <testcase classname="src\features\Welcome.test.ts" name="classic photo uses only the background URL and receives the new asset revision" time="0.000"/>
+    <testcase classname="src\features\Welcome.test.ts" name="classic guest dashboard and featured cards at 1440" time="0.365"/>
+    <testcase classname="src\features\Welcome.test.ts" name="classic guest dashboard and featured cards at 1200" time="0.032"/>
+    <testcase classname="src\features\Welcome.test.ts" name="classic guest dashboard and featured cards at 900" time="0.032"/>
+    <testcase classname="src\features\Welcome.test.ts" name="classic guest dashboard and featured cards at 390" time="0.033"/>
+    <testcase classname="src\features\Welcome.test.ts" name="guest controls respect instance policies while independent featured posts remain public" time="0.025"/>
+    <testcase classname="src\features\Welcome.test.ts" name="a statistics outage does not hide new public notes after waking up" time="0.035"/>
+    <testcase classname="src\features\Welcome.test.ts" name="a disabled local timeline stays hidden even with visible statistics" time="0.024"/>
+    <testcase classname="src\features\Welcome.test.ts" name="featured warnings hide media until opened and close on background" time="0.045"/>
+    <testcase classname="src\features\Welcome.test.ts" name="featured galleries stop at four files, preserve the sensitive cover and clamp long text" time="0.045"/>
+  </testsuite>
+  <testsuite name="src\features\Widgets.test.ts" tests="8" failures="0" errors="0" skipped="0" time="24.382">
+    <testcase classname="src\features\Widgets.test.ts" name="widget order keeps the default trio and sanitizes saved options without reviving a removed widget" time="0.000"/>
+    <testcase classname="src\features\Widgets.test.ts" name="analog and digital clocks share offset calculations and activity days use local dates and all note categories" time="0.000"/>
+    <testcase classname="src\features\Widgets.test.ts" name="RSS removes non-web links, coalesces matching in-flight requests and keeps at most nine photos" time="0.000"/>
+    <testcase classname="src\features\Widgets.test.ts" name="the widget editor adds a clock, persists its display size and lays out all three clocks" time="16.750"/>
+    <testcase classname="src\features\Widgets.test.ts" name="memo edits debounce into the Web account registry and the explicit save cancels its timer" time="3.801"/>
+    <testcase classname="src\features\Widgets.test.ts" name="activity switches views without another chart fetch and sensitive photos use the NoteCard media control" time="1.555"/>
+    <testcase classname="src\features\Widgets.test.ts" name="a timeline widget switches between the main list and a scoped live feed and keeps featured note actions distinct" time="2.134"/>
+    <testcase classname="src\features\Widgets.test.ts" name="RSS and online counts stop polling in the background and resume in the foreground" time="0.140"/>
+  </testsuite>
+  <testsuite name="src\platform\sound.test.ts" tests="3" failures="0" errors="0" skipped="0" time="0.001">
+    <testcase classname="src\platform\sound.test.ts" name="sound preferences restore Web defaults, silence and only the ID of a selected drive file" time="0.000"/>
+    <testcase classname="src\platform\sound.test.ts" name="inactive, muted, zero volume and silent sounds never request an asset or a drive file" time="0.000"/>
+    <testcase classname="src\platform\sound.test.ts" name="a pending drive lookup cannot replay after logout or suppress another account&apos;s event" time="0.000"/>
+  </testsuite>
+  <testsuite name="src\platform\tests\platform.test.ts" tests="7" failures="0" errors="0" skipped="0" time="0.536">
+    <testcase classname="src\platform\tests\platform.test.ts" name="Windows encrypts scoped records or rejects writes without a data directory" time="0.040"/>
+    <testcase classname="src\platform\tests\platform.test.ts" name="headless linux reports temporary drafts without native storage" time="0.005"/>
+    <testcase classname="src\platform\tests\platform.test.ts" name="headless macos reports temporary drafts without native storage" time="0.005"/>
+    <testcase classname="src\platform\tests\platform.test.ts" name="desktop preferences are scoped to an account and site" time="0.005"/>
+    <testcase classname="src\platform\tests\platform.test.ts" name="headless desktop only opens HTTP(S) links without user credentials" time="0.006"/>
+    <testcase classname="src\platform\tests\platform.test.ts" name="headless picker rejects renamed files and oversize images" time="0.467"/>
+    <testcase classname="src\platform\tests\platform.test.ts" name="headless desktop hides to tray, reopens and lets an unsaved draft cancel quit" time="0.007"/>
+  </testsuite>
+  <testsuite name="src\ui\MfmIntegration.test.ts" tests="13" failures="0" errors="0" skipped="0" time="41.054">
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="MFM headless windows nested note spans, links and reaction permissions" time="2.090"/>
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="MFM headless macos nested note spans, links and reaction permissions" time="1.653"/>
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="MFM headless linux nested note spans, links and reaction permissions" time="1.581"/>
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="MFM reveals annotations only on disclosure and keeps nested actions accessible" time="19.362"/>
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="the composer&apos;s nested font and border keep the same annotated emoji label after posting" time="4.196"/>
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="MFM styles bare URLs, shows local paths and opens the original link" time="1.334"/>
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="MFM mentions distinguish the signed-in user, keep an avatar and open the account" time="1.365"/>
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="MFM mentions show initials if the avatar endpoint fails after expanding a warning" time="1.405"/>
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="MFM headless Phoenix card gates media, embeds once and reacts via an emoji" time="1.671"/>
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="MFM local custom emoji remains copyable after reacting, including in a warning" time="1.853"/>
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="MFM local reader can use custom reactions on likeOnlyForRemote notes" time="1.658"/>
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="MFM guest custom emoji opens authentication without creating a reaction" time="1.551"/>
+    <testcase classname="src\ui\MfmIntegration.test.ts" name="MFM headless Phoenix card mounts a late image only after expanding a long note" time="1.334"/>
+  </testsuite>
+  <testsuite name="src\ui\MfmSparkle.test.ts" tests="4" failures="0" errors="0" skipped="0" time="0.072">
+    <testcase classname="src\ui\MfmSparkle.test.ts" name="MFM sparkle samples Web positions, coupled lifetime and size, weighted color and next delay" time="0.000"/>
+    <testcase classname="src\ui\MfmSparkle.test.ts" name="MFM sparkle reuses four native channels and stops timers without remounting the child" time="0.026"/>
+    <testcase classname="src\ui\MfmSparkle.test.ts" name="MFM reduced motion never starts a sparkle timer or native channel" time="0.003"/>
+    <testcase classname="src\ui\MfmSparkle.test.ts" name="MFM sparkle keeps four channels across two minutes and skips a backlog on wake" time="0.043"/>
+  </testsuite>
+  <testsuite name="src\ui\RichText.test.tsx" tests="11" failures="0" errors="0" skipped="0" time="0.271">
+    <testcase classname="src\ui\RichText.test.tsx" name="muting skips GIF and Twemoji sources, preserving both codes when the placeholder fails" time="0.039"/>
+    <testcase classname="src\ui\RichText.test.tsx" name="a nested timestamp copies its visible label through borders, motion, blur and ruby" time="0.055"/>
+    <testcase classname="src\ui\RichText.test.tsx" name="a border preserves literal fallbacks, ruby bases and inline emoji in the native selection" time="0.012"/>
+    <testcase classname="src\ui\RichText.test.tsx" name="short CJK ruby readings share their bases evenly without changing spoken or copied words" time="0.011"/>
+    <testcase classname="src\ui\RichText.test.tsx" name="MFM table exposes headers and data cells, selection retains the ruby base once" time="0.012"/>
+    <testcase classname="src\ui\RichText.test.tsx" name="ruby headers are announced once, interactive and mixed cells retain their controls" time="0.012"/>
+    <testcase classname="src\ui\RichText.test.tsx" name="MFM visible rows share their AST and release it on recycling" time="0.027"/>
+    <testcase classname="src\ui\RichText.test.tsx" name="positive delays leave jitter and rainbow neutral, including while the composer covers a card" time="0.049"/>
+    <testcase classname="src\ui\RichText.test.tsx" name="a blurred composer backdrop parks native animation clocks and reuses the mounted tree" time="0.024"/>
+    <testcase classname="src\ui\RichText.test.tsx" name="MFM matches the MiSans weights for ruby, body and table without reparsing" time="0.015"/>
+    <testcase classname="src\ui\RichText.test.tsx" name="MFM headless native spans, interactions, accessibility and background" time="0.015"/>
+  </testsuite>
+  <testsuite name="src\ui\UnicodeEmoji.test.ts" tests="4" failures="0" errors="0" skipped="0" time="0.033">
+    <testcase classname="src\ui\UnicodeEmoji.test.ts" name="Unicode symbols use the Web Twemoji file names and reject arbitrary text" time="0.001"/>
+    <testcase classname="src\ui\UnicodeEmoji.test.ts" name="Unicode windows inline metrics, copy text and unavailable-image fallback" time="0.021"/>
+    <testcase classname="src\ui\UnicodeEmoji.test.ts" name="Unicode macos inline metrics, copy text and unavailable-image fallback" time="0.005"/>
+    <testcase classname="src\ui\UnicodeEmoji.test.ts" name="Unicode linux inline metrics, copy text and unavailable-image fallback" time="0.007"/>
+  </testsuite>
+  <testsuite name="src\ui\media.test.tsx" tests="5" failures="0" errors="0" skipped="0" time="0.529">
+    <testcase classname="src\ui\media.test.tsx" name="media releases hidden sources and guards sensitive previews" time="0.485"/>
+    <testcase classname="src\ui\media.test.tsx" name="carousel uses the Web proportions and zoom maintains a bounded focus point" time="0.000"/>
+    <testcase classname="src\ui\media.test.tsx" name="multi-image navigation, hidden neighbors, keyboard and release after dismissal" time="0.019"/>
+    <testcase classname="src\ui\media.test.tsx" name="a single picture keeps the available width when the window limits its height" time="0.007"/>
+    <testcase classname="src\ui\media.test.tsx" name="gallery actions stay in the dialog and a swipe never exposes a hidden neighbor" time="0.018"/>
+  </testsuite>
+  <testsuite name="src\ui\mfm.test.ts" tests="12" failures="0" errors="0" skipped="0" time="0.003">
+    <testcase classname="src\ui\mfm.test.ts" name="MFM preserves nested ruby, function arguments and plain text through QuickJS" time="0.000"/>
+    <testcase classname="src\ui\mfm.test.ts" name="MFM labels inline attachments from the visible nodes and keeps the copy channel distinct" time="0.000"/>
+    <testcase classname="src\ui\mfm.test.ts" name="MFM borders retain alpha on their shaded edges and nested font fallbacks stay literal" time="0.000"/>
+    <testcase classname="src\ui\mfm.test.ts" name="MFM preserves an invalid timestamp&apos;s visible fallback through an inline box" time="0.000"/>
+    <testcase classname="src\ui\mfm.test.ts" name="MFM converts all 20 node kinds and branch-specific fields" time="0.000"/>
+    <testcase classname="src\ui\mfm.test.ts" name="MFM table preserves nested content, attachment indices are one-based" time="0.000"/>
+    <testcase classname="src\ui\mfm.test.ts" name="MFM gallery excludes only rendered attachments and folds long notes safely" time="0.000"/>
+    <testcase classname="src\ui\mfm.test.ts" name="MFM unixtime and note headers use the same local date and relative time" time="0.000"/>
+    <testcase classname="src\ui\mfm.test.ts" name="MFM emoji keeps signed resource URLs and requests still frames only for motion" time="0.000"/>
+    <testcase classname="src\ui\mfm.test.ts" name="MFM canonical mentions use the site&apos;s avatar endpoint and keep the local port" time="0.000"/>
+    <testcase classname="src\ui\mfm.test.ts" name="MFM validates links, colors, timings and zoom depth" time="0.000"/>
+    <testcase classname="src\ui\mfm.test.ts" name="MFM budget fallback keeps all source text and records a counter" time="0.001"/>
+  </testsuite>
+</testsuites>

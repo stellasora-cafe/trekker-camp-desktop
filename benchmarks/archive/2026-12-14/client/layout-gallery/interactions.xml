@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nsh test" tests="13" failures="0" errors="0" skipped="0" time="1.226">
+  <testsuite name="src\app\window.test.ts" tests="13" failures="0" errors="0" skipped="0" time="0.156">
+    <testcase classname="src\app\window.test.ts" name="two-way pagination never loses the adjacent row when the data window slides" time="0.153"/>
+    <testcase classname="src\app\window.test.ts" name="a boundary duplicate updates its row without displacing an extra page" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="catch-up across a long outage returns the newest bounded interval" time="0.001"/>
+    <testcase classname="src\app\window.test.ts" name="loading newer posts consumes both buffered and just-delivered duplicates" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a late reconnect page cannot evict a live notification from a full window" time="0.001"/>
+    <testcase classname="src\app\window.test.ts" name="an in-flight unread count cannot undo a live read acknowledgment" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a local post does not skip the outage gap or move below older buffered posts" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a failed reaction rolls back only the reaction after a successful poll vote" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a delayed poll refresh keeps reactions acknowledged since the vote" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a reply from the feed updates the parent and a delayed renote preserves its new counters" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a slow detail read keeps a reply and reaction sent while it was loading" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a refresh started before posting keeps the acknowledged post and concurrent reaction" time="0.000"/>
+    <testcase classname="src\app\window.test.ts" name="a delayed response that hides a post replaces stale content and its replies" time="0.000"/>
+  </testsuite>
+</testsuites>

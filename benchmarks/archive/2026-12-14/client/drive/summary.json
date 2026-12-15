@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-15",
+  "zone": "Asia/Shanghai",
+  "host": {
+    "os": "Windows 11 x64 10.0.26300",
+    "profile": "debug",
+    "nsh": "0.9.0",
+    "phoenixNative": "0.1.0",
+    "built": "2026-12-15T00:33:58+08:00",
+    "executableBytes": 91326976,
+    "tsfPatch": false
+  },
+  "workload": {
+    "png": {
+      "288x512": 231,
+      "512x512": 76
+    },
+    "network": "loopback",
+    "gesture": "scrollToIndex",
+    "stepRows": 1,
+    "waitMs": 110,
+    "columns": 5,
+    "page": 25,
+    "maxRows": 100,
+    "itemVisibleThreshold": 0.25,
+    "decoderThreads": 4,
+    "decodedLimit": 25165824,
+    "encodedLimit": 4194304
+  },
+  "runs": [
+    {
+      "policy": "mounted",
+      "content": "900x640",
+      "scale": 1.5,
+      "gets": 307,
+      "unique": 307,
+      "coverage": [
+        307,
+        307
+      ],
+      "samples": 134,
+      "overBudget": 122,
+      "maxActive": 75,
+      "peakBytes": 38392272,
+      "visibleAtMiddle": 25,
+      "activeAtMiddle": 75,
+      "middleIdleBytes": 35767048,
+      "middleLeasedBytes": 35767048,
+      "closedIdleBytes": 25070672,
+      "closedClearedBytes": 0,
+      "loads": 544,
+      "errors": 0
+    },
+    {
+      "policy": "mounted",
+      "content": "1440x900",
+      "scale": 1.5,
+      "gets": 307,
+      "unique": 307,
+      "coverage": [
+        307,
+        307
+      ],
+      "samples": 134,
+      "overBudget": 124,
+      "maxActive": 100,
+      "peakBytes": 50861000,
+      "visibleAtMiddle": 35,
+      "activeAtMiddle": 100,
+      "middleIdleBytes": 43314024,
+      "middleLeasedBytes": 43314024,
+      "closedIdleBytes": 25004064,
+      "closedClearedBytes": 0,
+      "loads": 934,
+      "errors": 0
+    },
+    {
+      "policy": "viewport",
+      "content": "900x640",
+      "scale": 1.5,
+      "gets": 307,
+      "unique": 307,
+      "coverage": [
+        307,
+        307
+      ],
+      "samples": 134,
+      "overBudget": 0,
+      "maxActive": 35,
+      "peakBytes": 25135108,
+      "visibleAtMiddle": 25,
+      "activeAtMiddle": 35,
+      "middleIdleBytes": 24873020,
+      "middleLeasedBytes": 16406564,
+      "closedIdleBytes": 25004064,
+      "closedClearedBytes": 0,
+      "loads": 592,
+      "errors": 0,
+      "readiness": {
+        "entries": 577,
+        "pendingOnEntry": 0,
+        "unboundSamples": 0,
+        "waitingSamples": 0
+      }
+    },
+    {
+      "policy": "viewport",
+      "content": "1440x900",
+      "scale": 1.5,
+      "gets": 307,
+      "unique": 307,
+      "coverage": [
+        307,
+        307
+      ],
+      "samples": 134,
+      "overBudget": 0,
+      "maxActive": 48,
+      "peakBytes": 25135108,
+      "visibleAtMiddle": 35,
+      "activeAtMiddle": 45,
+      "middleIdleBytes": 24873020,
+      "middleLeasedBytes": 21657012,
+      "closedIdleBytes": 25004064,
+      "closedClearedBytes": 0,
+      "loads": 580,
+      "errors": 0,
+      "readiness": {
+        "entries": 547,
+        "pendingOnEntry": 0,
+        "unboundSamples": 0,
+        "waitingSamples": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "旅人营地 Phoenix",
+  "id": "cafe.stellasora.camp.phoenix",
+  "version": "0.1.0",
+  "build": 1,
+  "nsh": "=0.9.0",
+  "icon": "assets/app-icon-512-v1.png",
+  "dependencies": {
+    "phoenix-native": { "path": "ext/phoenix-native" }
+  },
+  "singleInstance": true,
+  "window": {
+    "defaultSize": { "width": 1440, "height": 900 },
+    "restoreBounds": true
+  },
+  "capabilities": {
+    "network": {
+      "http": [
+        { "host": "localhost", "port": 3000, "schemes": ["http", "ws"] },
+        { "host": "127.0.0.1", "port": 3000, "schemes": ["http", "ws"] },
+        { "host": "camp.stellasora.cafe", "schemes": ["https", "wss"] },
+        { "host": "assets.misskey-hub.net", "methods": ["GET", "HEAD"], "scheme": "https" },
+        { "host": "avatars.githubusercontent.com", "methods": ["GET", "HEAD"], "scheme": "https" },
+        { "host": "*.stellasora.cafe", "methods": ["GET", "HEAD"], "scheme": "https" }
+      ]
+    },
+    "openUrl": { "schemes": ["https", "http"] },
+    "windows": { "kinds": ["normal", "dialog", "panel"], "max": 4 },
+    "application": true,
+    "audio": true,
+    "webview": { "hosts": [], "runtimeOrigin": true },
+    "clipboard": true,
+    "picker": true,
+    "notifications": true
+  },
+  "updater": {
+    "publicKey": "/56fzeEYT1/aXhnqIWZ6nxBSoq1JgAmTCh9Jnr4u4wE=",
+    "packages": {
+      "roots": ["HKCZgCNvde0EXp8qi9X+tW6FdAc8sHKQckLKiDA6/xs="],
+      "source": "runtime",
+      "allowHttp": true
+    }
+  }
+}

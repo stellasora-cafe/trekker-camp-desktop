@@ -1,0 +1,551 @@
+{
+  "status": "passed",
+  "full": false,
+  "config": {
+    "rows": 800,
+    "switches": 10,
+    "duration": 0,
+    "driver": "wheel",
+    "fonts": "4 WOFF2"
+  },
+  "checks": {
+    "complete": true,
+    "visible": true,
+    "pages": true,
+    "wheel": true,
+    "active": true,
+    "online": true,
+    "bounded": true,
+    "font": true,
+    "parsed": true,
+    "media": true,
+    "budgets": true,
+    "background": true,
+    "resumed": true,
+    "activity": true,
+    "inbox": true,
+    "samples": true
+  },
+  "ready": "2026-12-14T15:08:52.777Z",
+  "latest": "2026-12-14T15:12:29.472Z",
+  "elapsedMs": 216696,
+  "snapshots": 54,
+  "samples": 357,
+  "maxSampleGapMs": 5025,
+  "maxAppGapMs": 5005,
+  "startup": {
+    "event": "first-layout",
+    "layoutSinceLaunchMs": 585.729,
+    "visibleSinceLaunchMs": 1300.729,
+    "measuredViewport": {
+      "height": 848.6666870117188,
+      "width": 840
+    },
+    "fontAtLayout": "MiSans"
+  },
+  "browse": {
+    "unique": 800,
+    "highestId": 800,
+    "discontinuities": 0,
+    "maxSkip": 0,
+    "firstSwitches": 10,
+    "totalSwitches": 10,
+    "scrollViewUpdates": 1604,
+    "frames": {
+      "ticks": 31521,
+      "p50": 6.2,
+      "p95": 7.1,
+      "p99": 8.2,
+      "late": 1,
+      "maxGap": 26.106
+    },
+    "badSampleFrames": 0,
+    "refreshRate": 159.992
+  },
+  "mfm": {
+    "whole": {
+      "parses": 979,
+      "hits": 873,
+      "nodes": 8453,
+      "bytes": 180358,
+      "fallbacks": 0,
+      "parseUs": 6.142,
+      "transferUs": 9.325,
+      "callUs": 19.199,
+      "treesAtEnd": 21
+    },
+    "scroll": {
+      "parses": 950,
+      "hits": 840,
+      "nodes": 8241,
+      "bytes": 176208,
+      "fallbacks": 0,
+      "parseUs": 6.181,
+      "transferUs": 8.705,
+      "callUs": 18.681,
+      "treesAtEnd": 21
+    },
+    "maxTrees": 21
+  },
+  "budget": {
+    "maxTimeline": 200,
+    "maxPending": 0,
+    "maxReplies": 3,
+    "maxNotifications": 0,
+    "maxMounted": 51,
+    "maxDecodedBytes": 25031584,
+    "overBudgetSamples": 0,
+    "maxDecoderThreads": 4,
+    "maxPrefetchRunning": 0,
+    "maxPrefetchQueued": 0,
+    "mediaLoads": 2083,
+    "mediaErrors": 0
+  },
+  "visibility": [
+    {
+      "event": "settled",
+      "media": 44,
+      "decoded": 21345184,
+      "animations": 2,
+      "decodedLimit": 25165824,
+      "encodedLimit": 4194304
+    },
+    {
+      "event": "hidden",
+      "media": 0,
+      "decoded": 0,
+      "animations": 0,
+      "decodedLimit": 0,
+      "encodedLimit": 0
+    },
+    {
+      "event": "restored",
+      "media": 44,
+      "decoded": 1720224,
+      "animations": 2,
+      "decodedLimit": 25165824,
+      "encodedLimit": 4194304
+    }
+  ],
+  "requests": {
+    "pages": 44,
+    "detail": 2,
+    "ws": 2,
+    "files": 284,
+    "unknown": 0,
+    "polls": 4,
+    "live": 0
+  },
+  "wheel": {
+    "events": 12629,
+    "lines": 3
+  },
+  "phases": {
+    "whole": {
+      "ms": 216695,
+      "samples": 355,
+      "private_mb": {
+        "mean": 180.117,
+        "p50": 182.039,
+        "p95": 185.047,
+        "max": 186.082
+      },
+      "working_mb": {
+        "mean": 163.231,
+        "p50": 166.934,
+        "p95": 171.414,
+        "max": 172.203
+      },
+      "private_working_mb": {
+        "mean": 90.168,
+        "p50": 92.117,
+        "p95": 96.586,
+        "max": 97.387
+      },
+      "cpu_core_pct": {
+        "mean": 17.287,
+        "p50": 8.395,
+        "p95": 51.639,
+        "max": 72.851
+      },
+      "gpu_pct": {
+        "mean": 4.846,
+        "p50": 5.347,
+        "p95": 6.152,
+        "max": 7.432
+      },
+      "gpu_dedicated_mb": {
+        "mean": 79.698,
+        "p50": 81.348,
+        "p95": 83.602,
+        "max": 86.547
+      },
+      "gpu_shared_mb": {
+        "mean": 3.698,
+        "p50": 3.762,
+        "p95": 4.035,
+        "max": 4.785
+      },
+      "handles": {
+        "mean": 721.228,
+        "p50": 722,
+        "p95": 727,
+        "max": 730
+      },
+      "gdi": {
+        "mean": 34.61,
+        "p50": 35,
+        "p95": 35,
+        "max": 36
+      },
+      "user": {
+        "mean": 41.372,
+        "p50": 42,
+        "p95": 43,
+        "max": 44
+      }
+    },
+    "initial": {
+      "ms": 4005,
+      "samples": 9,
+      "private_mb": {
+        "mean": 150.356,
+        "p50": 150.488,
+        "p95": 151.262,
+        "max": 156.934
+      },
+      "working_mb": {
+        "mean": 141.005,
+        "p50": 141.176,
+        "p95": 141.77,
+        "max": 146.152
+      },
+      "private_working_mb": {
+        "mean": 74.683,
+        "p50": 74.852,
+        "p95": 75.438,
+        "max": 79.77
+      },
+      "cpu_core_pct": {
+        "mean": 0.584,
+        "p50": 0,
+        "p95": 3.034,
+        "max": 12.104
+      },
+      "gpu_pct": {
+        "mean": 2.15,
+        "p50": 2.06,
+        "p95": 2.341,
+        "max": 4.323
+      },
+      "gpu_dedicated_mb": {
+        "mean": 68.824,
+        "p50": 68.844,
+        "p95": 68.844,
+        "max": 70.359
+      },
+      "gpu_shared_mb": {
+        "mean": 3.985,
+        "p50": 4.027,
+        "p95": 4.027,
+        "max": 4.027
+      },
+      "handles": {
+        "mean": 697.53,
+        "p50": 698,
+        "p95": 698,
+        "max": 698
+      },
+      "gdi": {
+        "mean": 18,
+        "p50": 18,
+        "p95": 18,
+        "max": 18
+      },
+      "user": {
+        "mean": 30.016,
+        "p50": 30,
+        "p95": 30,
+        "max": 31
+      }
+    },
+    "navigation": {
+      "ms": 2059,
+      "samples": 5,
+      "private_mb": {
+        "mean": 167.738,
+        "p50": 177.406,
+        "p95": 177.926,
+        "max": 177.926
+      },
+      "working_mb": {
+        "mean": 151.327,
+        "p50": 155.938,
+        "p95": 156.387,
+        "max": 156.434
+      },
+      "private_working_mb": {
+        "mean": 80.887,
+        "p50": 81.895,
+        "p95": 82.344,
+        "max": 82.356
+      },
+      "cpu_core_pct": {
+        "mean": 13.294,
+        "p50": 6.082,
+        "p95": 33.468,
+        "max": 33.468
+      },
+      "gpu_pct": {
+        "mean": 4.705,
+        "p50": 4.221,
+        "p95": 7.432,
+        "max": 7.432
+      },
+      "gpu_dedicated_mb": {
+        "mean": 75.676,
+        "p50": 74.918,
+        "p95": 86.547,
+        "max": 86.547
+      },
+      "gpu_shared_mb": {
+        "mean": 3.855,
+        "p50": 3.938,
+        "p95": 4.027,
+        "max": 4.027
+      },
+      "handles": {
+        "mean": 714.94,
+        "p50": 730,
+        "p95": 730,
+        "max": 730
+      },
+      "gdi": {
+        "mean": 27,
+        "p50": 35,
+        "p95": 35,
+        "max": 35
+      },
+      "user": {
+        "mean": 35.544,
+        "p50": 40,
+        "p95": 40,
+        "max": 41
+      }
+    },
+    "scroll": {
+      "ms": 197040,
+      "samples": 341,
+      "private_mb": {
+        "mean": 182.168,
+        "p50": 182.059,
+        "p95": 185.047,
+        "max": 186.082
+      },
+      "working_mb": {
+        "mean": 167.042,
+        "p50": 167,
+        "p95": 170.984,
+        "max": 172.203
+      },
+      "private_working_mb": {
+        "mean": 92.237,
+        "p50": 92.184,
+        "p95": 96.168,
+        "max": 97.387
+      },
+      "cpu_core_pct": {
+        "mean": 18.569,
+        "p50": 9.117,
+        "p95": 51.655,
+        "max": 72.851
+      },
+      "gpu_pct": {
+        "mean": 5.091,
+        "p50": 5.39,
+        "p95": 6.152,
+        "max": 6.933
+      },
+      "gpu_dedicated_mb": {
+        "mean": 81.629,
+        "p50": 81.59,
+        "p95": 83.602,
+        "max": 84.781
+      },
+      "gpu_shared_mb": {
+        "mean": 3.725,
+        "p50": 3.789,
+        "p95": 4.035,
+        "max": 4.785
+      },
+      "handles": {
+        "mean": 722.103,
+        "p50": 722,
+        "p95": 727,
+        "max": 730
+      },
+      "gdi": {
+        "mean": 35.005,
+        "p50": 35,
+        "p95": 35,
+        "max": 36
+      },
+      "user": {
+        "mean": 41.817,
+        "p50": 42,
+        "p95": 43,
+        "max": 44
+      }
+    },
+    "settle": {
+      "ms": 6016,
+      "samples": 3,
+      "private_mb": {
+        "mean": 183.135,
+        "p50": 183.023,
+        "p95": 184.523,
+        "max": 184.523
+      },
+      "working_mb": {
+        "mean": 171.159,
+        "p50": 171.414,
+        "p95": 171.914,
+        "max": 171.914
+      },
+      "private_working_mb": {
+        "mean": 96.484,
+        "p50": 96.586,
+        "p95": 97.086,
+        "max": 97.086
+      },
+      "cpu_core_pct": {
+        "mean": 1.388,
+        "p50": 0,
+        "p95": 8.395,
+        "max": 8.395
+      },
+      "gpu_pct": {
+        "mean": 2.675,
+        "p50": 2.257,
+        "p95": 4.821,
+        "max": 4.821
+      },
+      "gpu_dedicated_mb": {
+        "mean": 79.683,
+        "p50": 79.836,
+        "p95": 79.836,
+        "max": 79.836
+      },
+      "gpu_shared_mb": {
+        "mean": 3.677,
+        "p50": 3.68,
+        "p95": 3.68,
+        "max": 3.68
+      },
+      "handles": {
+        "mean": 718.981,
+        "p50": 719,
+        "p95": 719,
+        "max": 719
+      },
+      "gdi": {
+        "mean": 35,
+        "p50": 35,
+        "p95": 35,
+        "max": 35
+      },
+      "user": {
+        "mean": 39.163,
+        "p50": 39,
+        "p95": 40,
+        "max": 40
+      }
+    },
+    "background": {
+      "ms": 5016,
+      "samples": 1,
+      "private_mb": {
+        "mean": 124.656,
+        "p50": 124.656,
+        "p95": 124.656,
+        "max": 124.656
+      },
+      "working_mb": {
+        "mean": 26.254,
+        "p50": 26.254,
+        "p95": 26.254,
+        "max": 26.254
+      },
+      "private_working_mb": {
+        "mean": 17.281,
+        "p50": 17.281,
+        "p95": 17.281,
+        "max": 17.281
+      },
+      "cpu_core_pct": {
+        "mean": 0.934,
+        "p50": 0.934,
+        "p95": 0.934,
+        "max": 0.934
+      },
+      "gpu_pct": {
+        "mean": 0.004,
+        "p50": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "gpu_dedicated_mb": {
+        "mean": 14.004,
+        "p50": 14.004,
+        "p95": 14.004,
+        "max": 14.004
+      },
+      "gpu_shared_mb": {
+        "mean": 2.371,
+        "p50": 2.371,
+        "p95": 2.371,
+        "max": 2.371
+      },
+      "handles": {
+        "mean": 711,
+        "p50": 711,
+        "p95": 711,
+        "max": 711
+      },
+      "gdi": {
+        "mean": 35,
+        "p50": 35,
+        "p95": 35,
+        "max": 35
+      },
+      "user": {
+        "mean": 38,
+        "p50": 38,
+        "p95": 38,
+        "max": 38
+      }
+    },
+    "activeAfterRestore": {
+      "ms": 1,
+      "samples": 0
+    }
+  },
+  "trend": {},
+  "steadyByVisibility": {
+    "visible": {
+      "minutes": 0,
+      "mean": {},
+      "trend": {}
+    },
+    "background": {
+      "minutes": 0,
+      "mean": {},
+      "trend": {}
+    },
+    "mixed": {
+      "minutes": 0,
+      "mean": {},
+      "trend": {}
+    }
+  }
+}
