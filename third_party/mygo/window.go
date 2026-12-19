@@ -826,6 +826,7 @@ func (w *Window) platformOptions(o *WindowOptions) *platform.WindowOptions {
 		UserAgent:               po.UserAgent,
 		UserAgentSuffix:         strings.TrimSpace(po.UserAgentSuffix),
 		PersistentStorageOrigin: po.PersistentStorageOrigin,
+		PromptHandler:           po.PromptHandler,
 		Zoom:                    po.ZoomFactor,
 		// Tab reaches every control, as desktop apps do, unless the app
 		// asked for Safari's behavior.

@@ -528,6 +528,8 @@ type WindowOptions struct {
 	// ResourceFilter selects original HTTP(S) URLs served through SchemeRequest.
 	// Windows WebView2 supports this without changing the website's origin.
 	ResourceFilter func(string) bool
+	// PromptHandler optionally answers WKUIDelegate text input requests.
+	PromptHandler func(origin string, mainFrame bool, message, defaultText string) (string, bool)
 	// UserAgent overrides the user agent of the webview.
 	UserAgent string
 	// UserAgentSuffix is appended to UserAgent, or to the webview's own

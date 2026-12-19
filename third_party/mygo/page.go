@@ -303,6 +303,11 @@ type PageOptions struct {
 	// ResourceHandler serves selected requests on background goroutines using
 	// the same streaming response implementation as Protocol.Handle.
 	ResourceHandler http.Handler
+	// PromptHandler can answer JavaScript prompt() synchronously on macOS.
+	// The origin and main-frame flag come from WebKit. Check both before
+	// granting access, even for untrusted pages. Returning false leaves the
+	// normal dialog in place. Runs on the main thread; never wait on the page.
+	PromptHandler func(origin string, mainFrame bool, message, defaultText string) (reply string, handled bool)
 	// PreloadScript is JavaScript injected into every page before the
 	// page's own scripts, after window.mygo is available.
 	PreloadScript string

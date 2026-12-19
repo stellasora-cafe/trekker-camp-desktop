@@ -3020,7 +3020,19 @@ func registerWindowClasses() {
 			}),
 			method("webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:", func(self id, _ objc.SEL, web, prompt, defaultText, frame id, handler uintptr) {
 				w := b().windowFor(self)
-				jsPrompt(w, goString(prompt), goString(defaultText), handler)
+				if w == nil || w.closed || w.web != web {
+					callBlock(handler, 0)
+					return
+				}
+				message, value := goString(prompt), goString(defaultText)
+				if answer := w.opts.PromptHandler; answer != nil {
+					origin := securityOrigin(send(frame, "securityOrigin"))
+					if reply, handled := answer(origin, sendBool(frame, "isMainFrame"), message, value); handled {
+						callBlock(handler, uintptr(nsString(reply)))
+						return
+					}
+				}
+				jsPrompt(w, message, value, handler)
 			}),
 			method("webView:runOpenPanelWithParameters:initiatedByFrame:completionHandler:", func(self id, _ objc.SEL, web, params, frame id, handler uintptr) {
 				w := b().windowFor(self)

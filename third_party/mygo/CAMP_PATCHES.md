@@ -10,6 +10,13 @@ and release packaging are outside this source copy.
 
 Local changes:
 
+- On macOS `PageOptions.PromptHandler` can synchronously answer a page's
+  JavaScript prompt using WKWebView's frame origin and main-frame flag.
+  Camp uses it for local credential storage without enabling general IPC
+  for remote pages. Unhandled prompts still use the native dialog.
+  `CAMP_MAC_E2E=1 go test ./internal/webclient -run TestMacWebView` in the
+  desktop project exercises the real WebKit callback.
+
 - `PageOptions.ResourceFilter` and `ResourceHandler` let Windows WebView2
   answer selected HTTP(S) resources from a local frontend bundle without
   changing the website origin or its persistent session. It reuses deferred,
