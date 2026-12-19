@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 
 	"github.com/egoist/mygo"
@@ -35,6 +36,7 @@ type guestPanel struct {
 	name, description string
 	loadError         string
 	loadingPath       string
+	cancelLoad        context.CancelFunc
 }
 
 func newGuestPanel(ctx context.Context, origin, directory string, callbacks guestCallbacks) *guestPanel {
@@ -90,16 +92,20 @@ func (p *guestPanel) tool(path string) {
 	}
 	if p.callbacks.LoadTool != nil {
 		p.loadingPath, p.loadError = path, ""
+		ctx, cancel := context.WithCancel(p.ctx)
+		p.cancelLoad = cancel
 		if p.window != nil {
 			p.window.Invalidate()
 		}
 		go func() {
-			err := p.callbacks.LoadTool(p.ctx, path)
+			defer cancel()
+			err := p.callbacks.LoadTool(ctx, path)
 			p.update(func() {
 				p.loadingPath = ""
-				if err != nil {
+				if err != nil && p.cancelLoad != nil {
 					p.loadError = err.Error()
 				}
+				p.cancelLoad = nil
 			})
 		}()
 		return
@@ -236,6 +242,12 @@ func (p *guestPanel) welcomeView(c *ui.Context) {
 		ui.Row(c).FillWidth().Justify(ui.Center).AlignItems(ui.Center).Gap(8).Children(func() {
 			ui.Spinner(c).Size(18, 18)
 			ui.Text(c, "正在加载…").FontSize(14)
+			if cancel := p.cancelLoad; runtime.GOOS == "darwin" && cancel != nil {
+				ui.Button(c.Key("cancel-load"), "取消").Label("取消").OnClick(func() {
+					cancel()
+					p.cancelLoad = nil
+				})
+			}
 		})
 	} else if p.loadError != "" {
 		ui.Text(c, p.loadError).FillWidth().TextAlign(ui.Center).FontSize(14).TextColor(ui.Hex("#e5484d")).Shrink(0)

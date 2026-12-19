@@ -164,7 +164,12 @@ func (c *client) configurePage(window *mygo.Window, tool bool) {
 		e.PreventDefault()
 		switch action {
 		case retryConnection:
-			go page.LoadURL(c.origin + "/")
+			if runtime.GOOS == "darwin" && !tool {
+				page.LoadHTML(connectionDocument(nil), "about:blank")
+				c.connect(window)
+			} else {
+				go page.LoadURL(c.origin + "/")
+			}
 		case openExternal:
 			go mygo.Shell.OpenExternal(e.URL)
 		}
@@ -231,11 +236,13 @@ func (c *client) refreshAssets() {
 	}
 }
 
-func (c *client) connect() {
+func (c *client) connect(window *mygo.Window) {
 	if !c.loading.begin() {
 		return
 	}
-	c.window.Page().LoadHTML(connectionDocument(nil), "about:blank")
+	if runtime.GOOS != "darwin" {
+		window.Page().LoadHTML(connectionDocument(nil), "about:blank")
+	}
 	go func() {
 		defer c.loading.finish()
 		ctx, cancel := context.WithTimeout(c.ctx, 20*time.Second)
@@ -249,26 +256,34 @@ func (c *client) connect() {
 			document, err := fetchHTML(ctx, c.origin)
 			htmlDone <- htmlResult{document, err}
 		}()
-		bundle, assetErr := webassets.Prepare(ctx, c.origin, c.resourceDir)
+		// On macOS the local connection document is already visible. Use
+		// installed/cached assets and refresh them after the page is ready.
+		bundle := c.assets.Load()
+		var assetErr error
+		if runtime.GOOS != "darwin" {
+			bundle, assetErr = webassets.Prepare(ctx, c.origin, c.resourceDir)
+		}
 		result := <-htmlDone
-		if c.ctx.Err() != nil {
+		if c.ctx.Err() != nil || window.IsDestroyed() {
 			return
 		}
 		if result.err == nil {
 			result.err = assetErr
 		}
-		if result.err == nil {
+		if result.err == nil && bundle != nil {
 			result.document, result.err = bundle.HTML(result.document)
 		}
 		if result.err != nil {
-			c.window.Page().LoadHTML(connectionDocument(result.err), "about:blank")
+			window.Page().LoadHTML(connectionDocument(result.err), "about:blank")
 			return
 		}
-		c.assets.Store(bundle)
-		if icon, err := os.ReadFile(filepath.Join(c.resourceDir, "public", "branding", "app-icon-192-v1.png")); err == nil {
-			_ = c.window.SetIcon(icon)
+		if runtime.GOOS != "darwin" {
+			c.assets.Store(bundle)
 		}
-		c.window.Page().LoadHTML(result.document, c.origin+"/")
+		if icon, err := os.ReadFile(filepath.Join(c.resourceDir, "public", "branding", "app-icon-192-v1.png")); err == nil {
+			_ = window.SetIcon(icon)
+		}
+		window.Page().LoadHTML(result.document, c.origin+"/")
 	}()
 }
 

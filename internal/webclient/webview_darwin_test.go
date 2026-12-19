@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/egoist/mygo"
+	"github.com/egoist/mygo/ui"
 )
 
 // Run AppKit on the main thread only in the WebView test's child processes.
@@ -45,6 +46,10 @@ func TestMacWebView(t *testing.T) {
 		t.Skip("requires a macOS desktop session")
 	}
 	if phase := os.Getenv("CAMP_MAC_TEST_PHASE"); phase != "" {
+		if phase == "windows" {
+			checkMacToolWindow(t)
+			return
+		}
 		checkMacSession(t, phase)
 		return
 	}
@@ -62,10 +67,12 @@ func TestMacWebView(t *testing.T) {
 	profile, origin := t.TempDir(), site().URL
 	run := func(phase, dir, url string) {
 		t.Helper()
-		cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestMacWebView$", "-test.timeout=45s")
+		cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestMacWebView$", "-test.timeout=45s", "-test.v")
 		cmd.Env = append(os.Environ(), "CAMP_MAC_TEST_PHASE="+phase, "CAMP_MAC_TEST_PROFILE="+dir, "CAMP_MAC_TEST_SITE="+url)
 		if out, err := cmd.CombinedOutput(); err != nil {
 			t.Fatalf("%s: %v\n%s", phase, err, out)
+		} else if phase == "windows" {
+			t.Logf("%s", out)
 		}
 	}
 	run("write", profile, origin)
@@ -73,6 +80,72 @@ func TestMacWebView(t *testing.T) {
 	run("guest", profile, site().URL)
 	run("restore", profile, origin)
 	run("guest", profile, origin)
+	run("windows", t.TempDir(), origin)
+}
+
+func TestMacWelcomeCancel(t *testing.T) {
+	panel := newGuestPanel(t.Context(), "http://localhost:3000", t.TempDir(), guestCallbacks{})
+	defer panel.Close()
+	ctx, cancel := context.WithCancel(panel.ctx)
+	panel.loadingPath, panel.cancelLoad = "/desktop-auth?mode=signin", cancel
+	tester := ui.NewTester(panel.View, 420, 460)
+	if err := tester.Click("取消"); err != nil || ctx.Err() == nil {
+		t.Fatalf("cancel pending login: %v", err)
+	}
+}
+
+func checkMacToolWindow(t *testing.T) {
+	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
+	defer cancel()
+	release := make(chan struct{})
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		select {
+		case <-release:
+			fmt.Fprint(w, `<!doctype html><html data-camp-connection="online"><body><div id="misskey_app"></div></body></html>`)
+		case <-r.Context().Done():
+		}
+	}))
+	defer server.Close()
+	c := client{ctx: ctx, origin: server.URL, session: mygo.NewEphemeralSession(), guest: true,
+		tools: make(map[*mygo.Window]struct{}), toolReady: make(map[*mygo.Window]chan error)}
+	c.frontendLoops.Do(func() {}) // no background downloads in this test
+	start := time.Now()
+	w, ready := c.openToolPage(server.URL + "/desktop-auth?mode=signin")
+	defer w.Destroy()
+	loaded, shown := make(chan struct{}, 1), make(chan struct{}, 1)
+	w.Page().OnDidFinishLoad(func() { loaded <- struct{}{} })
+	w.OnShow(func() { shown <- struct{}{} })
+	visible := w.IsVisible()
+	close(release)
+	if visible {
+		t.Fatal("tool shown before response")
+	}
+	select {
+	case <-loaded:
+	case <-ctx.Done():
+		t.Fatal("hidden page failed to load")
+	}
+	if w.IsVisible() {
+		t.Fatal("tool shown before application mounted")
+	}
+	t.Log("document loaded after", time.Since(start))
+	if _, err := w.Page().EvalContext(ctx, `document.getElementById("misskey_app").innerHTML="<p>Ready</p>"`); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case err := <-ready:
+		if err != nil {
+			t.Fatal(err)
+		}
+	case <-ctx.Done():
+		t.Fatal("no ready signal from hidden page")
+	}
+	select {
+	case <-shown:
+		t.Log("ready window shown after", time.Since(start))
+	case <-ctx.Done():
+		t.Fatal("ready tool remained hidden")
+	}
 }
 
 func checkMacSession(t *testing.T, phase string) {
