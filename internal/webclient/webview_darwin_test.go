@@ -23,6 +23,7 @@ func TestMain(m *testing.M) {
 		os.Exit(m.Run())
 	}
 	mygo.App.SetPath(mygo.PathUserData, os.Getenv("CAMP_MAC_TEST_PROFILE"))
+	mygo.App.OnWindowAllClosed(func() {}) // keep AppKit running between probes
 	status := make(chan int, 1)
 	mygo.App.WhenReady(func() {
 		go func() {
