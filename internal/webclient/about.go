@@ -101,7 +101,7 @@ func (c *client) openAboutCamp() {
 		options := mygo.WindowOptions{Title: "关于营地", Width: 680, Height: 760, MinWidth: 440, MinHeight: 440, UseContentSize: true, BackgroundColor: "#edf2f8", Page: mygo.PageOptions{
 			Untrusted: true, PreloadScript: windowChromePreload(aboutOrigin, runtime.GOOS),
 			ResourceFilter:  func(raw string) bool { return sameOrigin(aboutOrigin, raw) },
-			ResourceHandler: aboutHandler(filepath.Join(c.applicationDir, "resources"), mygo.App.Version()),
+			ResourceHandler: aboutHandler(c.packagedResources, mygo.App.Version()),
 		}}
 		applyWindowChrome(&options, runtime.GOOS)
 		window := mygo.NewWindow(options)
@@ -132,7 +132,7 @@ func (c *client) openAboutCamp() {
 				return
 			}
 			if e.URL == "camp-desktop://font-license" {
-				go mygo.Shell.OpenExternal(filepath.Join(c.applicationDir, "resources", "licenses", "MiSans-license.pdf"))
+				go mygo.Shell.OpenPath(filepath.Join(c.packagedResources, "licenses", "MiSans-license.pdf"))
 				return
 			}
 			if strings.HasPrefix(e.URL, "https://") {

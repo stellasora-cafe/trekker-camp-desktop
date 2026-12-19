@@ -7,7 +7,37 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/egoist/mygo"
 )
+
+func TestApplicationDirectories(t *testing.T) {
+	profile := t.TempDir()
+	app := filepath.Join(profile, "application")
+	bundle := filepath.Join(t.TempDir(), "Camp.app", "Contents", "Resources")
+	mygo.App.SetPath(mygo.PathResources, bundle)
+	t.Cleanup(func() { mygo.App.SetPath(mygo.PathResources, "") })
+	exe, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	install := filepath.Dir(exe)
+	for _, test := range []struct {
+		platform         string
+		development      bool
+		cache, resources string
+	}{
+		{"darwin", false, app, filepath.Join(bundle, "resources")},
+		{"windows", false, install, filepath.Join(install, "resources")},
+		{"darwin", true, app, filepath.Join(app, "resources")},
+		{"windows", true, app, filepath.Join(app, "resources")},
+	} {
+		cache, resources, err := applicationDirectories(profile, test.platform, test.development)
+		if err != nil || cache != test.cache || resources != test.resources {
+			t.Errorf("%s dev=%t: cache=%q resources=%q err=%v; want %q and %q", test.platform, test.development, cache, resources, err, test.cache, test.resources)
+		}
+	}
+}
 
 func TestMigrateApplicationCachePreservesProfileAndInstalledFiles(t *testing.T) {
 	profile, root := t.TempDir(), t.TempDir()

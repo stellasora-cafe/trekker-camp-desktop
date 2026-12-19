@@ -24,7 +24,7 @@ import (
 type client struct {
 	origin                  string
 	directory               string
-	applicationDir          string
+	packagedResources       string
 	resourceDir             string
 	packageChecking         atomic.Bool
 	packageRequired         atomic.Bool
@@ -83,7 +83,7 @@ func Open(origin, directory string, safeMode *bool) error {
 	if err != nil {
 		return err
 	}
-	applicationDir, err := applicationDirectory(directory)
+	applicationDir, packagedResources, err := applicationDirectories(directory, runtime.GOOS, mygo.IsDev() || mygo.App.Version() == "")
 	if err != nil {
 		return err
 	}
@@ -91,7 +91,8 @@ func Open(origin, directory string, safeMode *bool) error {
 		return err
 	}
 	resourceDir := siteResourceDirectory(applicationDir, origin)
-	registerInstalledFont(filepath.Join(applicationDir, "resources", "camp"))
+	campResources := filepath.Join(packagedResources, "camp")
+	registerInstalledFont(campResources)
 	ctx, cancel := context.WithCancel(context.Background())
 	updates, err := webfrontend.OpenUpdates(origin, filepath.Join(applicationDir, "frontend-cache", hostCacheVersion()), version)
 	if err != nil {
@@ -104,11 +105,11 @@ func Open(origin, directory string, safeMode *bool) error {
 		return err
 	}
 	frontend, _ := updates.Current()
-	c := &client{origin: origin, directory: directory, applicationDir: applicationDir, resourceDir: resourceDir, credentials: credentials, ctx: ctx, cancel: cancel, frontend: frontend, updates: updates,
+	c := &client{origin: origin, directory: directory, packagedResources: packagedResources, resourceDir: resourceDir, credentials: credentials, ctx: ctx, cancel: cancel, frontend: frontend, updates: updates,
 		preload: preload, safeMode: safeMode, session: mygo.NewSession(origin + directory), tools: make(map[*mygo.Window]struct{}), toolReady: make(map[*mygo.Window]chan error)}
 	c.closeBehavior = &closeBehaviorStore{filename: filepath.Join(directory, "close-behavior")}
 	c.media = webmedia.New(origin, filepath.Join(directory, "media"))
-	if cached, err := webassets.LoadCached(origin, resourceDir, filepath.Join(applicationDir, "resources", "camp")); err == nil {
+	if cached, err := webassets.LoadCached(origin, resourceDir, campResources); err == nil {
 		c.assets.Store(cached)
 	}
 	if err := mygo.Protocol.Handle(webassets.Scheme, c.assetHandler()); err != nil {
@@ -217,7 +218,7 @@ func (c *client) configurePage(window *mygo.Window, tool bool) {
 func (c *client) refreshAssets() {
 	ctx, cancel := context.WithTimeout(c.ctx, 30*time.Second)
 	defer cancel()
-	bundle, err := webassets.Prepare(ctx, c.origin, c.resourceDir, filepath.Join(c.applicationDir, "resources", "camp"))
+	bundle, err := webassets.Prepare(ctx, c.origin, c.resourceDir, filepath.Join(c.packagedResources, "camp"))
 	if err != nil || c.ctx.Err() != nil {
 		return
 	}
@@ -261,7 +262,7 @@ func (c *client) connect(window *mygo.Window) {
 		bundle := c.assets.Load()
 		var assetErr error
 		if runtime.GOOS != "darwin" {
-			bundle, assetErr = webassets.Prepare(ctx, c.origin, c.resourceDir)
+			bundle, assetErr = webassets.Prepare(ctx, c.origin, c.resourceDir, filepath.Join(c.packagedResources, "camp"))
 		}
 		result := <-htmlDone
 		if c.ctx.Err() != nil || window.IsDestroyed() {

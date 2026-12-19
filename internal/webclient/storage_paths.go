@@ -13,17 +13,26 @@ import (
 	"github.com/egoist/mygo"
 )
 
-// Application resources are writable in the per-user installation. Browser
-// profiles, private media and credentials retain their independent user-data path.
-func applicationDirectory(profile string) (string, error) {
-	if mygo.IsDev() || mygo.App.Version() == "" {
-		return filepath.Join(profile, "application"), nil
+// Never write caches into a signed macOS bundle. Windows keeps its writable
+// per-user installation, and development keeps both roots in the profile.
+func applicationDirectories(profile, platform string, development bool) (cache, resources string, err error) {
+	cache = filepath.Join(profile, "application")
+	if development {
+		return cache, filepath.Join(cache, "resources"), nil
+	}
+	if platform == "darwin" {
+		root, err := mygo.App.Path(mygo.PathResources)
+		if err != nil {
+			return "", "", err
+		}
+		return cache, filepath.Join(root, "resources"), nil
 	}
 	executable, err := os.Executable()
 	if err != nil {
-		return "", err
+		return "", "", err
 	}
-	return filepath.Dir(executable), nil
+	cache = filepath.Dir(executable)
+	return cache, filepath.Join(cache, "resources"), nil
 }
 
 func hostCacheVersion() string {
