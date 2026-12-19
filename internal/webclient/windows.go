@@ -43,11 +43,11 @@ func (c *client) pageOptions(tool, offline bool, useServerFrontend func() bool) 
 	}
 	settings := c.closeBehaviorEnabled(tool)
 	trayNotices := !tool && runtime.GOOS == "windows"
-	preload := maintenancePreload(c.origin+"/__camp-maintenance/v1.html", runtime.GOOS, false) + c.credentials.preload() + c.preload + hostPreload(c.origin, c.safeMode) + windowChromePreload(c.origin, runtime.GOOS) + windowPreload(c.origin, tool, offline) + frontendUpdatePreload(c.origin)
+	preload := maintenancePreload(c.origin+"/__camp-maintenance/v1.html", runtime.GOOS, false) + c.credentials.preload(runtime.GOOS) + c.preload + hostPreload(c.origin, c.safeMode) + windowChromePreload(c.origin, runtime.GOOS) + windowPreload(c.origin, tool, offline) + frontendUpdatePreload(c.origin)
 	if settings {
 		preload += c.closeBehaviorPreload()
 	}
-	return mygo.PageOptions{
+	options := mygo.PageOptions{
 		Untrusted: true, Session: c.session,
 		PersistentStorageOrigin: c.origin,
 		PreloadScript:           preload,
@@ -77,6 +77,10 @@ func (c *client) pageOptions(tool, offline bool, useServerFrontend func() bool) 
 			c.serveFrontendResource(w, r, frontendForPath(r.URL.Path))
 		}),
 	}
+	if runtime.GOOS == "darwin" && c.credentials != nil {
+		options.PromptHandler = c.credentials.prompt
+	}
+	return options
 }
 
 func (c *client) localResource(raw string) bool {

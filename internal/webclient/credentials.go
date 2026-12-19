@@ -21,6 +21,8 @@ import (
 
 const credentialPath = "/__camp-desktop/credentials"
 const credentialPrefix = "camp-sealed-v1:"
+const credentialPrompt = "camp-credentials-v1:"
+const maxCredentialRequest = 4 << 20
 
 type credentialCipher struct {
 	aead              cipher.AEAD
@@ -95,28 +97,12 @@ func (v *credentialCipher) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "forbidden", http.StatusForbidden)
 		return
 	}
-	data, err := io.ReadAll(io.LimitReader(r.Body, 4<<20+1))
-	if err != nil || len(data) > 4<<20 {
+	data, err := io.ReadAll(io.LimitReader(r.Body, maxCredentialRequest+1))
+	if err != nil || len(data) > maxCredentialRequest {
 		http.Error(w, "invalid input", 400)
 		return
 	}
-	var request struct {
-		Action string `json:"action"`
-		Value  string `json:"value"`
-	}
-	if json.Unmarshal(data, &request) != nil {
-		http.Error(w, "invalid input", 400)
-		return
-	}
-	var value string
-	switch request.Action {
-	case "seal":
-		value, err = v.seal(request.Value)
-	case "open":
-		value, err = v.open(request.Value)
-	default:
-		err = errors.New("invalid action")
-	}
+	value, err := v.process(data)
 	if err != nil {
 		http.Error(w, "credential protection failed", 400)
 		return
@@ -125,15 +111,48 @@ func (v *credentialCipher) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	_ = json.NewEncoder(w).Encode(value)
 }
 
-func (v *credentialCipher) preload() string {
+// Consume even rejected bridge messages: a credential must never appear in a
+// dialog. Ordinary prompts are still handled by WebKit's native delegate.
+func (v *credentialCipher) prompt(origin string, mainFrame bool, message, data string) (string, bool) {
+	if !strings.HasPrefix(message, credentialPrompt) {
+		return "", false
+	}
+	if !mainFrame || !sameOrigin(v.origin, origin) || message != credentialPrompt+v.challenge || len(data) > maxCredentialRequest {
+		return "", true
+	}
+	value, err := v.process([]byte(data))
+	if err != nil {
+		return "", true
+	}
+	reply, _ := json.Marshal(value)
+	return string(reply), true
+}
+
+func (v *credentialCipher) process(data []byte) (string, error) {
+	var request struct {
+		Action string `json:"action"`
+		Value  string `json:"value"`
+	}
+	if err := json.Unmarshal(data, &request); err != nil {
+		return "", err
+	}
+	switch request.Action {
+	case "seal":
+		return v.seal(request.Value)
+	case "open":
+		return v.open(request.Value)
+	default:
+		return "", errors.New("invalid action")
+	}
+}
+
+func (v *credentialCipher) preload(platform string) string {
 	if v == nil {
 		return ""
 	}
 	origin, _ := json.Marshal(v.origin)
 	challenge, _ := json.Marshal(v.challenge)
-	return `;(()=>{
-if(location.origin!==` + string(origin) + `)return;
-const XHR=window.XMLHttpRequest;
+	transport := `const XHR=window.XMLHttpRequest;
 const request=(action,value)=>{
  const xhr=new XHR();xhr.open('POST','` + credentialPath + `',false);
  xhr.setRequestHeader('Content-Type','application/json');
@@ -141,7 +160,20 @@ const request=(action,value)=>{
  xhr.send(JSON.stringify({action,value}));
  if(xhr.status!==200)throw new Error('无法保护本地凭证，请重新打开客户端。');
  return JSON.parse(xhr.responseText);
-};
+};`
+	if platform == "darwin" {
+		// Capture prompt at document start. A synchronous result is required by
+		// Storage.getItem/setItem; never send this request over HTTP on WebKit.
+		transport = `const prompt=window.prompt.bind(window);
+const request=(action,value)=>{
+ const reply=prompt('` + credentialPrompt + `'+` + string(challenge) + `,JSON.stringify({action,value}));
+ if(!reply)throw new Error('无法保护本地凭证，请重新打开客户端。');
+ return JSON.parse(reply);
+};`
+	}
+	return `;(()=>{
+if(location.origin!==` + string(origin) + `)return;
+` + transport + `
 const prefix='` + credentialPrefix + `';
 const codec=Object.freeze({seal:value=>request('seal',value),open:value=>request('open',value),isSealed:value=>typeof value==='string'&&value.startsWith(prefix)});
 Object.defineProperty(window,'__campCredentialStorage',{value:codec,configurable:false,writable:false});

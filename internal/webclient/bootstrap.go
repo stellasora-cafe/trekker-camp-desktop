@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"runtime"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -41,7 +42,7 @@ func (c *client) openBootstrap() {
 		options := c.mainWindowOptions(frontend)
 		page := &options.Page
 		pathJSON, _ := json.Marshal(target)
-		page.PreloadScript = "if(location.href===" + string(pathJSON) + "){" + c.credentials.preload() + "}else{" + page.PreloadScript + "}"
+		page.PreloadScript = "if(location.href===" + string(pathJSON) + "){" + c.credentials.preload(runtime.GOOS) + "}else{" + page.PreloadScript + "}"
 		filter, handler := page.ResourceFilter, page.ResourceHandler
 		page.ResourceFilter = func(raw string) bool { return raw == target || filter(raw) }
 		page.ResourceHandler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -94,17 +95,26 @@ func (c *client) openBootstrap() {
 				finish(false)
 			}
 		})
-		c.showReadyWindow(window)
-		go func() {
-			if window.Page().LoadURL(target) != nil {
-				finish(false)
-			}
-		}()
+		if runtime.GOOS == "darwin" {
+			// WKWebView doesn't intercept HTTP(S). Use the site's origin and
+			// session without navigating to a server-side probe endpoint.
+			window.Page().OnDidFailLoad(func(*mygo.LoadError) { finish(false) })
+			window.Page().LoadHTML(macStartupDocument, target)
+		} else {
+			c.showReadyWindow(window)
+			go func() {
+				if window.Page().LoadURL(target) != nil {
+					finish(false)
+				}
+			}()
+		}
 		if previous != nil {
 			previous.Destroy()
 		}
 	})
 }
+
+const macStartupDocument = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'"><script>` + startupSessionScript + `</script>`
 
 // The requested tool can open as soon as its compatibility check completes.
 func (c *client) loadGuestTool(parent context.Context, path string) error {

@@ -12,7 +12,7 @@ import (
 
 func TestStartupReadsEncryptedCurrentAccountWithoutNetwork(t *testing.T) {
 	v, _ := newCredentialCipher("https://camp.test", bytes.Repeat([]byte{3}, 32))
-	preload, _ := json.Marshal(v.preload())
+	preload, _ := json.Marshal(v.preload("windows"))
 	probe, _ := json.Marshal(startupSessionScript)
 	script := `const vm=require('node:vm'),assert=require('node:assert/strict');
  for(const [stored,want] of [[null,'0'],['{"id":"alice","token":"local-secret"}','1'],['{"id":"bob","token":"other-secret"}','1'],['{}','0'],['invalid','0'],['{"id":"alice"}','0']]){
