@@ -82,41 +82,22 @@ func checkMacSession(t *testing.T, phase string) {
 		t.Fatal(err)
 	}
 	c := client{origin: origin, credentials: v, session: mygo.NewSession(origin + profile)}
+	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
+	defer cancel()
+	checkMacProbe(t, ctx, &c, phase == "restore")
+	if phase == "guest" {
+		return
+	}
 	options := c.pageOptions(true, false, func() bool { return true })
 	w := mygo.NewWindow(mygo.WindowOptions{Hidden: true, Page: options})
 	defer w.Destroy()
 	p := w.Page()
-	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
-	defer cancel()
-	if phase != "write" {
-		result := make(chan string, 1)
-		target := origin + startupSessionPath
-		off := p.OnWillNavigate(func(e *mygo.NavigateEvent) {
-			e.PreventDefault()
-			if p.URL() == target {
-				result <- e.URL
-			}
-		})
-		p.LoadHTML(macStartupDocument, target)
-		want := "0"
-		if phase == "restore" {
-			want = "1"
-		}
-		select {
-		case got := <-result:
-			if got != "camp-desktop://startup-session?authenticated="+want {
-				t.Fatalf("unexpected startup result: %s", got)
-			}
-		case <-ctx.Done():
-			t.Fatalf("no startup result at %q", p.URL())
-		}
-		off()
-		if phase == "guest" {
-			return
-		}
-	}
 	loaded := make(chan struct{}, 1)
-	p.OnDidFinishLoad(func() { loaded <- struct{}{} })
+	p.OnDidFinishLoad(func() {
+		if p.URL() == origin+"/desktop-auth" {
+			loaded <- struct{}{}
+		}
+	})
 	if err := p.LoadURL(origin + "/desktop-auth"); err != nil {
 		t.Fatal(err)
 	}
@@ -132,10 +113,43 @@ func checkMacSession(t *testing.T, phase string) {
 	script += `const ok=localStorage.account.startsWith("camp-sealed-v1:") &&
 		localStorage.getItem("account")===account && localStorage.getItem("pizzax::test")==="测试";`
 	if phase == "restore" {
-		script += `localStorage.clear();`
+		script += `localStorage.removeItem("account");localStorage.removeItem("pizzax::test");`
 	}
 	got, err := p.EvalContext(ctx, "(()=>{"+script+"return ok})()")
 	if err != nil || got != true {
 		t.Fatalf("credential roundtrip: %v, %v", got, err)
+	}
+	// Wait for a second WebView to observe the change before quitting the
+	// process, just as the main window follows the login window.
+	checkMacProbe(t, ctx, &c, phase == "write")
+}
+
+func checkMacProbe(t *testing.T, ctx context.Context, c *client, authenticated bool) {
+	t.Helper()
+	options := c.mainWindowOptions(&frontendWindow{})
+	options.Page.PreloadScript = c.credentials.preload("darwin")
+	w := mygo.NewWindow(options)
+	defer w.Destroy()
+	p := w.Page()
+	result := make(chan string, 1)
+	target := c.origin + startupSessionPath
+	p.OnWillNavigate(func(e *mygo.NavigateEvent) {
+		e.PreventDefault()
+		if p.URL() == target {
+			result <- e.URL
+		}
+	})
+	p.LoadHTML(macStartupDocument, target)
+	want := "0"
+	if authenticated {
+		want = "1"
+	}
+	select {
+	case got := <-result:
+		if got != "camp-desktop://startup-session?authenticated="+want {
+			t.Fatalf("unexpected startup result: %s", got)
+		}
+	case <-ctx.Done():
+		t.Fatalf("no startup result at %q", p.URL())
 	}
 }
