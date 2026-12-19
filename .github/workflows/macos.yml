@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches: [master]
-    tags: ['macos-v*']
+    tags: ['macos-v*', 'macos-adhoc-v*']
 
 permissions:
   contents: read
@@ -48,7 +48,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/macos-v')
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     needs: universal
     runs-on: macos-latest
     timeout-minutes: 60
@@ -58,6 +58,7 @@ jobs:
     concurrency: macos-release-${{ github.ref }}
     env:
       CAMP_DESKTOP_ASSETS_REVISION: ${{ vars.CAMP_DESKTOP_ASSETS_REVISION }}
+      ADHOC: ${{ startsWith(github.ref, 'refs/tags/macos-adhoc-v') && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -73,7 +74,8 @@ jobs:
       - name: Check release tag and pinned assets
         run: |
           version=$(node -p "require('./mygo.json').version")
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$GITHUB_REF_NAME" == "macos-v$version" ]]
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$GITHUB_REF_NAME" == "macos-v$version" || "$GITHUB_REF_NAME" == "macos-adhoc-v$version" ]]
           [[ "$CAMP_DESKTOP_ASSETS_REVISION" =~ ^[0-9a-f]{40}$ ]]
       - uses: actions/checkout@v7.0.1
         with:
@@ -91,6 +93,7 @@ jobs:
           mkdir -p .release-source/about
           curl -fsSL 'https://avatars.githubusercontent.com/u/356607548?v=4' -o .release-source/about/organization.png
       - name: Set up temporary Developer ID and notary profile
+        if: env.ADHOC != 'true'
         env:
           MACOS_CERTIFICATE_BASE64: ${{ secrets.MACOS_CERTIFICATE_BASE64 }}
           MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
@@ -98,17 +101,34 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
         run: bash scripts/setup-macos-signing.sh
-      - name: Sign and notarize the application and DMG
+      - name: Build universal DMG with the requested signing mode
         env:
           CAMP_DESKTOP_ASSETS_DIR: ${{ github.workspace }}/private-assets/public
-        run: go tool mygo build -platform darwin/universal
+        run: |
+          if [[ "$ADHOC" == true ]]; then
+            go tool mygo build -platform darwin/universal -sign - -skip-notarize
+          else
+            go tool mygo build -platform darwin/universal
+          fi
       - name: Remove signing keychain
-        if: always()
+        if: always() && env.ADHOC != 'true'
         run: |
           keychain="$RUNNER_TEMP/camp-signing.keychain-db"
           if [[ -f "$keychain" ]]; then security delete-keychain "$keychain"; fi
-      - run: bash scripts/verify-macos.sh --release
+      - name: Verify the release image and approved resources
+        run: |
+          if [[ "$ADHOC" == true ]]; then
+            bash scripts/verify-macos.sh --adhoc-release
+          else
+            bash scripts/verify-macos.sh --release
+          fi
+      - name: Publish explicitly authorized non-notarized release
+        if: env.ADHOC == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/publish-macos-adhoc.mjs
       - name: Create macOS release draft for review
+        if: env.ADHOC != 'true'
         working-directory: build/darwin-universal
         env:
           GH_TOKEN: ${{ github.token }}

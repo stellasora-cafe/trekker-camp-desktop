@@ -4,8 +4,8 @@
 
 set -euo pipefail
 case "${1:-}" in
-  --ci|--release) mode=$1 ;;
-  *) echo "Usage: bash scripts/verify-macos.sh --ci|--release" >&2; exit 2 ;;
+  --ci|--release|--adhoc-release) mode=$1 ;;
+  *) echo "Usage: bash scripts/verify-macos.sh --ci|--release|--adhoc-release" >&2; exit 2 ;;
 esac
 
 version=$(node -p "require('./mygo.json').version")
@@ -37,18 +37,21 @@ for (const entry of readdirSync(join(root, 'resources'), { recursive: true, with
 	if (!entry.isFile()) throw new Error(`Unexpected resource: ${entry.name}`);
 	files.add(relative(root, join(entry.parentPath, entry.name)));
 }
-validateResourceFiles(files, mode === '--release');
+validateResourceFiles(files, mode !== '--ci');
 const meta = JSON.parse(readFileSync(join(root, 'resources/release.json')));
 const { version } = JSON.parse(readFileSync('mygo.json'));
 if (meta.version !== version) throw new Error('Resource version mismatch');
-if (mode === '--release') {
-	if (meta.sourceTag !== `macos-v${version}` || meta.assetsDirty !== false ||
+if (mode !== '--ci') {
+	const prefix = mode === '--adhoc-release' ? 'macos-adhoc-v' : 'macos-v';
+	if (meta.sourceTag !== prefix + version || meta.assetsDirty !== false ||
 		!/^[0-9a-f]{40}$/.test(meta.assetsRevision) || meta.assetsRevision !== process.env.CAMP_DESKTOP_ASSETS_REVISION ||
 		!files.has('resources/about/organization.png')) throw new Error('Missing or mismatched official release assets');
 }
 JS
 
-if [[ "$mode" == --release ]]; then
+if [[ "$mode" == --adhoc-release ]]; then
+  codesign -dv --verbose=4 "$app" 2>&1 | grep -Fx 'Signature=adhoc'
+elif [[ "$mode" == --release ]]; then
   codesign --verify --strict "$dmg"
   xcrun stapler validate "$app"
   xcrun stapler validate "$dmg"
