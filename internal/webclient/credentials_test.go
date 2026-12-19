@@ -7,7 +7,9 @@ import (
 	"bytes"
 	"encoding/json"
 	"net/http/httptest"
+	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -76,6 +78,24 @@ func TestCredentialPrompt(t *testing.T) {
 	}
 	if value, err := v.open(sealed); err != nil || value != "本地测试" {
 		t.Fatal("invalid sealed response")
+	}
+}
+
+func TestLogoutOnlyRevokesRemovedCiphertext(t *testing.T) {
+	v, _ := newCredentialCipher("https://camp.test", bytes.Repeat([]byte{2}, 32))
+	v.logoutFile = filepath.Join(t.TempDir(), "account.logout")
+	first, _ := v.seal("fixture")
+	next, _ := v.seal("fixture")
+	if _, err := v.logout("logout", first); err != nil {
+		t.Fatal(err)
+	}
+	if saved, err := os.ReadFile(v.logoutFile); err != nil || len(saved) != 32 {
+		t.Fatal("expected only a digest on disk")
+	}
+	for value, want := range map[string]string{first: "revoked", next: ""} {
+		if result, err := v.logout("revoked", value); err != nil || result != want {
+			t.Fatal("logout was lost or prevented signing in again")
+		}
 	}
 }
 

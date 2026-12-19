@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"testing"
 	"time"
 
@@ -82,6 +83,7 @@ func checkMacSession(t *testing.T, phase string) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	v.logoutFile = filepath.Join(profile, webviewCredentialName(origin, profile)+".logout")
 	c := client{origin: origin, credentials: v, session: mygo.NewSession(origin + profile)}
 	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
 	defer cancel()
@@ -114,7 +116,7 @@ func checkMacSession(t *testing.T, phase string) {
 	script += `const ok=localStorage.account.startsWith("camp-sealed-v1:") &&
 		localStorage.getItem("account")===account && localStorage.getItem("pizzax::test")==="测试";`
 	if phase == "restore" {
-		script += `localStorage.removeItem("account");localStorage.removeItem("pizzax::test");`
+		script += `localStorage.removeItem("account");`
 	}
 	got, err := p.EvalContext(ctx, "(()=>{"+script+"return ok})()")
 	if err != nil || got != true {

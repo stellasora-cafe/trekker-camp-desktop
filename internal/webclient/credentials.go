@@ -14,6 +14,9 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"os"
+	"path/filepath"
+	"runtime"
 	"strings"
 
 	"github.com/egoist/mygo"
@@ -27,6 +30,7 @@ const maxCredentialRequest = 4 << 20
 type credentialCipher struct {
 	aead              cipher.AEAD
 	origin, challenge string
+	logoutFile        string
 }
 
 func webviewCredentialName(origin, profile string) string {
@@ -51,7 +55,11 @@ func openCredentialCipher(origin, profile string) (*credentialCipher, error) {
 	} else if err != nil {
 		return nil, err
 	}
-	return newCredentialCipher(origin, key)
+	v, err := newCredentialCipher(origin, key)
+	if err == nil && runtime.GOOS == "darwin" {
+		v.logoutFile = filepath.Join(profile, name+".logout")
+	}
+	return v, err
 }
 
 func newCredentialCipher(origin string, key []byte) (*credentialCipher, error) {
@@ -141,9 +149,33 @@ func (v *credentialCipher) process(data []byte) (string, error) {
 		return v.seal(request.Value)
 	case "open":
 		return v.open(request.Value)
-	default:
-		return "", errors.New("invalid action")
+	case "logout", "revoked":
+		if v.logoutFile != "" {
+			return v.logout(request.Action, request.Value)
+		}
 	}
+	return "", errors.New("invalid action")
+}
+
+// WebKit can lose a pending localStorage deletion on an immediate quit.
+// Remember only a digest of the removed ciphertext, never an account or
+// token. A subsequent login gets a fresh nonce, even for the same account.
+func (v *credentialCipher) logout(action, sealed string) (string, error) {
+	sum := sha256.Sum256([]byte(sealed))
+	if action == "logout" {
+		if err := os.WriteFile(v.logoutFile+".tmp", sum[:], 0600); err != nil {
+			return "", err
+		}
+		return "", os.Rename(v.logoutFile+".tmp", v.logoutFile)
+	}
+	last, err := os.ReadFile(v.logoutFile)
+	if errors.Is(err, os.ErrNotExist) {
+		return "", nil
+	}
+	if err != nil || len(last) != len(sum) || string(last) == string(sum[:]) {
+		return "revoked", nil
+	}
+	return "", nil
 }
 
 func (v *credentialCipher) preload(platform string) string {
@@ -161,6 +193,7 @@ const request=(action,value)=>{
  if(xhr.status!==200)throw new Error('无法保护本地凭证，请重新打开客户端。');
  return JSON.parse(xhr.responseText);
 };`
+	logoutGuard := ""
 	if platform == "darwin" {
 		// Capture prompt at document start. A synchronous result is required by
 		// Storage.getItem/setItem; never send this request over HTTP on WebKit.
@@ -170,6 +203,26 @@ const request=(action,value)=>{
  if(!reply)throw new Error('无法保护本地凭证，请重新打开客户端。');
  return JSON.parse(reply);
 };`
+		if v.logoutFile != "" {
+			logoutGuard = `
+const remove=Storage.prototype.removeItem,clear=Storage.prototype.clear;
+const revoke=()=>{
+ const value=get.call(localStorage,'account');
+ if(value!==null)request('logout',value);
+};
+Storage.prototype.removeItem=function(key){
+ key=String(key);
+ if(this===localStorage&&key==='account')revoke();
+ return remove.call(this,key);
+};
+Storage.prototype.clear=function(){
+ if(this===localStorage)revoke();
+ return clear.call(this);
+};
+const stored=get.call(localStorage,'account');
+if(stored!==null&&request('revoked',stored)==='revoked')remove.call(localStorage,'account');
+`
+		}
 	}
 	return `;(()=>{
 if(location.origin!==` + string(origin) + `)return;
@@ -188,7 +241,7 @@ Storage.prototype.getItem=function(key){
 Storage.prototype.setItem=function(key,value){
  key=String(key);value=String(value);
  return set.call(this,key,this===localStorage&&sensitive(key)?codec.seal(value):value);
-};
+};` + logoutGuard + `
 // Migrate the current login before any page script observes it.
 if(get.call(localStorage,'account')!==null)localStorage.getItem('account');
 })();`
