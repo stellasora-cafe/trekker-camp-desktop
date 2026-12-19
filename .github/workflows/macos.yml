@@ -1,0 +1,48 @@
+name: macOS
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+    tags: ['macos-v*']
+
+permissions:
+  contents: read
+
+env:
+  CGO_ENABLED: '0'
+
+jobs:
+  universal:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: '.node-version'
+          cache: pnpm
+      - uses: actions/setup-go@v7.0.0
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: go vet ./...
+      - run: go tool mygo vet .
+      - run: go -C third_party/mygo vet . ./internal/darwin
+      - run: go test ./... -timeout 3m
+        env:
+          CAMP_MAC_E2E: '1'
+      - run: go tool mygo build -platform darwin/universal -sign - -skip-notarize
+      - run: bash scripts/verify-macos.sh --ci
+      - uses: actions/upload-artifact@v7
+        with:
+          name: camp-desktop-macos-universal-adhoc
+          path: |
+            build/darwin-universal/*.dmg
+            build/darwin-universal/SHA256SUMS
+          if-no-files-found: error

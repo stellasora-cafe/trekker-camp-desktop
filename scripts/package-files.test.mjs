@@ -3,12 +3,22 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { validatePackageFiles } from './package-files.mjs';
+import { validatePackageFiles, validateResourceFiles } from './package-files.mjs';
 import { bundledFonts } from './prepare-release.mjs';
 
 function files() {
 	return new Set(['camp.exe', '.mygo-files', 'resources/release.json', 'resources/about/camp-icon.png', ...['LICENSE', 'LICENSE-AGPL-3.0.txt', 'LICENSING.md', 'THIRD_PARTY_NOTICES.md', 'go-dependencies.json'].map(name => `resources/licenses/${name}`)]);
 }
+
+test('macOS validates the shared resource whitelist without Windows host files', () => {
+	const resources = new Set([...files()].filter(file => file.startsWith('resources/')));
+	assert.doesNotThrow(() => validateResourceFiles(resources));
+	assert.throws(() => validateResourceFiles(resources, true), /missing.*MiSans/);
+	assert.throws(() => validatePackageFiles(resources, 'camp'), /missing camp.exe/);
+	assert.throws(() => validateResourceFiles(files()), /Unapproved/);
+	resources.add('resources/frontend.zip');
+	assert.throws(() => validateResourceFiles(resources), /Unapproved/);
+});
 
 test('official packages require all fonts and their license', () => {
 	const entries = files();
