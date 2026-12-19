@@ -1,6 +1,6 @@
 # 桌面客户端发布
 
-桌面客户端使用 `desktop-vX.Y.Z`。桌面标签的版本必须与 `mygo.json` 一致。工作流先创建 GitHub Release 草稿，审查后发布该 Release 才激活 `update.stellasora.cafe` 上的正式更新清单。
+Windows 使用 `desktop-vX.Y.Z`，macOS 公证版使用 `macos-vX.Y.Z`，明确授权的未公证正式版使用 `macos-adhoc-vX.Y.Z`。标签版本必须与 `mygo.json` 一致。只有 Windows 正式版会激活 `update.stellasora.cafe` 的更新清单。
 
 ## 构建安装器
 
@@ -25,7 +25,28 @@
 
 审查安装器与更新归档后，发布草稿。`desktop-publish.yml` 仅响应正式桌面 Release，重新校验归档签名与内容，再使用公共更新服务的发布脚本先上传应用包、最后切换清单。创建草稿不会激活客户端更新。整个流程不部署网站。
 
-## 客户端更新行为
+## macOS 通用安装包
+
+[macOS 工作流](.github/workflows/macos.yml) 在 PR、`master` 推送及 macOS 标签上执行静态检查、脚本测试和真实 WKWebView 回归，构建 Apple 芯片与 Intel 通用包。`bash scripts/verify-macos.sh --ci` 只读挂载 DMG，校验应用签名、两个架构、版本、标识和资源白名单。普通 CI 产物只用于测试。两种正式构建都使用 `desktop-release` 的 `CAMP_ASSETS_READ_TOKEN` 和 `CAMP_DESKTOP_ASSETS_REVISION`，重新打包并检查固定版本的字体、许可和关于页图像。
+
+### 未公证正式版
+
+仅在已获准公开分发未公证版本时，向经审查的提交推送 `macos-adhoc-vX.Y.Z` 标签。保护此标签，并按需在 `desktop-release` 环境设置发布审批。此路径不需要 Apple 凭据，不会在公证失败时自动触发。`bash scripts/verify-macos.sh --adhoc-release` 要求临时签名及匹配的源码标签。工作流将 DMG 与 `SHA256SUMS` 上传到草稿，逐一核对 GitHub 返回的 SHA-256 后自动公开为非预发布版本，不替换默认 Latest。摘要不符时保留草稿。
+
+发布页须注明未公证、首次打开可能受限及安装步骤。只从项目发布页下载，校验通过后再安装；请勿关闭系统安全保护。
+
+### Developer ID 公证版
+
+另外在 `desktop-release` 配置以下环境 Secrets：
+
+- `MACOS_CERTIFICATE_BASE64`：带私钥的 Developer ID Application 证书（Base64 编码的 `.p12`）；`MACOS_CERTIFICATE_PASSWORD`：导出密码。
+- `APPLE_ID`、`APPLE_TEAM_ID`、`APPLE_APP_SPECIFIC_PASSWORD`：用于 Apple 公证的账号、开发者团队 ID 和 App 专用密码。
+
+保护 `macos-v*` 标签并在发布环境中允许经审查的标签。确认 CI 通过后，给对应提交推送 `macos-vX.Y.Z` 标签。只有标签任务使用上述密钥；它在临时钥匙串中导入证书，使用 MyGo 对应用及 DMG 分别签名、公证和装订票据。`bash scripts/verify-macos.sh --release` 额外检查正式素材、来源、签名、公证票据与 Gatekeeper，失败时不会生成草稿。不要在聊天、仓库或日志中传递密钥。
+
+审查草稿中的 `trekker-camp-X.Y.Z.dmg` 和 `SHA256SUMS`，在下载目录执行 `shasum -a 256 -c SHA256SUMS`，按 [macOS 验收步骤](README.md#macos-本地构建与验收) 验证安装与重启。发布时保持为正式版，不勾选预发布或替换默认 Latest。macOS 通过 DMG 分发，不生成 Windows 更新清单，不使用 Windows 更新签名私钥。
+
+## Windows 客户端更新行为
 
 客户端在线页面就绪 10 秒后、重新连接和每 6 小时检查包体版本。有新版本时显示营地风格的原生更新窗口，用户选择下载安装。下载、大小和签名校验通过后，MyGo 在安装目录替换 EXE 与随附 `resources/`；失败保留当前可运行版本。
 

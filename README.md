@@ -2,11 +2,11 @@
 
 [下载桌面客户端](https://github.com/stellasora-cafe/trekker-camp-desktop/releases) · [0.1.2 及更早版本](https://github.com/stellasora-cafe/trekker-camp/releases)
 
-正式客户端使用 Go 1.27.3 和 [MyGo v0.11.1](https://github.com/egoist/mygo/releases/tag/v0.11.1) 托管完整前端，Windows 使用系统 WebView2。页面、控件、MFM、动画和路由直接复用本站前端；登录或注册时从服务器按需加载页面，完整前端包在页面显示后后台下载到安装目录，后续使用缓存并检查更新。安装器和 EXE 不携带前端 ZIP。Go 外壳负责窗口、桌面设备协议、持久会话和资源缓存。发布版默认连接 `https://camp.stellasora.cafe`；开发版与 `go run .` 默认连接 `http://localhost:3000`。
+桌面客户端使用 Go 1.27.3 和 [MyGo v0.11.1](https://github.com/egoist/mygo/releases/tag/v0.11.1) 托管完整前端，Windows 使用系统 WebView2，macOS 使用 WKWebView。页面、控件、MFM、动画和路由直接复用本站前端；登录或注册时从服务器按需加载页面，完整前端包在页面显示后后台下载到缓存目录。安装包不携带前端 ZIP。Go 外壳负责窗口、桌面设备协议、持久会话和资源缓存。发布版默认连接 `https://camp.stellasora.cafe`；开发版与 `go run .` 默认连接 `http://localhost:3000`。
 
 正式入口是本目录的 `main.go`，应用逻辑位于 `internal/webclient/`。启动时在本地读取当前站点的加密登录会话：已登录直接进入营地并复用已有前端与浏览器缓存，更新在页面显示后后台检查；未登录显示原生欢迎页，使用正常账号登录；运行和发布均不依赖验收账号、fixture 或 `artifacts/local-ui-accounts.json`。
 
-每次从欢迎页完成登录后，主窗口从服务器加载前端。后台下载同一版本供下次启动和离线使用，不会出现“刷新并更新”；只有运行中的页面与服务器版本不同时才会提示。
+每次从欢迎页完成登录后，主窗口从服务器加载前端。Windows 后台下载同一版本供下次启动和离线使用，不会出现“刷新并更新”；只有运行中的页面与服务器版本不同时才会提示。macOS 仍从站点加载主页面，不支持 Windows 的同源前端包拦截。
 
 MyGo 源码固定在 `third_party/mygo`，保留独立的 MIT 许可证，通过 `go.mod` 的本地替换供运行时与构建工具共同使用。修改与回归记录见 [CAMP_PATCHES.md](third_party/mygo/CAMP_PATCHES.md)。
 
@@ -26,6 +26,24 @@ go run . --url http://localhost:3000 --data-dir ./artifacts/local-client/webview
 本地服务器首次提供桌面前端，或修改网页源码后，在服务端仓库执行 `pnpm desktop:frontend`。该命令构建生产前端、动态模块、worker、两种中文翻译及公开静态资源，只发布到服务器的 `built/_desktop_frontend_/`。`go tool mygo build` 仅构建宿主和安装器，不执行前端构建。发布的 EXE 不需要 Node.js、pnpm 或本机网页服务器。
 
 Windows 产物位于 `build/windows-amd64/`。省略 `-skip-installer` 会通过 MyGo 打包安装程序。构建不需要 cgo，EXE 不内嵌独立 Chromium。应用图标使用仓库中的公开品牌素材；正式安装器内置 MiSans 和关于页图像，其余独立授权素材保持运行时加载。
+
+### macOS 本地构建与验收
+
+在有图形桌面的 Mac 上运行。持久会话需要 macOS 14 或更新版本；更早的系统只在当前进程中保留独立 WebView 会话。
+
+```sh
+CGO_ENABLED=0 go tool mygo build -platform darwin/universal -sign - -skip-notarize
+CAMP_MAC_E2E=1 go test ./internal/webclient -run TestMacWebView -count=1
+app="$PWD/build/darwin-universal/TrekkerCamp.app"
+codesign --verify --deep --strict "$app"
+open -n "$app" --args --url http://localhost:3000 --data-dir "$PWD/artifacts/local-client/mac"
+```
+
+上述通用包包含 Apple 芯片和 Intel 架构，仅使用本地临时签名，不是已公证的发行包。自动化测试使用本地模拟站点和测试密钥，检查跨进程会话、退出、站点与目录隔离及窗口就绪时机。真实账号验收仍需本地营地服务与测试账号。分别在缓存写入后和重启后再次执行 `codesign --verify --deep --strict "$app"`，并用 `hdiutil verify build/darwin-universal/*.dmg` 校验磁盘映像。
+
+macOS 启动时在原站点会话中加载本地探测页；登录、注册加载期间欢迎卡保留进度和取消按钮，页面就绪后再显示。关于页使用本地 `camp-about` 协议。应用包只读，随包素材位于 `Contents/Resources/resources/`。`resource-cache/` 和 `frontend-cache/<宿主版本>/` 位于用户数据目录下的 `application/`，随 `--data-dir` 隔离。
+
+macOS 通过钥匙串按站点和用户数据目录保存密钥，凭据加解密使用仅限指定站点主框架的同步原生回调，不经 HTTP，不回退到明文。退出时仅额外记录被移除账号密文的摘要，防止 WebKit 尚未保存删除操作时立即退出又恢复旧会话。
 
 ## 窗口与本地资源
 
@@ -92,7 +110,7 @@ Windows 安装器默认安装到 `%LOCALAPPDATA%/Programs/TrekkerCamp/`，支持
 └── frontend-cache/<宿主版本>/<origin>/  前端热更新、待用版本和回滚状态
 ```
 
-浏览器会话、设置、草稿及私有媒体继续保存在用户数据目录。`--data-dir` 仅改变这部分状态；开发模式的应用资源放在该目录下的 `application/`，避免写入 Go 临时编译目录。首次升级保留原目录，复制已有字体与插图到安装目录；旧协议的前端缓存保留原地，新宿主按需加载匹配的前端，并在页面显示后后台准备完整缓存。不同宿主版本隔离热更新，防止旧前端覆盖新版宿主基线。
+Windows 的浏览器会话、设置、草稿及私有媒体继续保存在用户数据目录。`--data-dir` 仅改变这部分状态；开发模式的应用资源放在该目录下的 `application/`，避免写入 Go 临时编译目录。首次升级保留原目录，复制已有字体与插图到安装目录；旧协议的前端缓存保留原地，新宿主按需加载匹配的前端，并在页面显示后后台准备完整缓存。不同宿主版本隔离热更新，防止旧前端覆盖新版宿主基线。
 
 Windows 凭据管理器保存按站点和用户数据目录隔离的随机密钥，使用 AES-256-GCM 保护浏览器中持久化的当前账号及 Pizzax 状态（含多账号和插件令牌）。网页读取旧格式时先保存密文，再继续使用；密钥或加密操作失败时停止持久化，不写明文后备。密钥不放入安装目录、安装器或热更新包。Web 与 PWA 保持各自原有存储流程。
 

@@ -1,0 +1,142 @@
+name: macOS
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+    tags: ['macos-v*', 'macos-adhoc-v*']
+
+permissions:
+  contents: read
+
+env:
+  CGO_ENABLED: '0'
+
+jobs:
+  universal:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: '.node-version'
+          cache: pnpm
+      - uses: actions/setup-go@v7.0.0
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: go vet ./...
+      - run: go tool mygo vet .
+      - run: go -C third_party/mygo vet . ./internal/darwin
+      - run: go test ./... -timeout 3m
+        env:
+          CAMP_MAC_E2E: '1'
+      - run: go tool mygo build -platform darwin/universal -sign - -skip-notarize
+      - run: bash scripts/verify-macos.sh --ci
+      - uses: actions/upload-artifact@v7
+        with:
+          name: camp-desktop-macos-universal-adhoc
+          path: |
+            build/darwin-universal/*.dmg
+            build/darwin-universal/SHA256SUMS
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: universal
+    runs-on: macos-latest
+    timeout-minutes: 60
+    environment: desktop-release
+    permissions:
+      contents: write
+    concurrency: macos-release-${{ github.ref }}
+    env:
+      CAMP_DESKTOP_ASSETS_REVISION: ${{ vars.CAMP_DESKTOP_ASSETS_REVISION }}
+      ADHOC: ${{ startsWith(github.ref, 'refs/tags/macos-adhoc-v') && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: '.node-version'
+          package-manager-cache: false
+      - uses: actions/setup-go@v7.0.0
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Check release tag and pinned assets
+        run: |
+          version=$(node -p "require('./mygo.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$GITHUB_REF_NAME" == "macos-v$version" || "$GITHUB_REF_NAME" == "macos-adhoc-v$version" ]]
+          [[ "$CAMP_DESKTOP_ASSETS_REVISION" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: stellasora-cafe/trekker-camp-assets
+          ref: ${{ vars.CAMP_DESKTOP_ASSETS_REVISION }}
+          token: ${{ secrets.CAMP_ASSETS_READ_TOKEN }}
+          path: private-assets
+          lfs: true
+          persist-credentials: false
+          sparse-checkout: |
+            public/fonts/misans-v1
+            originals/fonts/misans-v1
+      - name: Prepare organization artwork
+        run: |
+          mkdir -p .release-source/about
+          curl -fsSL 'https://avatars.githubusercontent.com/u/356607548?v=4' -o .release-source/about/organization.png
+      - name: Set up temporary Developer ID and notary profile
+        if: env.ADHOC != 'true'
+        env:
+          MACOS_CERTIFICATE_BASE64: ${{ secrets.MACOS_CERTIFICATE_BASE64 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+        run: bash scripts/setup-macos-signing.sh
+      - name: Build universal DMG with the requested signing mode
+        env:
+          CAMP_DESKTOP_ASSETS_DIR: ${{ github.workspace }}/private-assets/public
+        run: |
+          if [[ "$ADHOC" == true ]]; then
+            go tool mygo build -platform darwin/universal -sign - -skip-notarize
+          else
+            go tool mygo build -platform darwin/universal
+          fi
+      - name: Remove signing keychain
+        if: always() && env.ADHOC != 'true'
+        run: |
+          keychain="$RUNNER_TEMP/camp-signing.keychain-db"
+          if [[ -f "$keychain" ]]; then security delete-keychain "$keychain"; fi
+      - name: Verify the release image and approved resources
+        run: |
+          if [[ "$ADHOC" == true ]]; then
+            bash scripts/verify-macos.sh --adhoc-release
+          else
+            bash scripts/verify-macos.sh --release
+          fi
+      - name: Publish explicitly authorized non-notarized release
+        if: env.ADHOC == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/publish-macos-adhoc.mjs
+      - name: Create macOS release draft for review
+        if: env.ADHOC != 'true'
+        working-directory: build/darwin-universal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --latest=false \
+            --title "旅人营地 macOS ${GITHUB_REF_NAME#macos-v}" \
+            --notes "适用于 Apple 芯片和 Intel 的通用安装包，已通过 Developer ID 签名和 Apple 公证。请打开 DMG，将 TrekkerCamp 拖入应用程序。持久登录需要 macOS 14 或更新版本。
+
+          源码与构建脚本：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_REF_NAME
+          桌面宿主采用 Apache-2.0；在线加载的 Misskey 前端保留 AGPL-3.0-only。MiSans 字体及第三方许可见应用包内 Contents/Resources/resources/licenses。" \
+            "trekker-camp-${GITHUB_REF_NAME#macos-v}.dmg" SHA256SUMS

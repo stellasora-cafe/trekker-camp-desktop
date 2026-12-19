@@ -43,11 +43,11 @@ func (c *client) pageOptions(tool, offline bool, useServerFrontend func() bool) 
 	}
 	settings := c.closeBehaviorEnabled(tool)
 	trayNotices := !tool && runtime.GOOS == "windows"
-	preload := maintenancePreload(c.origin+"/__camp-maintenance/v1.html", runtime.GOOS, false) + c.credentials.preload() + c.preload + hostPreload(c.origin, c.safeMode) + windowChromePreload(c.origin, runtime.GOOS) + windowPreload(c.origin, tool, offline) + frontendUpdatePreload(c.origin)
+	preload := maintenancePreload(c.origin+"/__camp-maintenance/v1.html", runtime.GOOS, false) + c.credentials.preload(runtime.GOOS) + c.preload + hostPreload(c.origin, c.safeMode) + windowChromePreload(c.origin, runtime.GOOS) + windowPreload(c.origin, tool, offline) + frontendUpdatePreload(c.origin)
 	if settings {
 		preload += c.closeBehaviorPreload()
 	}
-	return mygo.PageOptions{
+	options := mygo.PageOptions{
 		Untrusted: true, Session: c.session,
 		PersistentStorageOrigin: c.origin,
 		PreloadScript:           preload,
@@ -77,6 +77,10 @@ func (c *client) pageOptions(tool, offline bool, useServerFrontend func() bool) 
 			c.serveFrontendResource(w, r, frontendForPath(r.URL.Path))
 		}),
 	}
+	if runtime.GOOS == "darwin" && c.credentials != nil {
+		options.PromptHandler = c.credentials.prompt
+	}
+	return options
 }
 
 func (c *client) localResource(raw string) bool {
@@ -160,6 +164,17 @@ func (c *client) openMainAfterLogin() {
 }
 
 func (c *client) loadMain(window *mygo.Window, frontend *frontendWindow) {
+	if runtime.GOOS == "darwin" {
+		// The startup probe can already have consumed OnReadyToShow. Reveal
+		// only the local connection document or a ready application page.
+		page := window.Page()
+		page.OnDidFinishLoad(func() {
+			if page.URL() == "about:blank" && c.isCurrentMain(window) {
+				c.showReadyWindow(window)
+			}
+		})
+		page.LoadHTML(connectionDocument(nil), "about:blank")
+	}
 	if c.updates != nil && frontend.online.Load() {
 		ctx, cancel := context.WithTimeout(c.ctx, 2*time.Second)
 		revision, _ := c.updates.AvailableRevision(ctx)
@@ -178,8 +193,10 @@ func (c *client) loadMain(window *mygo.Window, frontend *frontendWindow) {
 			c.watchFrontendBoot(window, c.origin+"/", revision)
 		}
 	} else {
-		c.connect()
-		window.Show()
+		c.connect(window)
+		if runtime.GOOS != "darwin" {
+			window.Show()
+		}
 	}
 }
 
@@ -252,7 +269,23 @@ func (c *client) setMainWindow(window *mygo.Window, guest bool, frontend *fronte
 	return previous
 }
 
-func (c *client) openTool(raw string) { c.openToolPage(raw) }
+func (c *client) openTool(raw string) {
+	window, ready := c.openToolPage(raw)
+	if runtime.GOOS != "darwin" || window == nil {
+		return
+	}
+	// Windows opened from a web page have no welcome panel waiting for
+	// them. Don't leave an invisible failed window blocking later updates.
+	select {
+	case err := <-ready:
+		if err == nil || errors.Is(err, webfrontend.ErrMaintenance) {
+			return
+		}
+	case <-time.After(20 * time.Second):
+	case <-c.ctx.Done():
+	}
+	window.Destroy()
+}
 
 func isAuthTool(raw string) bool {
 	u, err := url.Parse(raw)
@@ -271,7 +304,10 @@ func (c *client) openToolPage(raw string) (*mygo.Window, <-chan error) {
 		UseContentSize: true, BackgroundColor: "#edf2f8", Page: c.pageOptions(true, false, func() bool { return auth }),
 	}
 	applyWindowChrome(&options, runtime.GOOS)
-	options.Hidden = runtime.GOOS == "windows"
+	options.Hidden = runtime.GOOS == "windows" || runtime.GOOS == "darwin"
+	if runtime.GOOS == "darwin" {
+		options.Page.BackgroundThrottling = mygo.ThrottlingOff
+	}
 	if auth {
 		u, _ := url.Parse(raw)
 		options.Width, options.Height, options.MinWidth, options.MinHeight = 440, 480, 400, 420
@@ -318,7 +354,7 @@ func (c *client) openToolPage(raw string) (*mygo.Window, <-chan error) {
 		default:
 		}
 	}
-	if runtime.GOOS != "windows" {
+	if !options.Hidden {
 		window.Show()
 	}
 	return window, ready
@@ -400,7 +436,8 @@ func windowPreload(origin string, tool, offline bool) string {
 		Origin  string `json:"origin"`
 		Tool    bool   `json:"tool"`
 		Offline bool   `json:"offline"`
-	}{origin, tool, offline})
+		WebKit  bool   `json:"webKit"`
+	}{origin, tool, offline, runtime.GOOS == "darwin"})
 	return `;(()=>{const config=` + string(config) + `;
 if(window!==top||location.origin!==config.origin)return;
 const isGuest=()=>{try{const a=JSON.parse(localStorage.getItem('account'));return !(a?.id&&a?.token)}catch{return true}};
@@ -420,7 +457,7 @@ if(next===last)return;last=next;location.href=next;};
 window.addEventListener('camp-connection-change',notify);
 window.addEventListener('storage',e=>{if(e.key==='account')notify()});
 if(ready())notify();
-else {const observer=new MutationObserver(()=>{if(ready()){observer.disconnect();requestAnimationFrame(notify)}});
+else {const observer=new MutationObserver(()=>{if(ready()){observer.disconnect();if(config.webKit&&document.hidden)notify();else requestAnimationFrame(notify)}});
 observer.observe(document.body,{childList:true,subtree:true});}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();})();`
 }

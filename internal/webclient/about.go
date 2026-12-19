@@ -16,17 +16,34 @@ import (
 	"github.com/egoist/mygo"
 )
 
-const aboutOrigin = "https://about.camp-desktop.invalid"
+const (
+	aboutOrigin      = "https://about.camp-desktop.invalid"
+	aboutScheme      = "camp-about"
+	aboutLocalOrigin = aboutScheme + "://localhost"
+)
 
 //go:embed about/*
 var aboutFiles embed.FS
 
 func aboutHandler(resources, version string) http.Handler {
+	return aboutResources(resources, version, func(r *http.Request) bool {
+		return sameOrigin(aboutOrigin, r.URL.String())
+	})
+}
+
+func aboutLocalHandler(resources, version string) http.Handler {
+	return aboutResources(resources, version, func(r *http.Request) bool {
+		u := r.URL
+		return u.Scheme == aboutScheme && u.Host == "localhost" && u.User == nil && u.RawPath == ""
+	})
+}
+
+func aboutResources(resources, version string, accepts func(*http.Request) bool) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Cache-Control", "no-store")
-		if !sameOrigin(aboutOrigin, r.URL.String()) || (r.Method != http.MethodGet && r.Method != http.MethodHead) {
+		if !accepts(r) || (r.Method != http.MethodGet && r.Method != http.MethodHead) {
 			http.NotFound(w, r)
 			return
 		}
@@ -88,6 +105,19 @@ func aboutHandler(resources, version string) http.Handler {
 	})
 }
 
+func aboutPageOptions(platform, resources, version string) (string, mygo.PageOptions, error) {
+	page := mygo.PageOptions{Untrusted: true}
+	if platform == "darwin" {
+		// WKWebView needs the scheme registered before the window is created.
+		err := mygo.Protocol.Handle(aboutScheme, aboutLocalHandler(resources, version))
+		return aboutLocalOrigin, page, err
+	}
+	page.PreloadScript = windowChromePreload(aboutOrigin, platform)
+	page.ResourceFilter = func(raw string) bool { return sameOrigin(aboutOrigin, raw) }
+	page.ResourceHandler = aboutHandler(resources, version)
+	return aboutOrigin, page, nil
+}
+
 func (c *client) openAboutCamp() {
 	mygo.RunOnMain(func() {
 		if c.ctx.Err() != nil {
@@ -98,15 +128,15 @@ func (c *client) openAboutCamp() {
 			c.aboutWindow.Focus()
 			return
 		}
-		options := mygo.WindowOptions{Title: "关于营地", Width: 680, Height: 760, MinWidth: 440, MinHeight: 440, UseContentSize: true, BackgroundColor: "#edf2f8", Page: mygo.PageOptions{
-			Untrusted: true, PreloadScript: windowChromePreload(aboutOrigin, runtime.GOOS),
-			ResourceFilter:  func(raw string) bool { return sameOrigin(aboutOrigin, raw) },
-			ResourceHandler: aboutHandler(filepath.Join(c.applicationDir, "resources"), mygo.App.Version()),
-		}}
+		origin, pageOptions, err := aboutPageOptions(runtime.GOOS, c.packagedResources, mygo.App.Version())
+		if err != nil {
+			return
+		}
+		options := mygo.WindowOptions{Title: "关于营地", Width: 680, Height: 760, MinWidth: 440, MinHeight: 440, UseContentSize: true, BackgroundColor: "#edf2f8", Page: pageOptions}
 		applyWindowChrome(&options, runtime.GOOS)
 		window := mygo.NewWindow(options)
 		c.aboutWindow = window
-		chrome := &client{ctx: c.ctx, origin: aboutOrigin, window: window}
+		chrome := &client{ctx: c.ctx, origin: origin, window: window}
 		chrome.configureWindowChrome(window)
 		page := window.Page()
 		page.OnContextMenu(func(e *mygo.ContextMenuEvent) { e.PreventDefault() })
@@ -116,7 +146,7 @@ func (c *client) openAboutCamp() {
 				e.PreventDefault()
 				return
 			}
-			if e.URL == aboutOrigin+"/" {
+			if e.URL == origin+"/" {
 				return
 			}
 			e.PreventDefault()
@@ -132,7 +162,7 @@ func (c *client) openAboutCamp() {
 				return
 			}
 			if e.URL == "camp-desktop://font-license" {
-				go mygo.Shell.OpenExternal(filepath.Join(c.applicationDir, "resources", "licenses", "MiSans-license.pdf"))
+				go mygo.Shell.OpenPath(filepath.Join(c.packagedResources, "licenses", "MiSans-license.pdf"))
 				return
 			}
 			if strings.HasPrefix(e.URL, "https://") {
@@ -150,6 +180,6 @@ func (c *client) openAboutCamp() {
 				c.aboutWindow = nil
 			}
 		})
-		go page.LoadURL(aboutOrigin + "/")
+		go page.LoadURL(origin + "/")
 	})
 }
